@@ -2,6 +2,8 @@
 
 Tug'ilgan sanani kiritsangiz, shu kuni dunyoda nima bo'lgani ko'rsatiladi. Ma'lumot faqat sanaga bog'liq, shuning uchun hamma narsa oldindan tayyorlangan statik fayllar (har yil uchun bitta JSON).
 
+**Katta fayllar qismlarga bo'lingan.** 900 KB dan katta JSON fayllar (ob-havo, o'yinlar, futbol, Vikipediya, seriallar, dunyo) endi papkalardagi `qismlar/` ichida, oy bo'yicha: `nom__YYYY-MM.json` (Vikipediya kunlari `nom__MM`). Sabab: ba'zi o'quvchi vositalar (masalan, Claude Design) 1 MB dan katta GitHub fayllarini o'qiy olmaydi. Mazmuni o'zgarmagan.
+
 Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq aytiladi. Har toifa papkasida `HISOBOT_*.md` bor: qamrov, bo'shliqlar, manbalar, huquq.
 
 | Papka | Toifa | Davr |
