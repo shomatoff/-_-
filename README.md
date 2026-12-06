@@ -21,6 +21,7 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/obhavo_uzbekiston_2021_2025 | O'zbekiston ob-havosi (NOAA) | 2021–2025 |
 | data/moda_ovqat_tibbiyot_wikidata | Moda, ovqat, tibbiyot: shu kuni tug'ilgan va tashkil topganlar (Wikidata, CC0) | 366 kun |
 | data/kalendar_burj_muchal | Hafta kuni, burj (tropik, chegara kunlari bilan), xitoy muchali, hijriy sana, oy fazasi, bayramlar (hisoblangan, astronomiya) | 1900-01-01..2026-12-06 |
+| data/futbol_klub_1980_1992 | Klub o'yinlari 1980–1993 (Angliya 1-4 div., Germaniya, Fransiya, Ispaniya, Italiya va b., Chempionlar kubogi), faqat natija | 50 617 o'yin |
 | data/HISOBOT_ANIQLIK.md | Har toifaning aniqlik darajasi | |
 | data/_xom_manbalar | Brauzer orqali olingan xom fayllar | |
 | skriptlar | Hamma ma'lumotni yig'ish kodi | |
