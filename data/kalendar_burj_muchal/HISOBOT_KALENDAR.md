@@ -16,7 +16,7 @@ bayramlar (2000+).
 
 ## Tekshiruv
 - Xitoy Yangi yili: 49 ta ma'lum sana tekshirildi (1900–1910, 1950, 1961–2026 tanlama) — 49/49 mos, nomos yo'q.
-- Burj chegarasi: 2020-03-20 Hut→Hamal 08:49 (UTC+5 19:45), 2024-06-21 Javzo chegarasi.
+- Burj chegarasi (UTC+5): 2020-03-20 Hut→Hamal 08:49; 2024-06-21 Javzo→Saraton 01:50; 2026-03-20 Hut→Hamal 19:45.
 - Hayit sanalari 2023–2026 rasmiy sanalarga mos (2023: 21.4 va 28.6; 2024: 10.4 va 16.6; 2025: 30.3 va 6.6; 2026: 20.3 va 27.5).
 
 ## Cheklovlar (ochiq aytiladi)
