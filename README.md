@@ -19,6 +19,8 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/vikipediya_shu_kuni | Dunyo voqealari, tug'ilganlar, vafotlar, bayramlar (Vikipediya, CC BY-SA 4.0, inglizcha) | 366 kun, 1900–2026 |
 | data/seriallar_tvmaze | Seriallar premyera kunlari, Koreya dramalari (TVmaze, CC BY-SA 4.0) | 1950–2026 |
 | data/obhavo_uzbekiston_2021_2025 | O'zbekiston ob-havosi (NOAA) | 2021–2025 |
+| data/moda_ovqat_tibbiyot_wikidata | Moda, ovqat, tibbiyot: shu kuni tug'ilgan va tashkil topganlar (Wikidata, CC0) | 366 kun |
+| data/HISOBOT_ANIQLIK.md | Har toifaning aniqlik darajasi | |
 | data/_xom_manbalar | Brauzer orqali olingan xom fayllar | |
 | skriptlar | Hamma ma'lumotni yig'ish kodi | |
 

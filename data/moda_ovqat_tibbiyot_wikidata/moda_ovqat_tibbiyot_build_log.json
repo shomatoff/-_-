@@ -1,0 +1,75 @@
+{
+ "yozuvlar": {
+  "moda/tug'ilganlar": 673,
+  "moda/nomuvofiq_chiqarilgan": 15,
+  "moda/tashkil_topganlar": 11,
+  "ovqat/tug'ilganlar": 289,
+  "ovqat/nomuvofiq_chiqarilgan": 8,
+  "ovqat/tashkil_topganlar": 94,
+  "tibbiyot/tug'ilganlar": 932,
+  "tibbiyot/nomuvofiq_chiqarilgan": 57
+ },
+ "OTD_bilan_kesishma": 849,
+ "sana_mos(ikki_manba)": 769,
+ "sana_mos_emas(chiqarilgan)": 80,
+ "faqat_bitta_manba(tug'ilganlar)": 1125,
+ "mos_emas_namuna": [
+  [
+   "Daphne Guinness",
+   "1967-11-09",
+   [
+    "1965-11-09"
+   ]
+  ],
+  [
+   "Katoucha Niane",
+   "1960-10-22",
+   [
+    "1960-10-23"
+   ]
+  ],
+  [
+   "Alber Elbaz",
+   "1961-06-12",
+   [
+    "1961-02-06"
+   ]
+  ],
+  [
+   "Manish Malhotra",
+   "1966-12-05",
+   [
+    "1965-12-05"
+   ]
+  ],
+  [
+   "Nick Cave",
+   "1959-02-04",
+   [
+    "1957-09-22"
+   ]
+  ],
+  [
+   "Anne Geddes",
+   "1956-09-15",
+   [
+    "1956-09-13"
+   ]
+  ],
+  [
+   "Mercedes de Acosta",
+   "1892-03-01",
+   [
+    "1893-03-01"
+   ]
+  ],
+  [
+   "Marc Jacobs",
+   "1963-04-08",
+   [
+    "1963-04-09"
+   ]
+  ]
+ ],
+ "kalendar_kunlar_ma'lumotli": 364
+}
