@@ -15,6 +15,7 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/jang_sporti | UFC va jang sporti | |
 | data/oyinlar | Video o'yinlar | 1971–2026 |
 | data/avtomobillar | Avtomobillar: Formula 1 (CC BY 4.0, muallif F1DB ko'rsatilsin) | 1950–2026 |
+| data/salomatlik_oila | COVID kunlik (OWID, CC BY 4.0), AQSh tug'ilishlar (FiveThirtyEight, CC BY 4.0), ismlar | 1880–2024 |
 | skriptlar | Hamma ma'lumotni yig'ish kodi | |
 
 ## Huquq haqida ogohlik

@@ -1,0 +1,11225 @@
+{
+"1880": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 8.15
+},
+{
+"ism": "William",
+"foiz": 8.05
+},
+{
+"ism": "James",
+"foiz": 5.01
+},
+{
+"ism": "Charles",
+"foiz": 4.52
+},
+{
+"ism": "George",
+"foiz": 4.33
+},
+{
+"ism": "Frank",
+"foiz": 2.74
+},
+{
+"ism": "Joseph",
+"foiz": 2.22
+},
+{
+"ism": "Thomas",
+"foiz": 2.14
+},
+{
+"ism": "Henry",
+"foiz": 2.06
+},
+{
+"ism": "Robert",
+"foiz": 2.04
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 7.24
+},
+{
+"ism": "Anna",
+"foiz": 2.67
+},
+{
+"ism": "Emma",
+"foiz": 2.05
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.99
+},
+{
+"ism": "Minnie",
+"foiz": 1.79
+},
+{
+"ism": "Margaret",
+"foiz": 1.62
+},
+{
+"ism": "Ida",
+"foiz": 1.51
+},
+{
+"ism": "Alice",
+"foiz": 1.45
+},
+{
+"ism": "Bertha",
+"foiz": 1.35
+},
+{
+"ism": "Sarah",
+"foiz": 1.32
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1881": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 8.1
+},
+{
+"ism": "William",
+"foiz": 7.87
+},
+{
+"ism": "James",
+"foiz": 5.03
+},
+{
+"ism": "George",
+"foiz": 4.31
+},
+{
+"ism": "Charles",
+"foiz": 4.28
+},
+{
+"ism": "Frank",
+"foiz": 2.62
+},
+{
+"ism": "Joseph",
+"foiz": 2.27
+},
+{
+"ism": "Henry",
+"foiz": 2.16
+},
+{
+"ism": "Thomas",
+"foiz": 2.11
+},
+{
+"ism": "Edward",
+"foiz": 2.01
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 7.0
+},
+{
+"ism": "Anna",
+"foiz": 2.73
+},
+{
+"ism": "Emma",
+"foiz": 2.06
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.87
+},
+{
+"ism": "Margaret",
+"foiz": 1.68
+},
+{
+"ism": "Minnie",
+"foiz": 1.67
+},
+{
+"ism": "Ida",
+"foiz": 1.46
+},
+{
+"ism": "Annie",
+"foiz": 1.34
+},
+{
+"ism": "Bertha",
+"foiz": 1.34
+},
+{
+"ism": "Alice",
+"foiz": 1.32
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1882": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.83
+},
+{
+"ism": "William",
+"foiz": 7.62
+},
+{
+"ism": "James",
+"foiz": 4.83
+},
+{
+"ism": "George",
+"foiz": 4.26
+},
+{
+"ism": "Charles",
+"foiz": 4.17
+},
+{
+"ism": "Frank",
+"foiz": 2.6
+},
+{
+"ism": "Joseph",
+"foiz": 2.19
+},
+{
+"ism": "Thomas",
+"foiz": 2.14
+},
+{
+"ism": "Henry",
+"foiz": 2.11
+},
+{
+"ism": "Robert",
+"foiz": 2.05
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 7.04
+},
+{
+"ism": "Anna",
+"foiz": 2.72
+},
+{
+"ism": "Emma",
+"foiz": 1.99
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.89
+},
+{
+"ism": "Minnie",
+"foiz": 1.73
+},
+{
+"ism": "Margaret",
+"foiz": 1.57
+},
+{
+"ism": "Ida",
+"foiz": 1.45
+},
+{
+"ism": "Alice",
+"foiz": 1.33
+},
+{
+"ism": "Bertha",
+"foiz": 1.3
+},
+{
+"ism": "Annie",
+"foiz": 1.29
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1883": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.91
+},
+{
+"ism": "William",
+"foiz": 7.46
+},
+{
+"ism": "James",
+"foiz": 4.64
+},
+{
+"ism": "Charles",
+"foiz": 4.29
+},
+{
+"ism": "George",
+"foiz": 4.21
+},
+{
+"ism": "Frank",
+"foiz": 2.65
+},
+{
+"ism": "Joseph",
+"foiz": 2.24
+},
+{
+"ism": "Henry",
+"foiz": 2.12
+},
+{
+"ism": "Robert",
+"foiz": 2.07
+},
+{
+"ism": "Thomas",
+"foiz": 2.06
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.67
+},
+{
+"ism": "Anna",
+"foiz": 2.75
+},
+{
+"ism": "Emma",
+"foiz": 1.97
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.88
+},
+{
+"ism": "Minnie",
+"foiz": 1.69
+},
+{
+"ism": "Margaret",
+"foiz": 1.57
+},
+{
+"ism": "Bertha",
+"foiz": 1.4
+},
+{
+"ism": "Ida",
+"foiz": 1.36
+},
+{
+"ism": "Annie",
+"foiz": 1.32
+},
+{
+"ism": "Clara",
+"foiz": 1.29
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1884": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.65
+},
+{
+"ism": "William",
+"foiz": 7.25
+},
+{
+"ism": "James",
+"foiz": 4.64
+},
+{
+"ism": "George",
+"foiz": 4.04
+},
+{
+"ism": "Charles",
+"foiz": 3.91
+},
+{
+"ism": "Frank",
+"foiz": 2.62
+},
+{
+"ism": "Joseph",
+"foiz": 2.21
+},
+{
+"ism": "Thomas",
+"foiz": 2.1
+},
+{
+"ism": "Henry",
+"foiz": 2.02
+},
+{
+"ism": "Robert",
+"foiz": 2.01
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.7
+},
+{
+"ism": "Anna",
+"foiz": 2.81
+},
+{
+"ism": "Emma",
+"foiz": 1.88
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.85
+},
+{
+"ism": "Minnie",
+"foiz": 1.63
+},
+{
+"ism": "Margaret",
+"foiz": 1.56
+},
+{
+"ism": "Ida",
+"foiz": 1.37
+},
+{
+"ism": "Clara",
+"foiz": 1.35
+},
+{
+"ism": "Bertha",
+"foiz": 1.3
+},
+{
+"ism": "Annie",
+"foiz": 1.26
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1885": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.55
+},
+{
+"ism": "William",
+"foiz": 6.94
+},
+{
+"ism": "James",
+"foiz": 4.46
+},
+{
+"ism": "George",
+"foiz": 4.03
+},
+{
+"ism": "Charles",
+"foiz": 3.97
+},
+{
+"ism": "Frank",
+"foiz": 2.65
+},
+{
+"ism": "Joseph",
+"foiz": 2.19
+},
+{
+"ism": "Henry",
+"foiz": 2.08
+},
+{
+"ism": "Robert",
+"foiz": 2.0
+},
+{
+"ism": "Thomas",
+"foiz": 1.95
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.43
+},
+{
+"ism": "Anna",
+"foiz": 2.81
+},
+{
+"ism": "Emma",
+"foiz": 1.92
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.82
+},
+{
+"ism": "Margaret",
+"foiz": 1.55
+},
+{
+"ism": "Minnie",
+"foiz": 1.53
+},
+{
+"ism": "Clara",
+"foiz": 1.35
+},
+{
+"ism": "Bertha",
+"foiz": 1.31
+},
+{
+"ism": "Ida",
+"foiz": 1.31
+},
+{
+"ism": "Annie",
+"foiz": 1.2
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1886": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.58
+},
+{
+"ism": "William",
+"foiz": 6.93
+},
+{
+"ism": "James",
+"foiz": 4.5
+},
+{
+"ism": "George",
+"foiz": 3.92
+},
+{
+"ism": "Charles",
+"foiz": 3.81
+},
+{
+"ism": "Frank",
+"foiz": 2.63
+},
+{
+"ism": "Joseph",
+"foiz": 2.18
+},
+{
+"ism": "Robert",
+"foiz": 2.05
+},
+{
+"ism": "Henry",
+"foiz": 2.02
+},
+{
+"ism": "Thomas",
+"foiz": 1.96
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.43
+},
+{
+"ism": "Anna",
+"foiz": 2.79
+},
+{
+"ism": "Emma",
+"foiz": 1.8
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.74
+},
+{
+"ism": "Minnie",
+"foiz": 1.54
+},
+{
+"ism": "Margaret",
+"foiz": 1.48
+},
+{
+"ism": "Ida",
+"foiz": 1.33
+},
+{
+"ism": "Bertha",
+"foiz": 1.3
+},
+{
+"ism": "Clara",
+"foiz": 1.25
+},
+{
+"ism": "Florence",
+"foiz": 1.21
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1887": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.42
+},
+{
+"ism": "William",
+"foiz": 6.83
+},
+{
+"ism": "James",
+"foiz": 4.36
+},
+{
+"ism": "George",
+"foiz": 3.92
+},
+{
+"ism": "Charles",
+"foiz": 3.69
+},
+{
+"ism": "Frank",
+"foiz": 2.64
+},
+{
+"ism": "Joseph",
+"foiz": 2.25
+},
+{
+"ism": "Henry",
+"foiz": 2.04
+},
+{
+"ism": "Thomas",
+"foiz": 1.97
+},
+{
+"ism": "Edward",
+"foiz": 1.94
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.36
+},
+{
+"ism": "Anna",
+"foiz": 2.72
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.73
+},
+{
+"ism": "Emma",
+"foiz": 1.7
+},
+{
+"ism": "Margaret",
+"foiz": 1.56
+},
+{
+"ism": "Minnie",
+"foiz": 1.43
+},
+{
+"ism": "Bertha",
+"foiz": 1.31
+},
+{
+"ism": "Clara",
+"foiz": 1.28
+},
+{
+"ism": "Florence",
+"foiz": 1.26
+},
+{
+"ism": "Ida",
+"foiz": 1.24
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1888": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.12
+},
+{
+"ism": "William",
+"foiz": 6.7
+},
+{
+"ism": "James",
+"foiz": 4.28
+},
+{
+"ism": "George",
+"foiz": 3.78
+},
+{
+"ism": "Charles",
+"foiz": 3.53
+},
+{
+"ism": "Frank",
+"foiz": 2.66
+},
+{
+"ism": "Joseph",
+"foiz": 2.3
+},
+{
+"ism": "Robert",
+"foiz": 2.17
+},
+{
+"ism": "Harry",
+"foiz": 2.12
+},
+{
+"ism": "Henry",
+"foiz": 2.0
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.2
+},
+{
+"ism": "Anna",
+"foiz": 2.63
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.7
+},
+{
+"ism": "Emma",
+"foiz": 1.63
+},
+{
+"ism": "Margaret",
+"foiz": 1.53
+},
+{
+"ism": "Minnie",
+"foiz": 1.4
+},
+{
+"ism": "Bertha",
+"foiz": 1.29
+},
+{
+"ism": "Florence",
+"foiz": 1.29
+},
+{
+"ism": "Ethel",
+"foiz": 1.25
+},
+{
+"ism": "Bessie",
+"foiz": 1.2
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1889": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.18
+},
+{
+"ism": "William",
+"foiz": 6.53
+},
+{
+"ism": "James",
+"foiz": 4.22
+},
+{
+"ism": "George",
+"foiz": 3.72
+},
+{
+"ism": "Charles",
+"foiz": 3.53
+},
+{
+"ism": "Frank",
+"foiz": 2.5
+},
+{
+"ism": "Joseph",
+"foiz": 2.29
+},
+{
+"ism": "Harry",
+"foiz": 2.15
+},
+{
+"ism": "Robert",
+"foiz": 2.11
+},
+{
+"ism": "Edward",
+"foiz": 1.93
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 6.16
+},
+{
+"ism": "Anna",
+"foiz": 2.68
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.62
+},
+{
+"ism": "Margaret",
+"foiz": 1.54
+},
+{
+"ism": "Emma",
+"foiz": 1.52
+},
+{
+"ism": "Minnie",
+"foiz": 1.39
+},
+{
+"ism": "Florence",
+"foiz": 1.3
+},
+{
+"ism": "Ethel",
+"foiz": 1.3
+},
+{
+"ism": "Bessie",
+"foiz": 1.24
+},
+{
+"ism": "Clara",
+"foiz": 1.23
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1890": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.1
+},
+{
+"ism": "William",
+"foiz": 6.26
+},
+{
+"ism": "James",
+"foiz": 4.26
+},
+{
+"ism": "George",
+"foiz": 3.72
+},
+{
+"ism": "Charles",
+"foiz": 3.39
+},
+{
+"ism": "Frank",
+"foiz": 2.57
+},
+{
+"ism": "Joseph",
+"foiz": 2.23
+},
+{
+"ism": "Robert",
+"foiz": 2.12
+},
+{
+"ism": "Henry",
+"foiz": 1.96
+},
+{
+"ism": "Harry",
+"foiz": 1.96
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.99
+},
+{
+"ism": "Anna",
+"foiz": 2.59
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.54
+},
+{
+"ism": "Margaret",
+"foiz": 1.54
+},
+{
+"ism": "Emma",
+"foiz": 1.48
+},
+{
+"ism": "Florence",
+"foiz": 1.36
+},
+{
+"ism": "Ethel",
+"foiz": 1.35
+},
+{
+"ism": "Minnie",
+"foiz": 1.31
+},
+{
+"ism": "Clara",
+"foiz": 1.24
+},
+{
+"ism": "Bertha",
+"foiz": 1.18
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1891": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 7.03
+},
+{
+"ism": "William",
+"foiz": 6.19
+},
+{
+"ism": "James",
+"foiz": 4.13
+},
+{
+"ism": "George",
+"foiz": 3.6
+},
+{
+"ism": "Charles",
+"foiz": 3.33
+},
+{
+"ism": "Frank",
+"foiz": 2.43
+},
+{
+"ism": "Joseph",
+"foiz": 2.35
+},
+{
+"ism": "Robert",
+"foiz": 2.05
+},
+{
+"ism": "Harry",
+"foiz": 1.95
+},
+{
+"ism": "Henry",
+"foiz": 1.88
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.95
+},
+{
+"ism": "Anna",
+"foiz": 2.59
+},
+{
+"ism": "Margaret",
+"foiz": 1.56
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.56
+},
+{
+"ism": "Emma",
+"foiz": 1.47
+},
+{
+"ism": "Florence",
+"foiz": 1.38
+},
+{
+"ism": "Ethel",
+"foiz": 1.37
+},
+{
+"ism": "Minnie",
+"foiz": 1.24
+},
+{
+"ism": "Helen",
+"foiz": 1.23
+},
+{
+"ism": "Bertha",
+"foiz": 1.21
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1892": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.88
+},
+{
+"ism": "William",
+"foiz": 5.92
+},
+{
+"ism": "James",
+"foiz": 4.11
+},
+{
+"ism": "George",
+"foiz": 3.62
+},
+{
+"ism": "Charles",
+"foiz": 3.28
+},
+{
+"ism": "Frank",
+"foiz": 2.4
+},
+{
+"ism": "Joseph",
+"foiz": 2.33
+},
+{
+"ism": "Robert",
+"foiz": 2.06
+},
+{
+"ism": "Harry",
+"foiz": 1.87
+},
+{
+"ism": "Henry",
+"foiz": 1.87
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.86
+},
+{
+"ism": "Anna",
+"foiz": 2.46
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.54
+},
+{
+"ism": "Margaret",
+"foiz": 1.53
+},
+{
+"ism": "Ruth",
+"foiz": 1.46
+},
+{
+"ism": "Florence",
+"foiz": 1.4
+},
+{
+"ism": "Emma",
+"foiz": 1.39
+},
+{
+"ism": "Ethel",
+"foiz": 1.35
+},
+{
+"ism": "Helen",
+"foiz": 1.31
+},
+{
+"ism": "Clara",
+"foiz": 1.18
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1893": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.65
+},
+{
+"ism": "William",
+"foiz": 5.97
+},
+{
+"ism": "James",
+"foiz": 4.15
+},
+{
+"ism": "George",
+"foiz": 3.57
+},
+{
+"ism": "Charles",
+"foiz": 3.08
+},
+{
+"ism": "Joseph",
+"foiz": 2.48
+},
+{
+"ism": "Frank",
+"foiz": 2.41
+},
+{
+"ism": "Robert",
+"foiz": 2.12
+},
+{
+"ism": "Edward",
+"foiz": 1.91
+},
+{
+"ism": "Harry",
+"foiz": 1.85
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.68
+},
+{
+"ism": "Anna",
+"foiz": 2.53
+},
+{
+"ism": "Ruth",
+"foiz": 1.62
+},
+{
+"ism": "Margaret",
+"foiz": 1.58
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.49
+},
+{
+"ism": "Helen",
+"foiz": 1.44
+},
+{
+"ism": "Florence",
+"foiz": 1.43
+},
+{
+"ism": "Ethel",
+"foiz": 1.38
+},
+{
+"ism": "Emma",
+"foiz": 1.32
+},
+{
+"ism": "Bertha",
+"foiz": 1.17
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1894": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.6
+},
+{
+"ism": "William",
+"foiz": 5.82
+},
+{
+"ism": "James",
+"foiz": 4.09
+},
+{
+"ism": "George",
+"foiz": 3.5
+},
+{
+"ism": "Charles",
+"foiz": 3.03
+},
+{
+"ism": "Joseph",
+"foiz": 2.38
+},
+{
+"ism": "Frank",
+"foiz": 2.29
+},
+{
+"ism": "Robert",
+"foiz": 2.0
+},
+{
+"ism": "Henry",
+"foiz": 1.82
+},
+{
+"ism": "Harry",
+"foiz": 1.75
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.57
+},
+{
+"ism": "Anna",
+"foiz": 2.36
+},
+{
+"ism": "Margaret",
+"foiz": 1.57
+},
+{
+"ism": "Helen",
+"foiz": 1.56
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.45
+},
+{
+"ism": "Ruth",
+"foiz": 1.43
+},
+{
+"ism": "Ethel",
+"foiz": 1.39
+},
+{
+"ism": "Florence",
+"foiz": 1.37
+},
+{
+"ism": "Emma",
+"foiz": 1.24
+},
+{
+"ism": "Marie",
+"foiz": 1.12
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1895": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.57
+},
+{
+"ism": "William",
+"foiz": 5.75
+},
+{
+"ism": "James",
+"foiz": 4.21
+},
+{
+"ism": "George",
+"foiz": 3.39
+},
+{
+"ism": "Charles",
+"foiz": 2.87
+},
+{
+"ism": "Frank",
+"foiz": 2.38
+},
+{
+"ism": "Joseph",
+"foiz": 2.36
+},
+{
+"ism": "Robert",
+"foiz": 2.08
+},
+{
+"ism": "Henry",
+"foiz": 1.75
+},
+{
+"ism": "Edward",
+"foiz": 1.74
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.44
+},
+{
+"ism": "Anna",
+"foiz": 2.41
+},
+{
+"ism": "Helen",
+"foiz": 1.63
+},
+{
+"ism": "Margaret",
+"foiz": 1.59
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.46
+},
+{
+"ism": "Ruth",
+"foiz": 1.44
+},
+{
+"ism": "Florence",
+"foiz": 1.4
+},
+{
+"ism": "Ethel",
+"foiz": 1.37
+},
+{
+"ism": "Marie",
+"foiz": 1.22
+},
+{
+"ism": "Emma",
+"foiz": 1.19
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1896": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.31
+},
+{
+"ism": "William",
+"foiz": 6.0
+},
+{
+"ism": "James",
+"foiz": 4.03
+},
+{
+"ism": "George",
+"foiz": 3.32
+},
+{
+"ism": "Charles",
+"foiz": 2.82
+},
+{
+"ism": "Joseph",
+"foiz": 2.36
+},
+{
+"ism": "Frank",
+"foiz": 2.2
+},
+{
+"ism": "Robert",
+"foiz": 2.11
+},
+{
+"ism": "Edward",
+"foiz": 1.78
+},
+{
+"ism": "Henry",
+"foiz": 1.69
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.48
+},
+{
+"ism": "Anna",
+"foiz": 2.33
+},
+{
+"ism": "Helen",
+"foiz": 1.74
+},
+{
+"ism": "Margaret",
+"foiz": 1.61
+},
+{
+"ism": "Ruth",
+"foiz": 1.55
+},
+{
+"ism": "Ethel",
+"foiz": 1.39
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.38
+},
+{
+"ism": "Florence",
+"foiz": 1.32
+},
+{
+"ism": "Marie",
+"foiz": 1.23
+},
+{
+"ism": "Emma",
+"foiz": 1.14
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1897": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.19
+},
+{
+"ism": "William",
+"foiz": 5.9
+},
+{
+"ism": "James",
+"foiz": 4.19
+},
+{
+"ism": "George",
+"foiz": 3.34
+},
+{
+"ism": "Charles",
+"foiz": 2.74
+},
+{
+"ism": "Joseph",
+"foiz": 2.32
+},
+{
+"ism": "Frank",
+"foiz": 2.24
+},
+{
+"ism": "Robert",
+"foiz": 2.22
+},
+{
+"ism": "Edward",
+"foiz": 1.74
+},
+{
+"ism": "Henry",
+"foiz": 1.64
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.4
+},
+{
+"ism": "Anna",
+"foiz": 2.19
+},
+{
+"ism": "Helen",
+"foiz": 1.82
+},
+{
+"ism": "Margaret",
+"foiz": 1.67
+},
+{
+"ism": "Ruth",
+"foiz": 1.56
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.39
+},
+{
+"ism": "Florence",
+"foiz": 1.36
+},
+{
+"ism": "Ethel",
+"foiz": 1.28
+},
+{
+"ism": "Marie",
+"foiz": 1.24
+},
+{
+"ism": "Emma",
+"foiz": 1.09
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1898": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.18
+},
+{
+"ism": "William",
+"foiz": 5.6
+},
+{
+"ism": "James",
+"foiz": 4.03
+},
+{
+"ism": "George",
+"foiz": 3.67
+},
+{
+"ism": "Charles",
+"foiz": 2.69
+},
+{
+"ism": "Joseph",
+"foiz": 2.4
+},
+{
+"ism": "Robert",
+"foiz": 2.22
+},
+{
+"ism": "Frank",
+"foiz": 2.21
+},
+{
+"ism": "Edward",
+"foiz": 1.77
+},
+{
+"ism": "Thomas",
+"foiz": 1.64
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.25
+},
+{
+"ism": "Anna",
+"foiz": 2.11
+},
+{
+"ism": "Helen",
+"foiz": 1.91
+},
+{
+"ism": "Margaret",
+"foiz": 1.71
+},
+{
+"ism": "Ruth",
+"foiz": 1.55
+},
+{
+"ism": "Florence",
+"foiz": 1.38
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.33
+},
+{
+"ism": "Ethel",
+"foiz": 1.29
+},
+{
+"ism": "Marie",
+"foiz": 1.25
+},
+{
+"ism": "Lillian",
+"foiz": 1.12
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1899": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.07
+},
+{
+"ism": "William",
+"foiz": 5.28
+},
+{
+"ism": "James",
+"foiz": 3.99
+},
+{
+"ism": "George",
+"foiz": 3.49
+},
+{
+"ism": "Charles",
+"foiz": 2.73
+},
+{
+"ism": "Joseph",
+"foiz": 2.33
+},
+{
+"ism": "Robert",
+"foiz": 2.26
+},
+{
+"ism": "Frank",
+"foiz": 2.21
+},
+{
+"ism": "Edward",
+"foiz": 1.65
+},
+{
+"ism": "Henry",
+"foiz": 1.59
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.32
+},
+{
+"ism": "Anna",
+"foiz": 2.07
+},
+{
+"ism": "Helen",
+"foiz": 2.04
+},
+{
+"ism": "Margaret",
+"foiz": 1.72
+},
+{
+"ism": "Ruth",
+"foiz": 1.58
+},
+{
+"ism": "Florence",
+"foiz": 1.34
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.33
+},
+{
+"ism": "Marie",
+"foiz": 1.28
+},
+{
+"ism": "Ethel",
+"foiz": 1.21
+},
+{
+"ism": "Lillian",
+"foiz": 1.09
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1900": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 6.06
+},
+{
+"ism": "William",
+"foiz": 5.29
+},
+{
+"ism": "James",
+"foiz": 4.47
+},
+{
+"ism": "George",
+"foiz": 3.33
+},
+{
+"ism": "Charles",
+"foiz": 2.53
+},
+{
+"ism": "Robert",
+"foiz": 2.36
+},
+{
+"ism": "Joseph",
+"foiz": 2.29
+},
+{
+"ism": "Frank",
+"foiz": 2.14
+},
+{
+"ism": "Edward",
+"foiz": 1.68
+},
+{
+"ism": "Henry",
+"foiz": 1.61
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.26
+},
+{
+"ism": "Helen",
+"foiz": 2.0
+},
+{
+"ism": "Anna",
+"foiz": 1.92
+},
+{
+"ism": "Margaret",
+"foiz": 1.67
+},
+{
+"ism": "Ruth",
+"foiz": 1.5
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.29
+},
+{
+"ism": "Florence",
+"foiz": 1.23
+},
+{
+"ism": "Ethel",
+"foiz": 1.23
+},
+{
+"ism": "Marie",
+"foiz": 1.21
+},
+{
+"ism": "Lillian",
+"foiz": 1.07
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1901": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.97
+},
+{
+"ism": "William",
+"foiz": 5.18
+},
+{
+"ism": "James",
+"foiz": 4.1
+},
+{
+"ism": "George",
+"foiz": 3.12
+},
+{
+"ism": "Charles",
+"foiz": 2.64
+},
+{
+"ism": "Joseph",
+"foiz": 2.39
+},
+{
+"ism": "Robert",
+"foiz": 2.2
+},
+{
+"ism": "Frank",
+"foiz": 2.08
+},
+{
+"ism": "Edward",
+"foiz": 1.66
+},
+{
+"ism": "Henry",
+"foiz": 1.62
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.17
+},
+{
+"ism": "Helen",
+"foiz": 2.06
+},
+{
+"ism": "Anna",
+"foiz": 1.94
+},
+{
+"ism": "Margaret",
+"foiz": 1.74
+},
+{
+"ism": "Ruth",
+"foiz": 1.56
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.26
+},
+{
+"ism": "Marie",
+"foiz": 1.24
+},
+{
+"ism": "Florence",
+"foiz": 1.23
+},
+{
+"ism": "Ethel",
+"foiz": 1.21
+},
+{
+"ism": "Lillian",
+"foiz": 1.05
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1902": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.96
+},
+{
+"ism": "William",
+"foiz": 4.98
+},
+{
+"ism": "James",
+"foiz": 4.21
+},
+{
+"ism": "George",
+"foiz": 3.18
+},
+{
+"ism": "Charles",
+"foiz": 2.53
+},
+{
+"ism": "Robert",
+"foiz": 2.4
+},
+{
+"ism": "Joseph",
+"foiz": 2.33
+},
+{
+"ism": "Frank",
+"foiz": 2.08
+},
+{
+"ism": "Edward",
+"foiz": 1.73
+},
+{
+"ism": "Henry",
+"foiz": 1.62
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.17
+},
+{
+"ism": "Helen",
+"foiz": 2.13
+},
+{
+"ism": "Anna",
+"foiz": 1.89
+},
+{
+"ism": "Margaret",
+"foiz": 1.79
+},
+{
+"ism": "Ruth",
+"foiz": 1.56
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.32
+},
+{
+"ism": "Florence",
+"foiz": 1.25
+},
+{
+"ism": "Marie",
+"foiz": 1.22
+},
+{
+"ism": "Ethel",
+"foiz": 1.18
+},
+{
+"ism": "Alice",
+"foiz": 1.12
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1903": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.88
+},
+{
+"ism": "William",
+"foiz": 4.88
+},
+{
+"ism": "James",
+"foiz": 4.24
+},
+{
+"ism": "George",
+"foiz": 3.06
+},
+{
+"ism": "Charles",
+"foiz": 2.48
+},
+{
+"ism": "Joseph",
+"foiz": 2.41
+},
+{
+"ism": "Robert",
+"foiz": 2.35
+},
+{
+"ism": "Frank",
+"foiz": 2.04
+},
+{
+"ism": "Edward",
+"foiz": 1.75
+},
+{
+"ism": "Thomas",
+"foiz": 1.52
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.13
+},
+{
+"ism": "Helen",
+"foiz": 2.2
+},
+{
+"ism": "Anna",
+"foiz": 1.83
+},
+{
+"ism": "Margaret",
+"foiz": 1.81
+},
+{
+"ism": "Ruth",
+"foiz": 1.62
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.34
+},
+{
+"ism": "Florence",
+"foiz": 1.25
+},
+{
+"ism": "Marie",
+"foiz": 1.25
+},
+{
+"ism": "Ethel",
+"foiz": 1.17
+},
+{
+"ism": "Mildred",
+"foiz": 1.11
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1904": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.85
+},
+{
+"ism": "William",
+"foiz": 4.63
+},
+{
+"ism": "James",
+"foiz": 4.23
+},
+{
+"ism": "George",
+"foiz": 3.05
+},
+{
+"ism": "Robert",
+"foiz": 2.46
+},
+{
+"ism": "Charles",
+"foiz": 2.46
+},
+{
+"ism": "Joseph",
+"foiz": 2.38
+},
+{
+"ism": "Frank",
+"foiz": 2.02
+},
+{
+"ism": "Edward",
+"foiz": 1.69
+},
+{
+"ism": "Henry",
+"foiz": 1.51
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.12
+},
+{
+"ism": "Helen",
+"foiz": 2.22
+},
+{
+"ism": "Anna",
+"foiz": 1.82
+},
+{
+"ism": "Margaret",
+"foiz": 1.81
+},
+{
+"ism": "Ruth",
+"foiz": 1.68
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.31
+},
+{
+"ism": "Marie",
+"foiz": 1.23
+},
+{
+"ism": "Florence",
+"foiz": 1.22
+},
+{
+"ism": "Mildred",
+"foiz": 1.21
+},
+{
+"ism": "Dorothy",
+"foiz": 1.19
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1905": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.63
+},
+{
+"ism": "William",
+"foiz": 4.54
+},
+{
+"ism": "James",
+"foiz": 4.22
+},
+{
+"ism": "George",
+"foiz": 2.97
+},
+{
+"ism": "Charles",
+"foiz": 2.52
+},
+{
+"ism": "Robert",
+"foiz": 2.38
+},
+{
+"ism": "Joseph",
+"foiz": 2.31
+},
+{
+"ism": "Frank",
+"foiz": 1.98
+},
+{
+"ism": "Edward",
+"foiz": 1.65
+},
+{
+"ism": "Thomas",
+"foiz": 1.49
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.19
+},
+{
+"ism": "Helen",
+"foiz": 2.2
+},
+{
+"ism": "Margaret",
+"foiz": 1.84
+},
+{
+"ism": "Anna",
+"foiz": 1.75
+},
+{
+"ism": "Ruth",
+"foiz": 1.64
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.33
+},
+{
+"ism": "Dorothy",
+"foiz": 1.27
+},
+{
+"ism": "Mildred",
+"foiz": 1.21
+},
+{
+"ism": "Marie",
+"foiz": 1.18
+},
+{
+"ism": "Alice",
+"foiz": 1.17
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1906": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.74
+},
+{
+"ism": "William",
+"foiz": 4.56
+},
+{
+"ism": "James",
+"foiz": 4.1
+},
+{
+"ism": "George",
+"foiz": 2.92
+},
+{
+"ism": "Robert",
+"foiz": 2.52
+},
+{
+"ism": "Charles",
+"foiz": 2.5
+},
+{
+"ism": "Joseph",
+"foiz": 2.45
+},
+{
+"ism": "Frank",
+"foiz": 1.94
+},
+{
+"ism": "Edward",
+"foiz": 1.66
+},
+{
+"ism": "Thomas",
+"foiz": 1.51
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.22
+},
+{
+"ism": "Helen",
+"foiz": 2.29
+},
+{
+"ism": "Margaret",
+"foiz": 1.95
+},
+{
+"ism": "Anna",
+"foiz": 1.75
+},
+{
+"ism": "Ruth",
+"foiz": 1.64
+},
+{
+"ism": "Dorothy",
+"foiz": 1.38
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.38
+},
+{
+"ism": "Alice",
+"foiz": 1.34
+},
+{
+"ism": "Mildred",
+"foiz": 1.24
+},
+{
+"ism": "Florence",
+"foiz": 1.18
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1907": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.66
+},
+{
+"ism": "William",
+"foiz": 4.35
+},
+{
+"ism": "James",
+"foiz": 4.23
+},
+{
+"ism": "George",
+"foiz": 2.8
+},
+{
+"ism": "Robert",
+"foiz": 2.54
+},
+{
+"ism": "Charles",
+"foiz": 2.45
+},
+{
+"ism": "Joseph",
+"foiz": 2.43
+},
+{
+"ism": "Frank",
+"foiz": 1.86
+},
+{
+"ism": "Edward",
+"foiz": 1.62
+},
+{
+"ism": "Henry",
+"foiz": 1.39
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.21
+},
+{
+"ism": "Helen",
+"foiz": 2.25
+},
+{
+"ism": "Margaret",
+"foiz": 1.99
+},
+{
+"ism": "Anna",
+"foiz": 1.65
+},
+{
+"ism": "Ruth",
+"foiz": 1.65
+},
+{
+"ism": "Dorothy",
+"foiz": 1.47
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.37
+},
+{
+"ism": "Mildred",
+"foiz": 1.27
+},
+{
+"ism": "Alice",
+"foiz": 1.22
+},
+{
+"ism": "Marie",
+"foiz": 1.15
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1908": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.62
+},
+{
+"ism": "William",
+"foiz": 4.52
+},
+{
+"ism": "James",
+"foiz": 4.21
+},
+{
+"ism": "George",
+"foiz": 2.76
+},
+{
+"ism": "Robert",
+"foiz": 2.54
+},
+{
+"ism": "Joseph",
+"foiz": 2.5
+},
+{
+"ism": "Charles",
+"foiz": 2.36
+},
+{
+"ism": "Frank",
+"foiz": 1.89
+},
+{
+"ism": "Edward",
+"foiz": 1.63
+},
+{
+"ism": "Thomas",
+"foiz": 1.38
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.26
+},
+{
+"ism": "Helen",
+"foiz": 2.38
+},
+{
+"ism": "Margaret",
+"foiz": 1.97
+},
+{
+"ism": "Ruth",
+"foiz": 1.74
+},
+{
+"ism": "Anna",
+"foiz": 1.65
+},
+{
+"ism": "Dorothy",
+"foiz": 1.61
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.38
+},
+{
+"ism": "Mildred",
+"foiz": 1.3
+},
+{
+"ism": "Alice",
+"foiz": 1.2
+},
+{
+"ism": "Marie",
+"foiz": 1.15
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1909": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.42
+},
+{
+"ism": "William",
+"foiz": 4.48
+},
+{
+"ism": "James",
+"foiz": 4.29
+},
+{
+"ism": "George",
+"foiz": 2.65
+},
+{
+"ism": "Robert",
+"foiz": 2.58
+},
+{
+"ism": "Joseph",
+"foiz": 2.46
+},
+{
+"ism": "Charles",
+"foiz": 2.28
+},
+{
+"ism": "Frank",
+"foiz": 1.84
+},
+{
+"ism": "Edward",
+"foiz": 1.66
+},
+{
+"ism": "Thomas",
+"foiz": 1.4
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.23
+},
+{
+"ism": "Helen",
+"foiz": 2.51
+},
+{
+"ism": "Margaret",
+"foiz": 2.0
+},
+{
+"ism": "Ruth",
+"foiz": 1.77
+},
+{
+"ism": "Dorothy",
+"foiz": 1.7
+},
+{
+"ism": "Anna",
+"foiz": 1.58
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.41
+},
+{
+"ism": "Mildred",
+"foiz": 1.37
+},
+{
+"ism": "Marie",
+"foiz": 1.17
+},
+{
+"ism": "Alice",
+"foiz": 1.13
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1910": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.49
+},
+{
+"ism": "James",
+"foiz": 4.41
+},
+{
+"ism": "William",
+"foiz": 4.24
+},
+{
+"ism": "Robert",
+"foiz": 2.69
+},
+{
+"ism": "George",
+"foiz": 2.61
+},
+{
+"ism": "Joseph",
+"foiz": 2.51
+},
+{
+"ism": "Charles",
+"foiz": 2.3
+},
+{
+"ism": "Frank",
+"foiz": 1.81
+},
+{
+"ism": "Edward",
+"foiz": 1.63
+},
+{
+"ism": "Henry",
+"foiz": 1.39
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.44
+},
+{
+"ism": "Helen",
+"foiz": 2.5
+},
+{
+"ism": "Margaret",
+"foiz": 1.96
+},
+{
+"ism": "Dorothy",
+"foiz": 1.74
+},
+{
+"ism": "Ruth",
+"foiz": 1.72
+},
+{
+"ism": "Anna",
+"foiz": 1.53
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.38
+},
+{
+"ism": "Mildred",
+"foiz": 1.36
+},
+{
+"ism": "Marie",
+"foiz": 1.14
+},
+{
+"ism": "Alice",
+"foiz": 1.11
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1911": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.57
+},
+{
+"ism": "William",
+"foiz": 4.39
+},
+{
+"ism": "James",
+"foiz": 4.12
+},
+{
+"ism": "George",
+"foiz": 2.73
+},
+{
+"ism": "Robert",
+"foiz": 2.7
+},
+{
+"ism": "Joseph",
+"foiz": 2.69
+},
+{
+"ism": "Charles",
+"foiz": 2.37
+},
+{
+"ism": "Frank",
+"foiz": 1.79
+},
+{
+"ism": "Edward",
+"foiz": 1.72
+},
+{
+"ism": "Thomas",
+"foiz": 1.36
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.52
+},
+{
+"ism": "Helen",
+"foiz": 2.67
+},
+{
+"ism": "Margaret",
+"foiz": 2.1
+},
+{
+"ism": "Dorothy",
+"foiz": 2.01
+},
+{
+"ism": "Ruth",
+"foiz": 1.81
+},
+{
+"ism": "Anna",
+"foiz": 1.53
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.43
+},
+{
+"ism": "Mildred",
+"foiz": 1.42
+},
+{
+"ism": "Marie",
+"foiz": 1.14
+},
+{
+"ism": "Frances",
+"foiz": 1.12
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1912": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.45
+},
+{
+"ism": "William",
+"foiz": 4.35
+},
+{
+"ism": "James",
+"foiz": 3.91
+},
+{
+"ism": "Robert",
+"foiz": 2.84
+},
+{
+"ism": "Joseph",
+"foiz": 2.67
+},
+{
+"ism": "George",
+"foiz": 2.6
+},
+{
+"ism": "Charles",
+"foiz": 2.45
+},
+{
+"ism": "Edward",
+"foiz": 1.76
+},
+{
+"ism": "Frank",
+"foiz": 1.75
+},
+{
+"ism": "Thomas",
+"foiz": 1.35
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.51
+},
+{
+"ism": "Helen",
+"foiz": 2.75
+},
+{
+"ism": "Dorothy",
+"foiz": 2.16
+},
+{
+"ism": "Margaret",
+"foiz": 2.14
+},
+{
+"ism": "Ruth",
+"foiz": 1.92
+},
+{
+"ism": "Mildred",
+"foiz": 1.49
+},
+{
+"ism": "Anna",
+"foiz": 1.46
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.45
+},
+{
+"ism": "Frances",
+"foiz": 1.14
+},
+{
+"ism": "Marie",
+"foiz": 1.13
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1913": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.47
+},
+{
+"ism": "William",
+"foiz": 4.39
+},
+{
+"ism": "James",
+"foiz": 3.89
+},
+{
+"ism": "Robert",
+"foiz": 2.93
+},
+{
+"ism": "Joseph",
+"foiz": 2.7
+},
+{
+"ism": "George",
+"foiz": 2.59
+},
+{
+"ism": "Charles",
+"foiz": 2.46
+},
+{
+"ism": "Edward",
+"foiz": 1.77
+},
+{
+"ism": "Frank",
+"foiz": 1.72
+},
+{
+"ism": "Thomas",
+"foiz": 1.32
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.6
+},
+{
+"ism": "Helen",
+"foiz": 2.88
+},
+{
+"ism": "Dorothy",
+"foiz": 2.24
+},
+{
+"ism": "Margaret",
+"foiz": 2.21
+},
+{
+"ism": "Ruth",
+"foiz": 1.92
+},
+{
+"ism": "Mildred",
+"foiz": 1.51
+},
+{
+"ism": "Anna",
+"foiz": 1.48
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.45
+},
+{
+"ism": "Frances",
+"foiz": 1.17
+},
+{
+"ism": "Marie",
+"foiz": 1.12
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1914": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.55
+},
+{
+"ism": "William",
+"foiz": 4.36
+},
+{
+"ism": "James",
+"foiz": 3.84
+},
+{
+"ism": "Robert",
+"foiz": 3.1
+},
+{
+"ism": "Joseph",
+"foiz": 2.76
+},
+{
+"ism": "George",
+"foiz": 2.58
+},
+{
+"ism": "Charles",
+"foiz": 2.48
+},
+{
+"ism": "Edward",
+"foiz": 1.8
+},
+{
+"ism": "Frank",
+"foiz": 1.76
+},
+{
+"ism": "Walter",
+"foiz": 1.31
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.69
+},
+{
+"ism": "Helen",
+"foiz": 2.92
+},
+{
+"ism": "Dorothy",
+"foiz": 2.36
+},
+{
+"ism": "Margaret",
+"foiz": 2.23
+},
+{
+"ism": "Ruth",
+"foiz": 1.99
+},
+{
+"ism": "Anna",
+"foiz": 1.49
+},
+{
+"ism": "Mildred",
+"foiz": 1.46
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.43
+},
+{
+"ism": "Frances",
+"foiz": 1.21
+},
+{
+"ism": "Marie",
+"foiz": 1.11
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1915": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.4
+},
+{
+"ism": "William",
+"foiz": 4.38
+},
+{
+"ism": "James",
+"foiz": 3.83
+},
+{
+"ism": "Robert",
+"foiz": 3.26
+},
+{
+"ism": "Joseph",
+"foiz": 2.62
+},
+{
+"ism": "George",
+"foiz": 2.53
+},
+{
+"ism": "Charles",
+"foiz": 2.49
+},
+{
+"ism": "Edward",
+"foiz": 1.8
+},
+{
+"ism": "Frank",
+"foiz": 1.7
+},
+{
+"ism": "Thomas",
+"foiz": 1.3
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.68
+},
+{
+"ism": "Helen",
+"foiz": 3.01
+},
+{
+"ism": "Dorothy",
+"foiz": 2.46
+},
+{
+"ism": "Margaret",
+"foiz": 2.25
+},
+{
+"ism": "Ruth",
+"foiz": 2.14
+},
+{
+"ism": "Mildred",
+"foiz": 1.49
+},
+{
+"ism": "Anna",
+"foiz": 1.48
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.38
+},
+{
+"ism": "Frances",
+"foiz": 1.25
+},
+{
+"ism": "Evelyn",
+"foiz": 1.13
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1916": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.42
+},
+{
+"ism": "William",
+"foiz": 4.38
+},
+{
+"ism": "James",
+"foiz": 3.85
+},
+{
+"ism": "Robert",
+"foiz": 3.44
+},
+{
+"ism": "Joseph",
+"foiz": 2.59
+},
+{
+"ism": "Charles",
+"foiz": 2.56
+},
+{
+"ism": "George",
+"foiz": 2.53
+},
+{
+"ism": "Edward",
+"foiz": 1.84
+},
+{
+"ism": "Frank",
+"foiz": 1.66
+},
+{
+"ism": "Thomas",
+"foiz": 1.3
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.66
+},
+{
+"ism": "Helen",
+"foiz": 3.01
+},
+{
+"ism": "Dorothy",
+"foiz": 2.53
+},
+{
+"ism": "Margaret",
+"foiz": 2.3
+},
+{
+"ism": "Ruth",
+"foiz": 2.14
+},
+{
+"ism": "Mildred",
+"foiz": 1.44
+},
+{
+"ism": "Anna",
+"foiz": 1.4
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.38
+},
+{
+"ism": "Frances",
+"foiz": 1.27
+},
+{
+"ism": "Virginia",
+"foiz": 1.15
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1917": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.41
+},
+{
+"ism": "William",
+"foiz": 4.42
+},
+{
+"ism": "James",
+"foiz": 3.89
+},
+{
+"ism": "Robert",
+"foiz": 3.67
+},
+{
+"ism": "Joseph",
+"foiz": 2.58
+},
+{
+"ism": "George",
+"foiz": 2.52
+},
+{
+"ism": "Charles",
+"foiz": 2.52
+},
+{
+"ism": "Edward",
+"foiz": 1.83
+},
+{
+"ism": "Frank",
+"foiz": 1.64
+},
+{
+"ism": "Thomas",
+"foiz": 1.32
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.72
+},
+{
+"ism": "Helen",
+"foiz": 3.05
+},
+{
+"ism": "Dorothy",
+"foiz": 2.57
+},
+{
+"ism": "Margaret",
+"foiz": 2.27
+},
+{
+"ism": "Ruth",
+"foiz": 2.1
+},
+{
+"ism": "Mildred",
+"foiz": 1.45
+},
+{
+"ism": "Anna",
+"foiz": 1.35
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.35
+},
+{
+"ism": "Frances",
+"foiz": 1.28
+},
+{
+"ism": "Virginia",
+"foiz": 1.27
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1918": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.39
+},
+{
+"ism": "William",
+"foiz": 4.32
+},
+{
+"ism": "James",
+"foiz": 4.02
+},
+{
+"ism": "Robert",
+"foiz": 3.87
+},
+{
+"ism": "Charles",
+"foiz": 2.57
+},
+{
+"ism": "George",
+"foiz": 2.51
+},
+{
+"ism": "Joseph",
+"foiz": 2.5
+},
+{
+"ism": "Edward",
+"foiz": 1.86
+},
+{
+"ism": "Frank",
+"foiz": 1.62
+},
+{
+"ism": "Thomas",
+"foiz": 1.33
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.6
+},
+{
+"ism": "Helen",
+"foiz": 3.01
+},
+{
+"ism": "Dorothy",
+"foiz": 2.66
+},
+{
+"ism": "Margaret",
+"foiz": 2.26
+},
+{
+"ism": "Ruth",
+"foiz": 2.12
+},
+{
+"ism": "Mildred",
+"foiz": 1.43
+},
+{
+"ism": "Virginia",
+"foiz": 1.37
+},
+{
+"ism": "Frances",
+"foiz": 1.34
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.32
+},
+{
+"ism": "Anna",
+"foiz": 1.3
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1919": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.27
+},
+{
+"ism": "William",
+"foiz": 4.33
+},
+{
+"ism": "James",
+"foiz": 4.17
+},
+{
+"ism": "Robert",
+"foiz": 4.04
+},
+{
+"ism": "Charles",
+"foiz": 2.48
+},
+{
+"ism": "George",
+"foiz": 2.48
+},
+{
+"ism": "Joseph",
+"foiz": 2.39
+},
+{
+"ism": "Edward",
+"foiz": 1.83
+},
+{
+"ism": "Frank",
+"foiz": 1.55
+},
+{
+"ism": "Thomas",
+"foiz": 1.32
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.6
+},
+{
+"ism": "Helen",
+"foiz": 2.87
+},
+{
+"ism": "Dorothy",
+"foiz": 2.7
+},
+{
+"ism": "Margaret",
+"foiz": 2.23
+},
+{
+"ism": "Ruth",
+"foiz": 2.09
+},
+{
+"ism": "Mildred",
+"foiz": 1.47
+},
+{
+"ism": "Virginia",
+"foiz": 1.33
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.3
+},
+{
+"ism": "Frances",
+"foiz": 1.29
+},
+{
+"ism": "Anna",
+"foiz": 1.23
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1920": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.17
+},
+{
+"ism": "William",
+"foiz": 4.56
+},
+{
+"ism": "Robert",
+"foiz": 4.42
+},
+{
+"ism": "James",
+"foiz": 4.35
+},
+{
+"ism": "Charles",
+"foiz": 2.57
+},
+{
+"ism": "George",
+"foiz": 2.44
+},
+{
+"ism": "Joseph",
+"foiz": 2.32
+},
+{
+"ism": "Edward",
+"foiz": 1.83
+},
+{
+"ism": "Frank",
+"foiz": 1.49
+},
+{
+"ism": "Richard",
+"foiz": 1.36
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.71
+},
+{
+"ism": "Dorothy",
+"foiz": 2.95
+},
+{
+"ism": "Helen",
+"foiz": 2.82
+},
+{
+"ism": "Margaret",
+"foiz": 2.25
+},
+{
+"ism": "Ruth",
+"foiz": 2.1
+},
+{
+"ism": "Mildred",
+"foiz": 1.45
+},
+{
+"ism": "Virginia",
+"foiz": 1.39
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.28
+},
+{
+"ism": "Frances",
+"foiz": 1.28
+},
+{
+"ism": "Anna",
+"foiz": 1.17
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1921": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.12
+},
+{
+"ism": "Robert",
+"foiz": 4.64
+},
+{
+"ism": "William",
+"foiz": 4.56
+},
+{
+"ism": "James",
+"foiz": 4.37
+},
+{
+"ism": "Charles",
+"foiz": 2.57
+},
+{
+"ism": "George",
+"foiz": 2.41
+},
+{
+"ism": "Joseph",
+"foiz": 2.3
+},
+{
+"ism": "Edward",
+"foiz": 1.83
+},
+{
+"ism": "Frank",
+"foiz": 1.47
+},
+{
+"ism": "Richard",
+"foiz": 1.44
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.78
+},
+{
+"ism": "Dorothy",
+"foiz": 3.06
+},
+{
+"ism": "Helen",
+"foiz": 2.72
+},
+{
+"ism": "Margaret",
+"foiz": 2.22
+},
+{
+"ism": "Ruth",
+"foiz": 2.01
+},
+{
+"ism": "Virginia",
+"foiz": 1.49
+},
+{
+"ism": "Mildred",
+"foiz": 1.4
+},
+{
+"ism": "Betty",
+"foiz": 1.38
+},
+{
+"ism": "Frances",
+"foiz": 1.25
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.23
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1922": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.09
+},
+{
+"ism": "Robert",
+"foiz": 4.78
+},
+{
+"ism": "William",
+"foiz": 4.54
+},
+{
+"ism": "James",
+"foiz": 4.43
+},
+{
+"ism": "Charles",
+"foiz": 2.56
+},
+{
+"ism": "George",
+"foiz": 2.43
+},
+{
+"ism": "Joseph",
+"foiz": 2.28
+},
+{
+"ism": "Edward",
+"foiz": 1.82
+},
+{
+"ism": "Richard",
+"foiz": 1.56
+},
+{
+"ism": "Frank",
+"foiz": 1.42
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.78
+},
+{
+"ism": "Dorothy",
+"foiz": 3.02
+},
+{
+"ism": "Helen",
+"foiz": 2.61
+},
+{
+"ism": "Margaret",
+"foiz": 2.15
+},
+{
+"ism": "Ruth",
+"foiz": 1.89
+},
+{
+"ism": "Betty",
+"foiz": 1.68
+},
+{
+"ism": "Virginia",
+"foiz": 1.53
+},
+{
+"ism": "Mildred",
+"foiz": 1.32
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.22
+},
+{
+"ism": "Frances",
+"foiz": 1.21
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1923": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "John",
+"foiz": 5.07
+},
+{
+"ism": "Robert",
+"foiz": 4.96
+},
+{
+"ism": "William",
+"foiz": 4.61
+},
+{
+"ism": "James",
+"foiz": 4.46
+},
+{
+"ism": "Charles",
+"foiz": 2.56
+},
+{
+"ism": "George",
+"foiz": 2.39
+},
+{
+"ism": "Joseph",
+"foiz": 2.26
+},
+{
+"ism": "Edward",
+"foiz": 1.82
+},
+{
+"ism": "Richard",
+"foiz": 1.67
+},
+{
+"ism": "Donald",
+"foiz": 1.45
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.72
+},
+{
+"ism": "Dorothy",
+"foiz": 3.12
+},
+{
+"ism": "Helen",
+"foiz": 2.52
+},
+{
+"ism": "Margaret",
+"foiz": 2.09
+},
+{
+"ism": "Betty",
+"foiz": 2.08
+},
+{
+"ism": "Ruth",
+"foiz": 1.89
+},
+{
+"ism": "Virginia",
+"foiz": 1.46
+},
+{
+"ism": "Mildred",
+"foiz": 1.28
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.24
+},
+{
+"ism": "Frances",
+"foiz": 1.19
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1924": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.2
+},
+{
+"ism": "John",
+"foiz": 5.05
+},
+{
+"ism": "William",
+"foiz": 4.58
+},
+{
+"ism": "James",
+"foiz": 4.53
+},
+{
+"ism": "Charles",
+"foiz": 2.61
+},
+{
+"ism": "George",
+"foiz": 2.34
+},
+{
+"ism": "Joseph",
+"foiz": 2.18
+},
+{
+"ism": "Richard",
+"foiz": 1.82
+},
+{
+"ism": "Edward",
+"foiz": 1.81
+},
+{
+"ism": "Donald",
+"foiz": 1.53
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.67
+},
+{
+"ism": "Dorothy",
+"foiz": 3.09
+},
+{
+"ism": "Helen",
+"foiz": 2.41
+},
+{
+"ism": "Betty",
+"foiz": 2.36
+},
+{
+"ism": "Margaret",
+"foiz": 2.05
+},
+{
+"ism": "Ruth",
+"foiz": 1.82
+},
+{
+"ism": "Virginia",
+"foiz": 1.44
+},
+{
+"ism": "Mildred",
+"foiz": 1.22
+},
+{
+"ism": "Doris",
+"foiz": 1.22
+},
+{
+"ism": "Frances",
+"foiz": 1.17
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1925": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.29
+},
+{
+"ism": "John",
+"foiz": 4.97
+},
+{
+"ism": "William",
+"foiz": 4.63
+},
+{
+"ism": "James",
+"foiz": 4.57
+},
+{
+"ism": "Charles",
+"foiz": 2.57
+},
+{
+"ism": "George",
+"foiz": 2.31
+},
+{
+"ism": "Joseph",
+"foiz": 2.14
+},
+{
+"ism": "Richard",
+"foiz": 2.02
+},
+{
+"ism": "Edward",
+"foiz": 1.74
+},
+{
+"ism": "Donald",
+"foiz": 1.67
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.59
+},
+{
+"ism": "Dorothy",
+"foiz": 3.05
+},
+{
+"ism": "Betty",
+"foiz": 2.6
+},
+{
+"ism": "Helen",
+"foiz": 2.31
+},
+{
+"ism": "Margaret",
+"foiz": 1.94
+},
+{
+"ism": "Ruth",
+"foiz": 1.76
+},
+{
+"ism": "Virginia",
+"foiz": 1.38
+},
+{
+"ism": "Doris",
+"foiz": 1.27
+},
+{
+"ism": "Mildred",
+"foiz": 1.14
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.1
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1926": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.34
+},
+{
+"ism": "John",
+"foiz": 4.9
+},
+{
+"ism": "James",
+"foiz": 4.64
+},
+{
+"ism": "William",
+"foiz": 4.53
+},
+{
+"ism": "Charles",
+"foiz": 2.58
+},
+{
+"ism": "George",
+"foiz": 2.26
+},
+{
+"ism": "Richard",
+"foiz": 2.2
+},
+{
+"ism": "Joseph",
+"foiz": 2.07
+},
+{
+"ism": "Donald",
+"foiz": 1.83
+},
+{
+"ism": "Edward",
+"foiz": 1.69
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.52
+},
+{
+"ism": "Dorothy",
+"foiz": 2.98
+},
+{
+"ism": "Betty",
+"foiz": 2.68
+},
+{
+"ism": "Helen",
+"foiz": 2.18
+},
+{
+"ism": "Margaret",
+"foiz": 1.88
+},
+{
+"ism": "Ruth",
+"foiz": 1.64
+},
+{
+"ism": "Doris",
+"foiz": 1.33
+},
+{
+"ism": "Virginia",
+"foiz": 1.31
+},
+{
+"ism": "Mildred",
+"foiz": 1.1
+},
+{
+"ism": "Frances",
+"foiz": 1.09
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1927": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.31
+},
+{
+"ism": "John",
+"foiz": 4.82
+},
+{
+"ism": "James",
+"foiz": 4.62
+},
+{
+"ism": "William",
+"foiz": 4.43
+},
+{
+"ism": "Charles",
+"foiz": 2.75
+},
+{
+"ism": "Richard",
+"foiz": 2.3
+},
+{
+"ism": "George",
+"foiz": 2.24
+},
+{
+"ism": "Donald",
+"foiz": 2.05
+},
+{
+"ism": "Joseph",
+"foiz": 2.02
+},
+{
+"ism": "Edward",
+"foiz": 1.65
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.71
+},
+{
+"ism": "Dorothy",
+"foiz": 2.91
+},
+{
+"ism": "Betty",
+"foiz": 2.86
+},
+{
+"ism": "Helen",
+"foiz": 2.05
+},
+{
+"ism": "Margaret",
+"foiz": 1.78
+},
+{
+"ism": "Ruth",
+"foiz": 1.57
+},
+{
+"ism": "Doris",
+"foiz": 1.34
+},
+{
+"ism": "Virginia",
+"foiz": 1.27
+},
+{
+"ism": "Shirley",
+"foiz": 1.08
+},
+{
+"ism": "Barbara",
+"foiz": 1.06
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1928": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.32
+},
+{
+"ism": "John",
+"foiz": 4.71
+},
+{
+"ism": "James",
+"foiz": 4.63
+},
+{
+"ism": "William",
+"foiz": 4.3
+},
+{
+"ism": "Charles",
+"foiz": 2.74
+},
+{
+"ism": "Richard",
+"foiz": 2.52
+},
+{
+"ism": "Donald",
+"foiz": 2.25
+},
+{
+"ism": "George",
+"foiz": 2.14
+},
+{
+"ism": "Joseph",
+"foiz": 1.96
+},
+{
+"ism": "Edward",
+"foiz": 1.62
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.59
+},
+{
+"ism": "Betty",
+"foiz": 3.02
+},
+{
+"ism": "Dorothy",
+"foiz": 2.82
+},
+{
+"ism": "Helen",
+"foiz": 1.92
+},
+{
+"ism": "Margaret",
+"foiz": 1.7
+},
+{
+"ism": "Ruth",
+"foiz": 1.49
+},
+{
+"ism": "Doris",
+"foiz": 1.39
+},
+{
+"ism": "Barbara",
+"foiz": 1.24
+},
+{
+"ism": "Virginia",
+"foiz": 1.21
+},
+{
+"ism": "Shirley",
+"foiz": 1.19
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1929": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.4
+},
+{
+"ism": "James",
+"foiz": 4.71
+},
+{
+"ism": "John",
+"foiz": 4.7
+},
+{
+"ism": "William",
+"foiz": 4.32
+},
+{
+"ism": "Charles",
+"foiz": 2.7
+},
+{
+"ism": "Richard",
+"foiz": 2.67
+},
+{
+"ism": "Donald",
+"foiz": 2.45
+},
+{
+"ism": "George",
+"foiz": 2.08
+},
+{
+"ism": "Joseph",
+"foiz": 1.91
+},
+{
+"ism": "Edward",
+"foiz": 1.56
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.49
+},
+{
+"ism": "Betty",
+"foiz": 3.17
+},
+{
+"ism": "Dorothy",
+"foiz": 2.72
+},
+{
+"ism": "Helen",
+"foiz": 1.81
+},
+{
+"ism": "Margaret",
+"foiz": 1.66
+},
+{
+"ism": "Doris",
+"foiz": 1.42
+},
+{
+"ism": "Barbara",
+"foiz": 1.39
+},
+{
+"ism": "Ruth",
+"foiz": 1.38
+},
+{
+"ism": "Shirley",
+"foiz": 1.26
+},
+{
+"ism": "Patricia",
+"foiz": 1.18
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1930": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.5
+},
+{
+"ism": "James",
+"foiz": 4.78
+},
+{
+"ism": "John",
+"foiz": 4.64
+},
+{
+"ism": "William",
+"foiz": 4.19
+},
+{
+"ism": "Richard",
+"foiz": 2.85
+},
+{
+"ism": "Charles",
+"foiz": 2.82
+},
+{
+"ism": "Donald",
+"foiz": 2.57
+},
+{
+"ism": "George",
+"foiz": 2.02
+},
+{
+"ism": "Joseph",
+"foiz": 1.86
+},
+{
+"ism": "Edward",
+"foiz": 1.53
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.5
+},
+{
+"ism": "Betty",
+"foiz": 3.28
+},
+{
+"ism": "Dorothy",
+"foiz": 2.61
+},
+{
+"ism": "Helen",
+"foiz": 1.71
+},
+{
+"ism": "Margaret",
+"foiz": 1.57
+},
+{
+"ism": "Barbara",
+"foiz": 1.57
+},
+{
+"ism": "Patricia",
+"foiz": 1.35
+},
+{
+"ism": "Joan",
+"foiz": 1.33
+},
+{
+"ism": "Doris",
+"foiz": 1.32
+},
+{
+"ism": "Ruth",
+"foiz": 1.28
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1931": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.66
+},
+{
+"ism": "James",
+"foiz": 4.78
+},
+{
+"ism": "John",
+"foiz": 4.53
+},
+{
+"ism": "William",
+"foiz": 4.04
+},
+{
+"ism": "Richard",
+"foiz": 2.98
+},
+{
+"ism": "Charles",
+"foiz": 2.8
+},
+{
+"ism": "Donald",
+"foiz": 2.72
+},
+{
+"ism": "George",
+"foiz": 1.93
+},
+{
+"ism": "Joseph",
+"foiz": 1.81
+},
+{
+"ism": "Thomas",
+"foiz": 1.57
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.47
+},
+{
+"ism": "Betty",
+"foiz": 3.27
+},
+{
+"ism": "Dorothy",
+"foiz": 2.4
+},
+{
+"ism": "Barbara",
+"foiz": 1.98
+},
+{
+"ism": "Joan",
+"foiz": 1.73
+},
+{
+"ism": "Helen",
+"foiz": 1.6
+},
+{
+"ism": "Margaret",
+"foiz": 1.57
+},
+{
+"ism": "Patricia",
+"foiz": 1.49
+},
+{
+"ism": "Shirley",
+"foiz": 1.31
+},
+{
+"ism": "Doris",
+"foiz": 1.23
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1932": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.52
+},
+{
+"ism": "James",
+"foiz": 4.84
+},
+{
+"ism": "John",
+"foiz": 4.52
+},
+{
+"ism": "William",
+"foiz": 3.92
+},
+{
+"ism": "Richard",
+"foiz": 2.96
+},
+{
+"ism": "Charles",
+"foiz": 2.89
+},
+{
+"ism": "Donald",
+"foiz": 2.77
+},
+{
+"ism": "George",
+"foiz": 1.9
+},
+{
+"ism": "Joseph",
+"foiz": 1.73
+},
+{
+"ism": "Thomas",
+"foiz": 1.57
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.41
+},
+{
+"ism": "Betty",
+"foiz": 3.11
+},
+{
+"ism": "Barbara",
+"foiz": 2.38
+},
+{
+"ism": "Dorothy",
+"foiz": 2.26
+},
+{
+"ism": "Joan",
+"foiz": 1.9
+},
+{
+"ism": "Patricia",
+"foiz": 1.63
+},
+{
+"ism": "Margaret",
+"foiz": 1.49
+},
+{
+"ism": "Helen",
+"foiz": 1.48
+},
+{
+"ism": "Shirley",
+"foiz": 1.31
+},
+{
+"ism": "Doris",
+"foiz": 1.17
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1933": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.31
+},
+{
+"ism": "James",
+"foiz": 5.01
+},
+{
+"ism": "John",
+"foiz": 4.53
+},
+{
+"ism": "William",
+"foiz": 3.83
+},
+{
+"ism": "Richard",
+"foiz": 3.07
+},
+{
+"ism": "Charles",
+"foiz": 2.84
+},
+{
+"ism": "Donald",
+"foiz": 2.79
+},
+{
+"ism": "George",
+"foiz": 1.8
+},
+{
+"ism": "Joseph",
+"foiz": 1.68
+},
+{
+"ism": "Thomas",
+"foiz": 1.62
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.31
+},
+{
+"ism": "Betty",
+"foiz": 3.01
+},
+{
+"ism": "Barbara",
+"foiz": 2.58
+},
+{
+"ism": "Dorothy",
+"foiz": 2.11
+},
+{
+"ism": "Joan",
+"foiz": 1.84
+},
+{
+"ism": "Patricia",
+"foiz": 1.78
+},
+{
+"ism": "Margaret",
+"foiz": 1.46
+},
+{
+"ism": "Helen",
+"foiz": 1.4
+},
+{
+"ism": "Shirley",
+"foiz": 1.37
+},
+{
+"ism": "Doris",
+"foiz": 1.15
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1934": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.26
+},
+{
+"ism": "James",
+"foiz": 5.11
+},
+{
+"ism": "John",
+"foiz": 4.4
+},
+{
+"ism": "William",
+"foiz": 3.78
+},
+{
+"ism": "Richard",
+"foiz": 3.12
+},
+{
+"ism": "Donald",
+"foiz": 2.86
+},
+{
+"ism": "Charles",
+"foiz": 2.81
+},
+{
+"ism": "George",
+"foiz": 1.74
+},
+{
+"ism": "Thomas",
+"foiz": 1.64
+},
+{
+"ism": "Joseph",
+"foiz": 1.61
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.26
+},
+{
+"ism": "Betty",
+"foiz": 2.87
+},
+{
+"ism": "Barbara",
+"foiz": 2.7
+},
+{
+"ism": "Shirley",
+"foiz": 2.11
+},
+{
+"ism": "Dorothy",
+"foiz": 1.97
+},
+{
+"ism": "Patricia",
+"foiz": 1.93
+},
+{
+"ism": "Joan",
+"foiz": 1.8
+},
+{
+"ism": "Margaret",
+"foiz": 1.4
+},
+{
+"ism": "Helen",
+"foiz": 1.3
+},
+{
+"ism": "Nancy",
+"foiz": 1.25
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1935": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.29
+},
+{
+"ism": "James",
+"foiz": 5.14
+},
+{
+"ism": "John",
+"foiz": 4.44
+},
+{
+"ism": "William",
+"foiz": 3.76
+},
+{
+"ism": "Richard",
+"foiz": 3.17
+},
+{
+"ism": "Charles",
+"foiz": 2.8
+},
+{
+"ism": "Donald",
+"foiz": 2.77
+},
+{
+"ism": "George",
+"foiz": 1.73
+},
+{
+"ism": "Thomas",
+"foiz": 1.65
+},
+{
+"ism": "Joseph",
+"foiz": 1.61
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.07
+},
+{
+"ism": "Shirley",
+"foiz": 3.9
+},
+{
+"ism": "Barbara",
+"foiz": 2.82
+},
+{
+"ism": "Betty",
+"foiz": 2.64
+},
+{
+"ism": "Patricia",
+"foiz": 2.11
+},
+{
+"ism": "Dorothy",
+"foiz": 1.79
+},
+{
+"ism": "Joan",
+"foiz": 1.68
+},
+{
+"ism": "Margaret",
+"foiz": 1.35
+},
+{
+"ism": "Nancy",
+"foiz": 1.34
+},
+{
+"ism": "Helen",
+"foiz": 1.18
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1936": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.5
+},
+{
+"ism": "James",
+"foiz": 5.14
+},
+{
+"ism": "John",
+"foiz": 4.48
+},
+{
+"ism": "William",
+"foiz": 3.7
+},
+{
+"ism": "Richard",
+"foiz": 3.15
+},
+{
+"ism": "Charles",
+"foiz": 2.73
+},
+{
+"ism": "Donald",
+"foiz": 2.69
+},
+{
+"ism": "Thomas",
+"foiz": 1.72
+},
+{
+"ism": "George",
+"foiz": 1.71
+},
+{
+"ism": "David",
+"foiz": 1.64
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.05
+},
+{
+"ism": "Shirley",
+"foiz": 3.26
+},
+{
+"ism": "Barbara",
+"foiz": 2.94
+},
+{
+"ism": "Betty",
+"foiz": 2.4
+},
+{
+"ism": "Patricia",
+"foiz": 2.22
+},
+{
+"ism": "Dorothy",
+"foiz": 1.64
+},
+{
+"ism": "Joan",
+"foiz": 1.58
+},
+{
+"ism": "Nancy",
+"foiz": 1.55
+},
+{
+"ism": "Margaret",
+"foiz": 1.35
+},
+{
+"ism": "Carol",
+"foiz": 1.35
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1937": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.65
+},
+{
+"ism": "James",
+"foiz": 5.17
+},
+{
+"ism": "John",
+"foiz": 4.46
+},
+{
+"ism": "William",
+"foiz": 3.72
+},
+{
+"ism": "Richard",
+"foiz": 3.01
+},
+{
+"ism": "Charles",
+"foiz": 2.79
+},
+{
+"ism": "Donald",
+"foiz": 2.55
+},
+{
+"ism": "David",
+"foiz": 1.92
+},
+{
+"ism": "Thomas",
+"foiz": 1.81
+},
+{
+"ism": "George",
+"foiz": 1.69
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 5.05
+},
+{
+"ism": "Barbara",
+"foiz": 3.17
+},
+{
+"ism": "Patricia",
+"foiz": 2.44
+},
+{
+"ism": "Shirley",
+"foiz": 2.43
+},
+{
+"ism": "Betty",
+"foiz": 2.3
+},
+{
+"ism": "Carol",
+"foiz": 1.57
+},
+{
+"ism": "Nancy",
+"foiz": 1.55
+},
+{
+"ism": "Dorothy",
+"foiz": 1.5
+},
+{
+"ism": "Joan",
+"foiz": 1.39
+},
+{
+"ism": "Margaret",
+"foiz": 1.37
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1938": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.48
+},
+{
+"ism": "James",
+"foiz": 5.2
+},
+{
+"ism": "John",
+"foiz": 4.44
+},
+{
+"ism": "William",
+"foiz": 3.73
+},
+{
+"ism": "Richard",
+"foiz": 3.03
+},
+{
+"ism": "Charles",
+"foiz": 2.74
+},
+{
+"ism": "Donald",
+"foiz": 2.35
+},
+{
+"ism": "David",
+"foiz": 2.02
+},
+{
+"ism": "Thomas",
+"foiz": 1.88
+},
+{
+"ism": "Ronald",
+"foiz": 1.79
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.92
+},
+{
+"ism": "Barbara",
+"foiz": 3.44
+},
+{
+"ism": "Patricia",
+"foiz": 2.41
+},
+{
+"ism": "Betty",
+"foiz": 2.23
+},
+{
+"ism": "Shirley",
+"foiz": 2.08
+},
+{
+"ism": "Carol",
+"foiz": 1.7
+},
+{
+"ism": "Nancy",
+"foiz": 1.66
+},
+{
+"ism": "Dorothy",
+"foiz": 1.43
+},
+{
+"ism": "Margaret",
+"foiz": 1.34
+},
+{
+"ism": "Joan",
+"foiz": 1.25
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1939": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 5.26
+},
+{
+"ism": "James",
+"foiz": 5.26
+},
+{
+"ism": "John",
+"foiz": 4.5
+},
+{
+"ism": "William",
+"foiz": 3.71
+},
+{
+"ism": "Richard",
+"foiz": 3.12
+},
+{
+"ism": "Charles",
+"foiz": 2.72
+},
+{
+"ism": "David",
+"foiz": 2.24
+},
+{
+"ism": "Donald",
+"foiz": 2.12
+},
+{
+"ism": "Thomas",
+"foiz": 1.95
+},
+{
+"ism": "Ronald",
+"foiz": 1.75
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.84
+},
+{
+"ism": "Barbara",
+"foiz": 3.29
+},
+{
+"ism": "Patricia",
+"foiz": 2.62
+},
+{
+"ism": "Betty",
+"foiz": 2.08
+},
+{
+"ism": "Shirley",
+"foiz": 1.8
+},
+{
+"ism": "Carol",
+"foiz": 1.78
+},
+{
+"ism": "Nancy",
+"foiz": 1.74
+},
+{
+"ism": "Judith",
+"foiz": 1.47
+},
+{
+"ism": "Dorothy",
+"foiz": 1.34
+},
+{
+"ism": "Margaret",
+"foiz": 1.32
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1940": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.27
+},
+{
+"ism": "Robert",
+"foiz": 5.16
+},
+{
+"ism": "John",
+"foiz": 4.62
+},
+{
+"ism": "William",
+"foiz": 3.78
+},
+{
+"ism": "Richard",
+"foiz": 3.15
+},
+{
+"ism": "Charles",
+"foiz": 2.67
+},
+{
+"ism": "David",
+"foiz": 2.33
+},
+{
+"ism": "Thomas",
+"foiz": 2.02
+},
+{
+"ism": "Donald",
+"foiz": 1.95
+},
+{
+"ism": "Ronald",
+"foiz": 1.75
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.76
+},
+{
+"ism": "Barbara",
+"foiz": 3.11
+},
+{
+"ism": "Patricia",
+"foiz": 2.76
+},
+{
+"ism": "Judith",
+"foiz": 1.89
+},
+{
+"ism": "Betty",
+"foiz": 1.87
+},
+{
+"ism": "Carol",
+"foiz": 1.84
+},
+{
+"ism": "Nancy",
+"foiz": 1.67
+},
+{
+"ism": "Linda",
+"foiz": 1.56
+},
+{
+"ism": "Shirley",
+"foiz": 1.51
+},
+{
+"ism": "Sandra",
+"foiz": 1.37
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1941": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.32
+},
+{
+"ism": "Robert",
+"foiz": 5.12
+},
+{
+"ism": "John",
+"foiz": 4.59
+},
+{
+"ism": "William",
+"foiz": 3.81
+},
+{
+"ism": "Richard",
+"foiz": 3.12
+},
+{
+"ism": "Charles",
+"foiz": 2.61
+},
+{
+"ism": "David",
+"foiz": 2.43
+},
+{
+"ism": "Thomas",
+"foiz": 2.12
+},
+{
+"ism": "Ronald",
+"foiz": 1.94
+},
+{
+"ism": "Donald",
+"foiz": 1.8
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.66
+},
+{
+"ism": "Barbara",
+"foiz": 3.17
+},
+{
+"ism": "Patricia",
+"foiz": 2.96
+},
+{
+"ism": "Carol",
+"foiz": 1.94
+},
+{
+"ism": "Linda",
+"foiz": 1.9
+},
+{
+"ism": "Judith",
+"foiz": 1.87
+},
+{
+"ism": "Betty",
+"foiz": 1.68
+},
+{
+"ism": "Nancy",
+"foiz": 1.68
+},
+{
+"ism": "Sandra",
+"foiz": 1.57
+},
+{
+"ism": "Shirley",
+"foiz": 1.36
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1942": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.48
+},
+{
+"ism": "Robert",
+"foiz": 5.1
+},
+{
+"ism": "John",
+"foiz": 4.69
+},
+{
+"ism": "William",
+"foiz": 3.9
+},
+{
+"ism": "Richard",
+"foiz": 3.09
+},
+{
+"ism": "David",
+"foiz": 2.55
+},
+{
+"ism": "Charles",
+"foiz": 2.55
+},
+{
+"ism": "Thomas",
+"foiz": 2.21
+},
+{
+"ism": "Ronald",
+"foiz": 1.93
+},
+{
+"ism": "Donald",
+"foiz": 1.7
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.55
+},
+{
+"ism": "Barbara",
+"foiz": 3.22
+},
+{
+"ism": "Patricia",
+"foiz": 2.84
+},
+{
+"ism": "Linda",
+"foiz": 2.27
+},
+{
+"ism": "Carol",
+"foiz": 2.18
+},
+{
+"ism": "Sandra",
+"foiz": 1.8
+},
+{
+"ism": "Judith",
+"foiz": 1.78
+},
+{
+"ism": "Nancy",
+"foiz": 1.68
+},
+{
+"ism": "Betty",
+"foiz": 1.56
+},
+{
+"ism": "Carolyn",
+"foiz": 1.44
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1943": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.52
+},
+{
+"ism": "Robert",
+"foiz": 5.15
+},
+{
+"ism": "John",
+"foiz": 4.74
+},
+{
+"ism": "William",
+"foiz": 3.84
+},
+{
+"ism": "Richard",
+"foiz": 3.19
+},
+{
+"ism": "David",
+"foiz": 2.56
+},
+{
+"ism": "Charles",
+"foiz": 2.52
+},
+{
+"ism": "Thomas",
+"foiz": 2.26
+},
+{
+"ism": "Ronald",
+"foiz": 2.01
+},
+{
+"ism": "Michael",
+"foiz": 1.7
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.61
+},
+{
+"ism": "Barbara",
+"foiz": 3.03
+},
+{
+"ism": "Patricia",
+"foiz": 2.76
+},
+{
+"ism": "Linda",
+"foiz": 2.68
+},
+{
+"ism": "Carol",
+"foiz": 2.21
+},
+{
+"ism": "Sandra",
+"foiz": 1.81
+},
+{
+"ism": "Judith",
+"foiz": 1.76
+},
+{
+"ism": "Sharon",
+"foiz": 1.72
+},
+{
+"ism": "Nancy",
+"foiz": 1.67
+},
+{
+"ism": "Betty",
+"foiz": 1.51
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1944": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.54
+},
+{
+"ism": "Robert",
+"foiz": 5.1
+},
+{
+"ism": "John",
+"foiz": 4.8
+},
+{
+"ism": "William",
+"foiz": 3.77
+},
+{
+"ism": "Richard",
+"foiz": 3.29
+},
+{
+"ism": "David",
+"foiz": 2.69
+},
+{
+"ism": "Charles",
+"foiz": 2.49
+},
+{
+"ism": "Thomas",
+"foiz": 2.27
+},
+{
+"ism": "Michael",
+"foiz": 1.93
+},
+{
+"ism": "Ronald",
+"foiz": 1.84
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.57
+},
+{
+"ism": "Barbara",
+"foiz": 2.87
+},
+{
+"ism": "Linda",
+"foiz": 2.81
+},
+{
+"ism": "Patricia",
+"foiz": 2.7
+},
+{
+"ism": "Carol",
+"foiz": 2.23
+},
+{
+"ism": "Sandra",
+"foiz": 1.91
+},
+{
+"ism": "Nancy",
+"foiz": 1.7
+},
+{
+"ism": "Judith",
+"foiz": 1.64
+},
+{
+"ism": "Sharon",
+"foiz": 1.64
+},
+{
+"ism": "Betty",
+"foiz": 1.44
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1945": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.43
+},
+{
+"ism": "Robert",
+"foiz": 5.1
+},
+{
+"ism": "John",
+"foiz": 4.82
+},
+{
+"ism": "William",
+"foiz": 3.66
+},
+{
+"ism": "Richard",
+"foiz": 3.36
+},
+{
+"ism": "David",
+"foiz": 2.71
+},
+{
+"ism": "Charles",
+"foiz": 2.37
+},
+{
+"ism": "Thomas",
+"foiz": 2.32
+},
+{
+"ism": "Michael",
+"foiz": 2.18
+},
+{
+"ism": "Ronald",
+"foiz": 1.73
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.41
+},
+{
+"ism": "Linda",
+"foiz": 3.08
+},
+{
+"ism": "Barbara",
+"foiz": 2.84
+},
+{
+"ism": "Patricia",
+"foiz": 2.66
+},
+{
+"ism": "Carol",
+"foiz": 2.26
+},
+{
+"ism": "Sandra",
+"foiz": 1.83
+},
+{
+"ism": "Nancy",
+"foiz": 1.59
+},
+{
+"ism": "Sharon",
+"foiz": 1.55
+},
+{
+"ism": "Judith",
+"foiz": 1.5
+},
+{
+"ism": "Susan",
+"foiz": 1.43
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1946": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.3
+},
+{
+"ism": "Robert",
+"foiz": 5.09
+},
+{
+"ism": "John",
+"foiz": 4.8
+},
+{
+"ism": "William",
+"foiz": 3.64
+},
+{
+"ism": "Richard",
+"foiz": 3.57
+},
+{
+"ism": "David",
+"foiz": 2.82
+},
+{
+"ism": "Michael",
+"foiz": 2.5
+},
+{
+"ism": "Thomas",
+"foiz": 2.35
+},
+{
+"ism": "Charles",
+"foiz": 2.32
+},
+{
+"ism": "Ronald",
+"foiz": 1.93
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 4.18
+},
+{
+"ism": "Linda",
+"foiz": 3.27
+},
+{
+"ism": "Patricia",
+"foiz": 2.87
+},
+{
+"ism": "Barbara",
+"foiz": 2.8
+},
+{
+"ism": "Carol",
+"foiz": 2.12
+},
+{
+"ism": "Sandra",
+"foiz": 1.96
+},
+{
+"ism": "Nancy",
+"foiz": 1.76
+},
+{
+"ism": "Susan",
+"foiz": 1.75
+},
+{
+"ism": "Sharon",
+"foiz": 1.73
+},
+{
+"ism": "Judith",
+"foiz": 1.38
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1947": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 5.1
+},
+{
+"ism": "Robert",
+"foiz": 4.94
+},
+{
+"ism": "John",
+"foiz": 4.76
+},
+{
+"ism": "William",
+"foiz": 3.61
+},
+{
+"ism": "Richard",
+"foiz": 3.15
+},
+{
+"ism": "David",
+"foiz": 3.11
+},
+{
+"ism": "Michael",
+"foiz": 2.72
+},
+{
+"ism": "Thomas",
+"foiz": 2.42
+},
+{
+"ism": "Charles",
+"foiz": 2.19
+},
+{
+"ism": "Larry",
+"foiz": 1.88
+}
+],
+"qizlar_top10": [
+{
+"ism": "Linda",
+"foiz": 5.48
+},
+{
+"ism": "Mary",
+"foiz": 3.94
+},
+{
+"ism": "Patricia",
+"foiz": 2.82
+},
+{
+"ism": "Barbara",
+"foiz": 2.68
+},
+{
+"ism": "Sandra",
+"foiz": 1.91
+},
+{
+"ism": "Carol",
+"foiz": 1.84
+},
+{
+"ism": "Nancy",
+"foiz": 1.79
+},
+{
+"ism": "Susan",
+"foiz": 1.76
+},
+{
+"ism": "Sharon",
+"foiz": 1.57
+},
+{
+"ism": "Donna",
+"foiz": 1.29
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1948": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 4.97
+},
+{
+"ism": "Robert",
+"foiz": 4.8
+},
+{
+"ism": "John",
+"foiz": 4.64
+},
+{
+"ism": "William",
+"foiz": 3.48
+},
+{
+"ism": "David",
+"foiz": 3.18
+},
+{
+"ism": "Michael",
+"foiz": 2.95
+},
+{
+"ism": "Richard",
+"foiz": 2.86
+},
+{
+"ism": "Thomas",
+"foiz": 2.46
+},
+{
+"ism": "Charles",
+"foiz": 2.17
+},
+{
+"ism": "Ronald",
+"foiz": 1.88
+}
+],
+"qizlar_top10": [
+{
+"ism": "Linda",
+"foiz": 5.52
+},
+{
+"ism": "Mary",
+"foiz": 3.94
+},
+{
+"ism": "Barbara",
+"foiz": 2.69
+},
+{
+"ism": "Patricia",
+"foiz": 2.65
+},
+{
+"ism": "Susan",
+"foiz": 2.07
+},
+{
+"ism": "Sandra",
+"foiz": 1.78
+},
+{
+"ism": "Nancy",
+"foiz": 1.69
+},
+{
+"ism": "Carol",
+"foiz": 1.66
+},
+{
+"ism": "Sharon",
+"foiz": 1.5
+},
+{
+"ism": "Kathleen",
+"foiz": 1.33
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1949": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 4.82
+},
+{
+"ism": "Robert",
+"foiz": 4.65
+},
+{
+"ism": "John",
+"foiz": 4.5
+},
+{
+"ism": "William",
+"foiz": 3.41
+},
+{
+"ism": "Michael",
+"foiz": 3.33
+},
+{
+"ism": "David",
+"foiz": 3.31
+},
+{
+"ism": "Richard",
+"foiz": 2.83
+},
+{
+"ism": "Thomas",
+"foiz": 2.51
+},
+{
+"ism": "Charles",
+"foiz": 2.22
+},
+{
+"ism": "Larry",
+"foiz": 1.77
+}
+],
+"qizlar_top10": [
+{
+"ism": "Linda",
+"foiz": 5.18
+},
+{
+"ism": "Mary",
+"foiz": 3.81
+},
+{
+"ism": "Patricia",
+"foiz": 2.64
+},
+{
+"ism": "Barbara",
+"foiz": 2.43
+},
+{
+"ism": "Susan",
+"foiz": 2.15
+},
+{
+"ism": "Sandra",
+"foiz": 1.75
+},
+{
+"ism": "Nancy",
+"foiz": 1.67
+},
+{
+"ism": "Carol",
+"foiz": 1.53
+},
+{
+"ism": "Kathleen",
+"foiz": 1.5
+},
+{
+"ism": "Sharon",
+"foiz": 1.46
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1950": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 4.73
+},
+{
+"ism": "Robert",
+"foiz": 4.59
+},
+{
+"ism": "John",
+"foiz": 4.37
+},
+{
+"ism": "Michael",
+"foiz": 3.58
+},
+{
+"ism": "David",
+"foiz": 3.34
+},
+{
+"ism": "William",
+"foiz": 3.34
+},
+{
+"ism": "Richard",
+"foiz": 2.8
+},
+{
+"ism": "Thomas",
+"foiz": 2.51
+},
+{
+"ism": "Charles",
+"foiz": 2.15
+},
+{
+"ism": "Gary",
+"foiz": 1.85
+}
+],
+"qizlar_top10": [
+{
+"ism": "Linda",
+"foiz": 4.57
+},
+{
+"ism": "Mary",
+"foiz": 3.72
+},
+{
+"ism": "Patricia",
+"foiz": 2.72
+},
+{
+"ism": "Barbara",
+"foiz": 2.36
+},
+{
+"ism": "Susan",
+"foiz": 2.16
+},
+{
+"ism": "Nancy",
+"foiz": 1.68
+},
+{
+"ism": "Deborah",
+"foiz": 1.65
+},
+{
+"ism": "Sandra",
+"foiz": 1.64
+},
+{
+"ism": "Carol",
+"foiz": 1.49
+},
+{
+"ism": "Kathleen",
+"foiz": 1.46
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1951": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 4.57
+},
+{
+"ism": "Robert",
+"foiz": 4.52
+},
+{
+"ism": "John",
+"foiz": 4.27
+},
+{
+"ism": "Michael",
+"foiz": 3.81
+},
+{
+"ism": "David",
+"foiz": 3.39
+},
+{
+"ism": "William",
+"foiz": 3.28
+},
+{
+"ism": "Richard",
+"foiz": 2.85
+},
+{
+"ism": "Thomas",
+"foiz": 2.53
+},
+{
+"ism": "Charles",
+"foiz": 2.06
+},
+{
+"ism": "Gary",
+"foiz": 2.0
+}
+],
+"qizlar_top10": [
+{
+"ism": "Linda",
+"foiz": 4.0
+},
+{
+"ism": "Mary",
+"foiz": 3.56
+},
+{
+"ism": "Patricia",
+"foiz": 3.06
+},
+{
+"ism": "Deborah",
+"foiz": 2.28
+},
+{
+"ism": "Barbara",
+"foiz": 2.2
+},
+{
+"ism": "Susan",
+"foiz": 2.18
+},
+{
+"ism": "Nancy",
+"foiz": 1.64
+},
+{
+"ism": "Karen",
+"foiz": 1.52
+},
+{
+"ism": "Sandra",
+"foiz": 1.5
+},
+{
+"ism": "Kathleen",
+"foiz": 1.45
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1952": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "James",
+"foiz": 4.41
+},
+{
+"ism": "Robert",
+"foiz": 4.39
+},
+{
+"ism": "John",
+"foiz": 4.21
+},
+{
+"ism": "Michael",
+"foiz": 4.0
+},
+{
+"ism": "David",
+"foiz": 3.64
+},
+{
+"ism": "William",
+"foiz": 3.19
+},
+{
+"ism": "Richard",
+"foiz": 2.96
+},
+{
+"ism": "Thomas",
+"foiz": 2.46
+},
+{
+"ism": "Charles",
+"foiz": 1.97
+},
+{
+"ism": "Gary",
+"foiz": 1.96
+}
+],
+"qizlar_top10": [
+{
+"ism": "Linda",
+"foiz": 3.53
+},
+{
+"ism": "Mary",
+"foiz": 3.45
+},
+{
+"ism": "Patricia",
+"foiz": 2.79
+},
+{
+"ism": "Deborah",
+"foiz": 2.62
+},
+{
+"ism": "Susan",
+"foiz": 2.17
+},
+{
+"ism": "Barbara",
+"foiz": 2.1
+},
+{
+"ism": "Nancy",
+"foiz": 1.67
+},
+{
+"ism": "Karen",
+"foiz": 1.52
+},
+{
+"ism": "Debra",
+"foiz": 1.41
+},
+{
+"ism": "Sandra",
+"foiz": 1.37
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1953": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Robert",
+"foiz": 4.31
+},
+{
+"ism": "James",
+"foiz": 4.3
+},
+{
+"ism": "Michael",
+"foiz": 4.21
+},
+{
+"ism": "John",
+"foiz": 4.0
+},
+{
+"ism": "David",
+"foiz": 3.8
+},
+{
+"ism": "William",
+"foiz": 3.09
+},
+{
+"ism": "Richard",
+"foiz": 2.91
+},
+{
+"ism": "Thomas",
+"foiz": 2.35
+},
+{
+"ism": "Charles",
+"foiz": 1.92
+},
+{
+"ism": "Gary",
+"foiz": 1.85
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 3.34
+},
+{
+"ism": "Linda",
+"foiz": 3.18
+},
+{
+"ism": "Deborah",
+"foiz": 2.71
+},
+{
+"ism": "Patricia",
+"foiz": 2.64
+},
+{
+"ism": "Susan",
+"foiz": 2.3
+},
+{
+"ism": "Barbara",
+"foiz": 1.99
+},
+{
+"ism": "Debra",
+"foiz": 1.91
+},
+{
+"ism": "Nancy",
+"foiz": 1.59
+},
+{
+"ism": "Karen",
+"foiz": 1.55
+},
+{
+"ism": "Pamela",
+"foiz": 1.34
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1954": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.28
+},
+{
+"ism": "James",
+"foiz": 4.17
+},
+{
+"ism": "Robert",
+"foiz": 4.17
+},
+{
+"ism": "John",
+"foiz": 3.92
+},
+{
+"ism": "David",
+"foiz": 3.85
+},
+{
+"ism": "William",
+"foiz": 2.97
+},
+{
+"ism": "Richard",
+"foiz": 2.76
+},
+{
+"ism": "Thomas",
+"foiz": 2.28
+},
+{
+"ism": "Gary",
+"foiz": 1.83
+},
+{
+"ism": "Charles",
+"foiz": 1.81
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 3.42
+},
+{
+"ism": "Linda",
+"foiz": 2.78
+},
+{
+"ism": "Deborah",
+"foiz": 2.75
+},
+{
+"ism": "Patricia",
+"foiz": 2.47
+},
+{
+"ism": "Susan",
+"foiz": 2.37
+},
+{
+"ism": "Debra",
+"foiz": 2.3
+},
+{
+"ism": "Barbara",
+"foiz": 1.83
+},
+{
+"ism": "Karen",
+"foiz": 1.63
+},
+{
+"ism": "Nancy",
+"foiz": 1.52
+},
+{
+"ism": "Cynthia",
+"foiz": 1.39
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1955": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.23
+},
+{
+"ism": "David",
+"foiz": 4.13
+},
+{
+"ism": "James",
+"foiz": 4.03
+},
+{
+"ism": "Robert",
+"foiz": 4.01
+},
+{
+"ism": "John",
+"foiz": 3.83
+},
+{
+"ism": "William",
+"foiz": 2.87
+},
+{
+"ism": "Richard",
+"foiz": 2.56
+},
+{
+"ism": "Thomas",
+"foiz": 2.19
+},
+{
+"ism": "Mark",
+"foiz": 2.02
+},
+{
+"ism": "Steven",
+"foiz": 1.81
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 3.15
+},
+{
+"ism": "Deborah",
+"foiz": 2.61
+},
+{
+"ism": "Linda",
+"foiz": 2.56
+},
+{
+"ism": "Debra",
+"foiz": 2.52
+},
+{
+"ism": "Susan",
+"foiz": 2.36
+},
+{
+"ism": "Patricia",
+"foiz": 2.31
+},
+{
+"ism": "Barbara",
+"foiz": 1.68
+},
+{
+"ism": "Karen",
+"foiz": 1.66
+},
+{
+"ism": "Nancy",
+"foiz": 1.5
+},
+{
+"ism": "Donna",
+"foiz": 1.39
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1956": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.22
+},
+{
+"ism": "James",
+"foiz": 3.96
+},
+{
+"ism": "Robert",
+"foiz": 3.91
+},
+{
+"ism": "David",
+"foiz": 3.81
+},
+{
+"ism": "John",
+"foiz": 3.77
+},
+{
+"ism": "William",
+"foiz": 2.75
+},
+{
+"ism": "Richard",
+"foiz": 2.47
+},
+{
+"ism": "Mark",
+"foiz": 2.28
+},
+{
+"ism": "Thomas",
+"foiz": 2.09
+},
+{
+"ism": "Steven",
+"foiz": 1.79
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 3.0
+},
+{
+"ism": "Debra",
+"foiz": 2.35
+},
+{
+"ism": "Linda",
+"foiz": 2.33
+},
+{
+"ism": "Deborah",
+"foiz": 2.32
+},
+{
+"ism": "Susan",
+"foiz": 2.26
+},
+{
+"ism": "Patricia",
+"foiz": 2.1
+},
+{
+"ism": "Karen",
+"foiz": 1.94
+},
+{
+"ism": "Cynthia",
+"foiz": 1.57
+},
+{
+"ism": "Barbara",
+"foiz": 1.57
+},
+{
+"ism": "Donna",
+"foiz": 1.45
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1957": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.24
+},
+{
+"ism": "James",
+"foiz": 3.85
+},
+{
+"ism": "David",
+"foiz": 3.76
+},
+{
+"ism": "Robert",
+"foiz": 3.73
+},
+{
+"ism": "John",
+"foiz": 3.61
+},
+{
+"ism": "William",
+"foiz": 2.6
+},
+{
+"ism": "Mark",
+"foiz": 2.41
+},
+{
+"ism": "Richard",
+"foiz": 2.4
+},
+{
+"ism": "Thomas",
+"foiz": 2.04
+},
+{
+"ism": "Steven",
+"foiz": 1.68
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 2.91
+},
+{
+"ism": "Susan",
+"foiz": 2.19
+},
+{
+"ism": "Linda",
+"foiz": 2.12
+},
+{
+"ism": "Debra",
+"foiz": 2.04
+},
+{
+"ism": "Karen",
+"foiz": 1.94
+},
+{
+"ism": "Deborah",
+"foiz": 1.91
+},
+{
+"ism": "Cynthia",
+"foiz": 1.87
+},
+{
+"ism": "Patricia",
+"foiz": 1.87
+},
+{
+"ism": "Barbara",
+"foiz": 1.42
+},
+{
+"ism": "Donna",
+"foiz": 1.34
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1958": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.2
+},
+{
+"ism": "David",
+"foiz": 3.84
+},
+{
+"ism": "James",
+"foiz": 3.66
+},
+{
+"ism": "Robert",
+"foiz": 3.59
+},
+{
+"ism": "John",
+"foiz": 3.53
+},
+{
+"ism": "William",
+"foiz": 2.52
+},
+{
+"ism": "Mark",
+"foiz": 2.45
+},
+{
+"ism": "Richard",
+"foiz": 2.32
+},
+{
+"ism": "Thomas",
+"foiz": 1.95
+},
+{
+"ism": "Steven",
+"foiz": 1.53
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 2.7
+},
+{
+"ism": "Susan",
+"foiz": 2.19
+},
+{
+"ism": "Linda",
+"foiz": 2.03
+},
+{
+"ism": "Karen",
+"foiz": 1.86
+},
+{
+"ism": "Patricia",
+"foiz": 1.84
+},
+{
+"ism": "Debra",
+"foiz": 1.72
+},
+{
+"ism": "Deborah",
+"foiz": 1.6
+},
+{
+"ism": "Cynthia",
+"foiz": 1.5
+},
+{
+"ism": "Barbara",
+"foiz": 1.35
+},
+{
+"ism": "Donna",
+"foiz": 1.3
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1959": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.94
+},
+{
+"ism": "David",
+"foiz": 3.87
+},
+{
+"ism": "James",
+"foiz": 3.63
+},
+{
+"ism": "John",
+"foiz": 3.53
+},
+{
+"ism": "Robert",
+"foiz": 3.44
+},
+{
+"ism": "Mark",
+"foiz": 2.63
+},
+{
+"ism": "William",
+"foiz": 2.37
+},
+{
+"ism": "Richard",
+"foiz": 2.18
+},
+{
+"ism": "Thomas",
+"foiz": 1.86
+},
+{
+"ism": "Steven",
+"foiz": 1.55
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 2.62
+},
+{
+"ism": "Susan",
+"foiz": 2.0
+},
+{
+"ism": "Linda",
+"foiz": 1.94
+},
+{
+"ism": "Karen",
+"foiz": 1.77
+},
+{
+"ism": "Donna",
+"foiz": 1.75
+},
+{
+"ism": "Patricia",
+"foiz": 1.7
+},
+{
+"ism": "Debra",
+"foiz": 1.51
+},
+{
+"ism": "Cynthia",
+"foiz": 1.45
+},
+{
+"ism": "Deborah",
+"foiz": 1.42
+},
+{
+"ism": "Lisa",
+"foiz": 1.24
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1960": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "David",
+"foiz": 3.97
+},
+{
+"ism": "Michael",
+"foiz": 3.89
+},
+{
+"ism": "James",
+"foiz": 3.55
+},
+{
+"ism": "John",
+"foiz": 3.51
+},
+{
+"ism": "Robert",
+"foiz": 3.34
+},
+{
+"ism": "Mark",
+"foiz": 2.71
+},
+{
+"ism": "William",
+"foiz": 2.28
+},
+{
+"ism": "Richard",
+"foiz": 2.01
+},
+{
+"ism": "Thomas",
+"foiz": 1.81
+},
+{
+"ism": "Steven",
+"foiz": 1.57
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 2.48
+},
+{
+"ism": "Susan",
+"foiz": 1.88
+},
+{
+"ism": "Linda",
+"foiz": 1.79
+},
+{
+"ism": "Karen",
+"foiz": 1.75
+},
+{
+"ism": "Donna",
+"foiz": 1.64
+},
+{
+"ism": "Lisa",
+"foiz": 1.62
+},
+{
+"ism": "Patricia",
+"foiz": 1.54
+},
+{
+"ism": "Debra",
+"foiz": 1.29
+},
+{
+"ism": "Cynthia",
+"foiz": 1.28
+},
+{
+"ism": "Deborah",
+"foiz": 1.21
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1961": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.03
+},
+{
+"ism": "David",
+"foiz": 3.93
+},
+{
+"ism": "John",
+"foiz": 3.71
+},
+{
+"ism": "James",
+"foiz": 3.52
+},
+{
+"ism": "Robert",
+"foiz": 3.38
+},
+{
+"ism": "Mark",
+"foiz": 2.68
+},
+{
+"ism": "William",
+"foiz": 2.23
+},
+{
+"ism": "Richard",
+"foiz": 1.91
+},
+{
+"ism": "Thomas",
+"foiz": 1.74
+},
+{
+"ism": "Steven",
+"foiz": 1.5
+}
+],
+"qizlar_top10": [
+{
+"ism": "Mary",
+"foiz": 2.3
+},
+{
+"ism": "Lisa",
+"foiz": 2.06
+},
+{
+"ism": "Susan",
+"foiz": 1.81
+},
+{
+"ism": "Linda",
+"foiz": 1.71
+},
+{
+"ism": "Karen",
+"foiz": 1.67
+},
+{
+"ism": "Patricia",
+"foiz": 1.39
+},
+{
+"ism": "Donna",
+"foiz": 1.38
+},
+{
+"ism": "Cynthia",
+"foiz": 1.17
+},
+{
+"ism": "Sandra",
+"foiz": 1.16
+},
+{
+"ism": "Deborah",
+"foiz": 1.16
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1962": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.05
+},
+{
+"ism": "David",
+"foiz": 3.87
+},
+{
+"ism": "John",
+"foiz": 3.73
+},
+{
+"ism": "James",
+"foiz": 3.45
+},
+{
+"ism": "Robert",
+"foiz": 3.34
+},
+{
+"ism": "Mark",
+"foiz": 2.55
+},
+{
+"ism": "William",
+"foiz": 2.13
+},
+{
+"ism": "Richard",
+"foiz": 1.88
+},
+{
+"ism": "Thomas",
+"foiz": 1.74
+},
+{
+"ism": "Jeffrey",
+"foiz": 1.59
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 2.27
+},
+{
+"ism": "Mary",
+"foiz": 2.15
+},
+{
+"ism": "Susan",
+"foiz": 1.76
+},
+{
+"ism": "Karen",
+"foiz": 1.74
+},
+{
+"ism": "Linda",
+"foiz": 1.55
+},
+{
+"ism": "Patricia",
+"foiz": 1.31
+},
+{
+"ism": "Donna",
+"foiz": 1.27
+},
+{
+"ism": "Cynthia",
+"foiz": 1.19
+},
+{
+"ism": "Deborah",
+"foiz": 1.13
+},
+{
+"ism": "Sandra",
+"foiz": 1.11
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1963": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.06
+},
+{
+"ism": "John",
+"foiz": 3.81
+},
+{
+"ism": "David",
+"foiz": 3.8
+},
+{
+"ism": "James",
+"foiz": 3.45
+},
+{
+"ism": "Robert",
+"foiz": 3.39
+},
+{
+"ism": "Mark",
+"foiz": 2.39
+},
+{
+"ism": "William",
+"foiz": 2.15
+},
+{
+"ism": "Richard",
+"foiz": 1.97
+},
+{
+"ism": "Thomas",
+"foiz": 1.72
+},
+{
+"ism": "Jeffrey",
+"foiz": 1.54
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 2.82
+},
+{
+"ism": "Mary",
+"foiz": 2.09
+},
+{
+"ism": "Susan",
+"foiz": 1.71
+},
+{
+"ism": "Karen",
+"foiz": 1.63
+},
+{
+"ism": "Linda",
+"foiz": 1.39
+},
+{
+"ism": "Donna",
+"foiz": 1.28
+},
+{
+"ism": "Patricia",
+"foiz": 1.28
+},
+{
+"ism": "Lori",
+"foiz": 1.2
+},
+{
+"ism": "Sandra",
+"foiz": 1.09
+},
+{
+"ism": "Cynthia",
+"foiz": 1.09
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1964": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.08
+},
+{
+"ism": "John",
+"foiz": 4.07
+},
+{
+"ism": "David",
+"foiz": 3.7
+},
+{
+"ism": "James",
+"foiz": 3.6
+},
+{
+"ism": "Robert",
+"foiz": 3.45
+},
+{
+"ism": "Mark",
+"foiz": 2.23
+},
+{
+"ism": "William",
+"foiz": 2.18
+},
+{
+"ism": "Richard",
+"foiz": 1.98
+},
+{
+"ism": "Thomas",
+"foiz": 1.7
+},
+{
+"ism": "Jeffrey",
+"foiz": 1.52
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 2.77
+},
+{
+"ism": "Mary",
+"foiz": 2.09
+},
+{
+"ism": "Susan",
+"foiz": 1.61
+},
+{
+"ism": "Karen",
+"foiz": 1.55
+},
+{
+"ism": "Patricia",
+"foiz": 1.33
+},
+{
+"ism": "Kimberly",
+"foiz": 1.23
+},
+{
+"ism": "Donna",
+"foiz": 1.22
+},
+{
+"ism": "Linda",
+"foiz": 1.21
+},
+{
+"ism": "Cynthia",
+"foiz": 1.04
+},
+{
+"ism": "Tammy",
+"foiz": 1.02
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1965": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.28
+},
+{
+"ism": "John",
+"foiz": 3.78
+},
+{
+"ism": "David",
+"foiz": 3.58
+},
+{
+"ism": "James",
+"foiz": 3.57
+},
+{
+"ism": "Robert",
+"foiz": 3.33
+},
+{
+"ism": "William",
+"foiz": 2.12
+},
+{
+"ism": "Mark",
+"foiz": 2.02
+},
+{
+"ism": "Richard",
+"foiz": 1.94
+},
+{
+"ism": "Thomas",
+"foiz": 1.67
+},
+{
+"ism": "Jeffrey",
+"foiz": 1.56
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 3.3
+},
+{
+"ism": "Mary",
+"foiz": 1.88
+},
+{
+"ism": "Karen",
+"foiz": 1.8
+},
+{
+"ism": "Kimberly",
+"foiz": 1.58
+},
+{
+"ism": "Susan",
+"foiz": 1.44
+},
+{
+"ism": "Patricia",
+"foiz": 1.29
+},
+{
+"ism": "Donna",
+"foiz": 1.08
+},
+{
+"ism": "Linda",
+"foiz": 1.06
+},
+{
+"ism": "Cynthia",
+"foiz": 1.05
+},
+{
+"ism": "Angela",
+"foiz": 1.03
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1966": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.4
+},
+{
+"ism": "David",
+"foiz": 3.65
+},
+{
+"ism": "James",
+"foiz": 3.59
+},
+{
+"ism": "John",
+"foiz": 3.58
+},
+{
+"ism": "Robert",
+"foiz": 3.26
+},
+{
+"ism": "William",
+"foiz": 2.11
+},
+{
+"ism": "Mark",
+"foiz": 1.92
+},
+{
+"ism": "Richard",
+"foiz": 1.9
+},
+{
+"ism": "Jeffrey",
+"foiz": 1.66
+},
+{
+"ism": "Thomas",
+"foiz": 1.6
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 3.24
+},
+{
+"ism": "Kimberly",
+"foiz": 1.84
+},
+{
+"ism": "Mary",
+"foiz": 1.65
+},
+{
+"ism": "Michelle",
+"foiz": 1.55
+},
+{
+"ism": "Karen",
+"foiz": 1.45
+},
+{
+"ism": "Susan",
+"foiz": 1.35
+},
+{
+"ism": "Patricia",
+"foiz": 1.15
+},
+{
+"ism": "Tammy",
+"foiz": 1.06
+},
+{
+"ism": "Angela",
+"foiz": 1.06
+},
+{
+"ism": "Jennifer",
+"foiz": 1.04
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1967": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.63
+},
+{
+"ism": "David",
+"foiz": 3.75
+},
+{
+"ism": "James",
+"foiz": 3.47
+},
+{
+"ism": "John",
+"foiz": 3.46
+},
+{
+"ism": "Robert",
+"foiz": 3.17
+},
+{
+"ism": "William",
+"foiz": 2.11
+},
+{
+"ism": "Mark",
+"foiz": 1.96
+},
+{
+"ism": "Richard",
+"foiz": 1.89
+},
+{
+"ism": "Christopher",
+"foiz": 1.66
+},
+{
+"ism": "Brian",
+"foiz": 1.61
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 3.05
+},
+{
+"ism": "Kimberly",
+"foiz": 1.93
+},
+{
+"ism": "Michelle",
+"foiz": 1.8
+},
+{
+"ism": "Mary",
+"foiz": 1.48
+},
+{
+"ism": "Susan",
+"foiz": 1.3
+},
+{
+"ism": "Karen",
+"foiz": 1.26
+},
+{
+"ism": "Angela",
+"foiz": 1.14
+},
+{
+"ism": "Tammy",
+"foiz": 1.09
+},
+{
+"ism": "Melissa",
+"foiz": 1.07
+},
+{
+"ism": "Jennifer",
+"foiz": 1.06
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1968": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.62
+},
+{
+"ism": "David",
+"foiz": 3.59
+},
+{
+"ism": "John",
+"foiz": 3.43
+},
+{
+"ism": "James",
+"foiz": 3.42
+},
+{
+"ism": "Robert",
+"foiz": 3.28
+},
+{
+"ism": "William",
+"foiz": 2.08
+},
+{
+"ism": "Mark",
+"foiz": 1.99
+},
+{
+"ism": "Richard",
+"foiz": 1.86
+},
+{
+"ism": "Christopher",
+"foiz": 1.78
+},
+{
+"ism": "Brian",
+"foiz": 1.69
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 2.9
+},
+{
+"ism": "Michelle",
+"foiz": 1.94
+},
+{
+"ism": "Kimberly",
+"foiz": 1.87
+},
+{
+"ism": "Jennifer",
+"foiz": 1.57
+},
+{
+"ism": "Mary",
+"foiz": 1.27
+},
+{
+"ism": "Melissa",
+"foiz": 1.27
+},
+{
+"ism": "Angela",
+"foiz": 1.21
+},
+{
+"ism": "Tammy",
+"foiz": 1.17
+},
+{
+"ism": "Karen",
+"foiz": 1.14
+},
+{
+"ism": "Susan",
+"foiz": 1.14
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1969": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.66
+},
+{
+"ism": "David",
+"foiz": 3.48
+},
+{
+"ism": "James",
+"foiz": 3.28
+},
+{
+"ism": "John",
+"foiz": 3.21
+},
+{
+"ism": "Robert",
+"foiz": 3.19
+},
+{
+"ism": "William",
+"foiz": 2.06
+},
+{
+"ism": "Christopher",
+"foiz": 1.96
+},
+{
+"ism": "Mark",
+"foiz": 1.83
+},
+{
+"ism": "Brian",
+"foiz": 1.73
+},
+{
+"ism": "Richard",
+"foiz": 1.7
+}
+],
+"qizlar_top10": [
+{
+"ism": "Lisa",
+"foiz": 2.56
+},
+{
+"ism": "Michelle",
+"foiz": 1.95
+},
+{
+"ism": "Jennifer",
+"foiz": 1.91
+},
+{
+"ism": "Kimberly",
+"foiz": 1.88
+},
+{
+"ism": "Melissa",
+"foiz": 1.31
+},
+{
+"ism": "Amy",
+"foiz": 1.22
+},
+{
+"ism": "Angela",
+"foiz": 1.19
+},
+{
+"ism": "Mary",
+"foiz": 1.13
+},
+{
+"ism": "Tammy",
+"foiz": 1.08
+},
+{
+"ism": "Laura",
+"foiz": 1.02
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1970": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.48
+},
+{
+"ism": "James",
+"foiz": 3.24
+},
+{
+"ism": "David",
+"foiz": 3.24
+},
+{
+"ism": "John",
+"foiz": 3.07
+},
+{
+"ism": "Robert",
+"foiz": 3.0
+},
+{
+"ism": "Christopher",
+"foiz": 2.2
+},
+{
+"ism": "William",
+"foiz": 2.04
+},
+{
+"ism": "Brian",
+"foiz": 1.68
+},
+{
+"ism": "Mark",
+"foiz": 1.65
+},
+{
+"ism": "Richard",
+"foiz": 1.6
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 2.52
+},
+{
+"ism": "Lisa",
+"foiz": 2.13
+},
+{
+"ism": "Kimberly",
+"foiz": 1.86
+},
+{
+"ism": "Michelle",
+"foiz": 1.86
+},
+{
+"ism": "Amy",
+"foiz": 1.38
+},
+{
+"ism": "Angela",
+"foiz": 1.36
+},
+{
+"ism": "Melissa",
+"foiz": 1.3
+},
+{
+"ism": "Tammy",
+"foiz": 1.07
+},
+{
+"ism": "Mary",
+"foiz": 1.05
+},
+{
+"ism": "Tracy",
+"foiz": 1.01
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1971": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.27
+},
+{
+"ism": "James",
+"foiz": 3.0
+},
+{
+"ism": "David",
+"foiz": 2.92
+},
+{
+"ism": "John",
+"foiz": 2.83
+},
+{
+"ism": "Robert",
+"foiz": 2.79
+},
+{
+"ism": "Christopher",
+"foiz": 2.66
+},
+{
+"ism": "William",
+"foiz": 1.95
+},
+{
+"ism": "Jason",
+"foiz": 1.88
+},
+{
+"ism": "Brian",
+"foiz": 1.8
+},
+{
+"ism": "Scott",
+"foiz": 1.7
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.24
+},
+{
+"ism": "Michelle",
+"foiz": 1.89
+},
+{
+"ism": "Lisa",
+"foiz": 1.88
+},
+{
+"ism": "Kimberly",
+"foiz": 1.75
+},
+{
+"ism": "Amy",
+"foiz": 1.5
+},
+{
+"ism": "Angela",
+"foiz": 1.48
+},
+{
+"ism": "Melissa",
+"foiz": 1.36
+},
+{
+"ism": "Tammy",
+"foiz": 1.01
+},
+{
+"ism": "Mary",
+"foiz": 0.95
+},
+{
+"ism": "Julie",
+"foiz": 0.88
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1972": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.27
+},
+{
+"ism": "Christopher",
+"foiz": 3.12
+},
+{
+"ism": "James",
+"foiz": 2.81
+},
+{
+"ism": "David",
+"foiz": 2.77
+},
+{
+"ism": "John",
+"foiz": 2.58
+},
+{
+"ism": "Robert",
+"foiz": 2.57
+},
+{
+"ism": "Jason",
+"foiz": 2.24
+},
+{
+"ism": "Brian",
+"foiz": 2.17
+},
+{
+"ism": "William",
+"foiz": 1.82
+},
+{
+"ism": "Matthew",
+"foiz": 1.37
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.94
+},
+{
+"ism": "Michelle",
+"foiz": 1.82
+},
+{
+"ism": "Lisa",
+"foiz": 1.71
+},
+{
+"ism": "Kimberly",
+"foiz": 1.63
+},
+{
+"ism": "Amy",
+"foiz": 1.6
+},
+{
+"ism": "Angela",
+"foiz": 1.46
+},
+{
+"ism": "Melissa",
+"foiz": 1.39
+},
+{
+"ism": "Stephanie",
+"foiz": 1.05
+},
+{
+"ism": "Heather",
+"foiz": 1.01
+},
+{
+"ism": "Nicole",
+"foiz": 0.98
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1973": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.2
+},
+{
+"ism": "Christopher",
+"foiz": 3.0
+},
+{
+"ism": "Jason",
+"foiz": 2.89
+},
+{
+"ism": "James",
+"foiz": 2.66
+},
+{
+"ism": "David",
+"foiz": 2.55
+},
+{
+"ism": "John",
+"foiz": 2.43
+},
+{
+"ism": "Robert",
+"foiz": 2.4
+},
+{
+"ism": "Brian",
+"foiz": 2.21
+},
+{
+"ism": "William",
+"foiz": 1.74
+},
+{
+"ism": "Matthew",
+"foiz": 1.52
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 4.02
+},
+{
+"ism": "Amy",
+"foiz": 1.74
+},
+{
+"ism": "Michelle",
+"foiz": 1.73
+},
+{
+"ism": "Kimberly",
+"foiz": 1.51
+},
+{
+"ism": "Lisa",
+"foiz": 1.46
+},
+{
+"ism": "Melissa",
+"foiz": 1.45
+},
+{
+"ism": "Angela",
+"foiz": 1.34
+},
+{
+"ism": "Heather",
+"foiz": 1.25
+},
+{
+"ism": "Stephanie",
+"foiz": 1.11
+},
+{
+"ism": "Rebecca",
+"foiz": 0.96
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1974": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.14
+},
+{
+"ism": "Jason",
+"foiz": 3.36
+},
+{
+"ism": "Christopher",
+"foiz": 2.98
+},
+{
+"ism": "David",
+"foiz": 2.56
+},
+{
+"ism": "James",
+"foiz": 2.54
+},
+{
+"ism": "John",
+"foiz": 2.31
+},
+{
+"ism": "Robert",
+"foiz": 2.27
+},
+{
+"ism": "Brian",
+"foiz": 2.11
+},
+{
+"ism": "Matthew",
+"foiz": 1.67
+},
+{
+"ism": "William",
+"foiz": 1.66
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 4.03
+},
+{
+"ism": "Amy",
+"foiz": 1.89
+},
+{
+"ism": "Michelle",
+"foiz": 1.65
+},
+{
+"ism": "Heather",
+"foiz": 1.48
+},
+{
+"ism": "Angela",
+"foiz": 1.46
+},
+{
+"ism": "Kimberly",
+"foiz": 1.43
+},
+{
+"ism": "Melissa",
+"foiz": 1.42
+},
+{
+"ism": "Lisa",
+"foiz": 1.26
+},
+{
+"ism": "Stephanie",
+"foiz": 1.08
+},
+{
+"ism": "Rebecca",
+"foiz": 0.97
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1975": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.22
+},
+{
+"ism": "Jason",
+"foiz": 3.22
+},
+{
+"ism": "Christopher",
+"foiz": 2.87
+},
+{
+"ism": "James",
+"foiz": 2.44
+},
+{
+"ism": "David",
+"foiz": 2.41
+},
+{
+"ism": "Robert",
+"foiz": 2.18
+},
+{
+"ism": "John",
+"foiz": 2.16
+},
+{
+"ism": "Brian",
+"foiz": 1.89
+},
+{
+"ism": "Matthew",
+"foiz": 1.76
+},
+{
+"ism": "William",
+"foiz": 1.58
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.73
+},
+{
+"ism": "Amy",
+"foiz": 2.07
+},
+{
+"ism": "Heather",
+"foiz": 1.56
+},
+{
+"ism": "Melissa",
+"foiz": 1.55
+},
+{
+"ism": "Angela",
+"foiz": 1.5
+},
+{
+"ism": "Michelle",
+"foiz": 1.45
+},
+{
+"ism": "Kimberly",
+"foiz": 1.3
+},
+{
+"ism": "Lisa",
+"foiz": 1.16
+},
+{
+"ism": "Stephanie",
+"foiz": 1.01
+},
+{
+"ism": "Nicole",
+"foiz": 0.91
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1976": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 4.1
+},
+{
+"ism": "Jason",
+"foiz": 3.23
+},
+{
+"ism": "Christopher",
+"foiz": 2.77
+},
+{
+"ism": "David",
+"foiz": 2.41
+},
+{
+"ism": "James",
+"foiz": 2.35
+},
+{
+"ism": "John",
+"foiz": 2.08
+},
+{
+"ism": "Robert",
+"foiz": 2.07
+},
+{
+"ism": "Brian",
+"foiz": 1.87
+},
+{
+"ism": "Matthew",
+"foiz": 1.84
+},
+{
+"ism": "Daniel",
+"foiz": 1.51
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.78
+},
+{
+"ism": "Amy",
+"foiz": 1.99
+},
+{
+"ism": "Melissa",
+"foiz": 1.6
+},
+{
+"ism": "Heather",
+"foiz": 1.54
+},
+{
+"ism": "Angela",
+"foiz": 1.4
+},
+{
+"ism": "Michelle",
+"foiz": 1.24
+},
+{
+"ism": "Kimberly",
+"foiz": 1.21
+},
+{
+"ism": "Jessica",
+"foiz": 1.17
+},
+{
+"ism": "Lisa",
+"foiz": 1.1
+},
+{
+"ism": "Amanda",
+"foiz": 0.99
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1977": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.96
+},
+{
+"ism": "Jason",
+"foiz": 3.26
+},
+{
+"ism": "Christopher",
+"foiz": 2.74
+},
+{
+"ism": "David",
+"foiz": 2.37
+},
+{
+"ism": "James",
+"foiz": 2.34
+},
+{
+"ism": "Robert",
+"foiz": 2.0
+},
+{
+"ism": "John",
+"foiz": 2.0
+},
+{
+"ism": "Brian",
+"foiz": 1.9
+},
+{
+"ism": "Matthew",
+"foiz": 1.87
+},
+{
+"ism": "Joseph",
+"foiz": 1.55
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.59
+},
+{
+"ism": "Melissa",
+"foiz": 1.63
+},
+{
+"ism": "Amy",
+"foiz": 1.63
+},
+{
+"ism": "Jessica",
+"foiz": 1.51
+},
+{
+"ism": "Heather",
+"foiz": 1.45
+},
+{
+"ism": "Angela",
+"foiz": 1.28
+},
+{
+"ism": "Michelle",
+"foiz": 1.19
+},
+{
+"ism": "Kimberly",
+"foiz": 1.11
+},
+{
+"ism": "Amanda",
+"foiz": 1.11
+},
+{
+"ism": "Kelly",
+"foiz": 1.11
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1978": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.93
+},
+{
+"ism": "Jason",
+"foiz": 3.02
+},
+{
+"ism": "Christopher",
+"foiz": 2.77
+},
+{
+"ism": "David",
+"foiz": 2.38
+},
+{
+"ism": "James",
+"foiz": 2.34
+},
+{
+"ism": "Matthew",
+"foiz": 2.01
+},
+{
+"ism": "John",
+"foiz": 1.99
+},
+{
+"ism": "Robert",
+"foiz": 1.95
+},
+{
+"ism": "Brian",
+"foiz": 1.72
+},
+{
+"ism": "Joseph",
+"foiz": 1.56
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.43
+},
+{
+"ism": "Melissa",
+"foiz": 1.72
+},
+{
+"ism": "Jessica",
+"foiz": 1.59
+},
+{
+"ism": "Amy",
+"foiz": 1.41
+},
+{
+"ism": "Heather",
+"foiz": 1.36
+},
+{
+"ism": "Amanda",
+"foiz": 1.25
+},
+{
+"ism": "Angela",
+"foiz": 1.25
+},
+{
+"ism": "Sarah",
+"foiz": 1.22
+},
+{
+"ism": "Michelle",
+"foiz": 1.15
+},
+{
+"ism": "Nicole",
+"foiz": 1.05
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1979": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.78
+},
+{
+"ism": "Christopher",
+"foiz": 2.83
+},
+{
+"ism": "Jason",
+"foiz": 2.81
+},
+{
+"ism": "David",
+"foiz": 2.35
+},
+{
+"ism": "James",
+"foiz": 2.2
+},
+{
+"ism": "Matthew",
+"foiz": 1.99
+},
+{
+"ism": "John",
+"foiz": 1.98
+},
+{
+"ism": "Robert",
+"foiz": 1.9
+},
+{
+"ism": "Joshua",
+"foiz": 1.74
+},
+{
+"ism": "Brian",
+"foiz": 1.6
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.29
+},
+{
+"ism": "Melissa",
+"foiz": 1.98
+},
+{
+"ism": "Amanda",
+"foiz": 1.85
+},
+{
+"ism": "Jessica",
+"foiz": 1.61
+},
+{
+"ism": "Amy",
+"foiz": 1.25
+},
+{
+"ism": "Sarah",
+"foiz": 1.22
+},
+{
+"ism": "Heather",
+"foiz": 1.21
+},
+{
+"ism": "Angela",
+"foiz": 1.18
+},
+{
+"ism": "Nicole",
+"foiz": 1.13
+},
+{
+"ism": "Michelle",
+"foiz": 1.12
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1980": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.7
+},
+{
+"ism": "Christopher",
+"foiz": 2.65
+},
+{
+"ism": "Jason",
+"foiz": 2.6
+},
+{
+"ism": "David",
+"foiz": 2.26
+},
+{
+"ism": "James",
+"foiz": 2.12
+},
+{
+"ism": "Matthew",
+"foiz": 2.04
+},
+{
+"ism": "Joshua",
+"foiz": 1.95
+},
+{
+"ism": "John",
+"foiz": 1.9
+},
+{
+"ism": "Robert",
+"foiz": 1.85
+},
+{
+"ism": "Joseph",
+"foiz": 1.63
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.28
+},
+{
+"ism": "Amanda",
+"foiz": 2.01
+},
+{
+"ism": "Jessica",
+"foiz": 1.91
+},
+{
+"ism": "Melissa",
+"foiz": 1.78
+},
+{
+"ism": "Sarah",
+"foiz": 1.45
+},
+{
+"ism": "Heather",
+"foiz": 1.12
+},
+{
+"ism": "Nicole",
+"foiz": 1.12
+},
+{
+"ism": "Amy",
+"foiz": 1.11
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.1
+},
+{
+"ism": "Michelle",
+"foiz": 1.07
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1981": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.69
+},
+{
+"ism": "Christopher",
+"foiz": 2.7
+},
+{
+"ism": "Matthew",
+"foiz": 2.33
+},
+{
+"ism": "Jason",
+"foiz": 2.25
+},
+{
+"ism": "David",
+"foiz": 2.18
+},
+{
+"ism": "Joshua",
+"foiz": 2.1
+},
+{
+"ism": "James",
+"foiz": 2.06
+},
+{
+"ism": "John",
+"foiz": 1.87
+},
+{
+"ism": "Robert",
+"foiz": 1.85
+},
+{
+"ism": "Daniel",
+"foiz": 1.67
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.19
+},
+{
+"ism": "Jessica",
+"foiz": 2.38
+},
+{
+"ism": "Amanda",
+"foiz": 1.92
+},
+{
+"ism": "Sarah",
+"foiz": 1.58
+},
+{
+"ism": "Melissa",
+"foiz": 1.57
+},
+{
+"ism": "Amy",
+"foiz": 1.14
+},
+{
+"ism": "Nicole",
+"foiz": 1.14
+},
+{
+"ism": "Stephanie",
+"foiz": 1.13
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.13
+},
+{
+"ism": "Heather",
+"foiz": 1.0
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1982": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.62
+},
+{
+"ism": "Christopher",
+"foiz": 3.15
+},
+{
+"ism": "Matthew",
+"foiz": 2.44
+},
+{
+"ism": "Jason",
+"foiz": 2.15
+},
+{
+"ism": "David",
+"foiz": 2.14
+},
+{
+"ism": "James",
+"foiz": 2.06
+},
+{
+"ism": "Joshua",
+"foiz": 2.02
+},
+{
+"ism": "John",
+"foiz": 1.84
+},
+{
+"ism": "Robert",
+"foiz": 1.82
+},
+{
+"ism": "Daniel",
+"foiz": 1.73
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.15
+},
+{
+"ism": "Jessica",
+"foiz": 2.51
+},
+{
+"ism": "Amanda",
+"foiz": 1.89
+},
+{
+"ism": "Sarah",
+"foiz": 1.57
+},
+{
+"ism": "Melissa",
+"foiz": 1.43
+},
+{
+"ism": "Nicole",
+"foiz": 1.2
+},
+{
+"ism": "Stephanie",
+"foiz": 1.15
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.13
+},
+{
+"ism": "Crystal",
+"foiz": 1.05
+},
+{
+"ism": "Amy",
+"foiz": 1.04
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1983": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.65
+},
+{
+"ism": "Christopher",
+"foiz": 3.19
+},
+{
+"ism": "Matthew",
+"foiz": 2.7
+},
+{
+"ism": "David",
+"foiz": 2.1
+},
+{
+"ism": "Joshua",
+"foiz": 1.97
+},
+{
+"ism": "James",
+"foiz": 1.95
+},
+{
+"ism": "Jason",
+"foiz": 1.89
+},
+{
+"ism": "Daniel",
+"foiz": 1.87
+},
+{
+"ism": "John",
+"foiz": 1.78
+},
+{
+"ism": "Robert",
+"foiz": 1.76
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 3.04
+},
+{
+"ism": "Jessica",
+"foiz": 2.53
+},
+{
+"ism": "Amanda",
+"foiz": 1.89
+},
+{
+"ism": "Ashley",
+"foiz": 1.86
+},
+{
+"ism": "Sarah",
+"foiz": 1.52
+},
+{
+"ism": "Melissa",
+"foiz": 1.31
+},
+{
+"ism": "Nicole",
+"foiz": 1.25
+},
+{
+"ism": "Stephanie",
+"foiz": 1.25
+},
+{
+"ism": "Heather",
+"foiz": 1.16
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.11
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1984": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.61
+},
+{
+"ism": "Christopher",
+"foiz": 3.21
+},
+{
+"ism": "Matthew",
+"foiz": 2.65
+},
+{
+"ism": "Joshua",
+"foiz": 2.15
+},
+{
+"ism": "David",
+"foiz": 2.05
+},
+{
+"ism": "Daniel",
+"foiz": 1.95
+},
+{
+"ism": "James",
+"foiz": 1.91
+},
+{
+"ism": "John",
+"foiz": 1.74
+},
+{
+"ism": "Robert",
+"foiz": 1.69
+},
+{
+"ism": "Joseph",
+"foiz": 1.63
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jennifer",
+"foiz": 2.81
+},
+{
+"ism": "Jessica",
+"foiz": 2.54
+},
+{
+"ism": "Ashley",
+"foiz": 2.15
+},
+{
+"ism": "Amanda",
+"foiz": 1.88
+},
+{
+"ism": "Sarah",
+"foiz": 1.44
+},
+{
+"ism": "Stephanie",
+"foiz": 1.28
+},
+{
+"ism": "Nicole",
+"foiz": 1.24
+},
+{
+"ism": "Melissa",
+"foiz": 1.21
+},
+{
+"ism": "Heather",
+"foiz": 1.19
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.13
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1985": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.37
+},
+{
+"ism": "Christopher",
+"foiz": 3.11
+},
+{
+"ism": "Matthew",
+"foiz": 2.45
+},
+{
+"ism": "Joshua",
+"foiz": 2.19
+},
+{
+"ism": "Daniel",
+"foiz": 2.0
+},
+{
+"ism": "David",
+"foiz": 2.0
+},
+{
+"ism": "James",
+"foiz": 1.86
+},
+{
+"ism": "Robert",
+"foiz": 1.67
+},
+{
+"ism": "John",
+"foiz": 1.64
+},
+{
+"ism": "Joseph",
+"foiz": 1.57
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 2.62
+},
+{
+"ism": "Ashley",
+"foiz": 2.55
+},
+{
+"ism": "Jennifer",
+"foiz": 2.31
+},
+{
+"ism": "Amanda",
+"foiz": 2.12
+},
+{
+"ism": "Sarah",
+"foiz": 1.35
+},
+{
+"ism": "Stephanie",
+"foiz": 1.26
+},
+{
+"ism": "Nicole",
+"foiz": 1.24
+},
+{
+"ism": "Heather",
+"foiz": 1.15
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.11
+},
+{
+"ism": "Megan",
+"foiz": 1.08
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1986": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.34
+},
+{
+"ism": "Christopher",
+"foiz": 2.96
+},
+{
+"ism": "Matthew",
+"foiz": 2.44
+},
+{
+"ism": "Joshua",
+"foiz": 1.96
+},
+{
+"ism": "David",
+"foiz": 1.93
+},
+{
+"ism": "Daniel",
+"foiz": 1.9
+},
+{
+"ism": "James",
+"foiz": 1.77
+},
+{
+"ism": "Andrew",
+"foiz": 1.76
+},
+{
+"ism": "Robert",
+"foiz": 1.63
+},
+{
+"ism": "John",
+"foiz": 1.57
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 2.85
+},
+{
+"ism": "Ashley",
+"foiz": 2.69
+},
+{
+"ism": "Amanda",
+"foiz": 2.2
+},
+{
+"ism": "Jennifer",
+"foiz": 1.96
+},
+{
+"ism": "Sarah",
+"foiz": 1.52
+},
+{
+"ism": "Stephanie",
+"foiz": 1.23
+},
+{
+"ism": "Nicole",
+"foiz": 1.15
+},
+{
+"ism": "Brittany",
+"foiz": 1.1
+},
+{
+"ism": "Heather",
+"foiz": 1.07
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.03
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1987": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.27
+},
+{
+"ism": "Christopher",
+"foiz": 2.8
+},
+{
+"ism": "Matthew",
+"foiz": 2.39
+},
+{
+"ism": "Joshua",
+"foiz": 2.05
+},
+{
+"ism": "David",
+"foiz": 1.89
+},
+{
+"ism": "Andrew",
+"foiz": 1.86
+},
+{
+"ism": "Daniel",
+"foiz": 1.84
+},
+{
+"ism": "James",
+"foiz": 1.67
+},
+{
+"ism": "Justin",
+"foiz": 1.62
+},
+{
+"ism": "Robert",
+"foiz": 1.55
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 2.99
+},
+{
+"ism": "Ashley",
+"foiz": 2.93
+},
+{
+"ism": "Amanda",
+"foiz": 2.23
+},
+{
+"ism": "Jennifer",
+"foiz": 1.75
+},
+{
+"ism": "Sarah",
+"foiz": 1.49
+},
+{
+"ism": "Stephanie",
+"foiz": 1.2
+},
+{
+"ism": "Brittany",
+"foiz": 1.19
+},
+{
+"ism": "Nicole",
+"foiz": 1.08
+},
+{
+"ism": "Heather",
+"foiz": 1.01
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.99
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1988": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.21
+},
+{
+"ism": "Christopher",
+"foiz": 2.66
+},
+{
+"ism": "Matthew",
+"foiz": 2.29
+},
+{
+"ism": "Joshua",
+"foiz": 2.13
+},
+{
+"ism": "Andrew",
+"foiz": 1.79
+},
+{
+"ism": "David",
+"foiz": 1.76
+},
+{
+"ism": "Justin",
+"foiz": 1.75
+},
+{
+"ism": "Daniel",
+"foiz": 1.73
+},
+{
+"ism": "James",
+"foiz": 1.62
+},
+{
+"ism": "Robert",
+"foiz": 1.52
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 2.68
+},
+{
+"ism": "Ashley",
+"foiz": 2.6
+},
+{
+"ism": "Amanda",
+"foiz": 2.05
+},
+{
+"ism": "Sarah",
+"foiz": 1.48
+},
+{
+"ism": "Jennifer",
+"foiz": 1.45
+},
+{
+"ism": "Brittany",
+"foiz": 1.4
+},
+{
+"ism": "Stephanie",
+"foiz": 1.19
+},
+{
+"ism": "Samantha",
+"foiz": 1.08
+},
+{
+"ism": "Nicole",
+"foiz": 1.06
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.04
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1989": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.12
+},
+{
+"ism": "Christopher",
+"foiz": 2.55
+},
+{
+"ism": "Matthew",
+"foiz": 2.17
+},
+{
+"ism": "Joshua",
+"foiz": 2.1
+},
+{
+"ism": "David",
+"foiz": 1.68
+},
+{
+"ism": "Daniel",
+"foiz": 1.67
+},
+{
+"ism": "Andrew",
+"foiz": 1.66
+},
+{
+"ism": "Justin",
+"foiz": 1.57
+},
+{
+"ism": "James",
+"foiz": 1.56
+},
+{
+"ism": "Robert",
+"foiz": 1.44
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 2.4
+},
+{
+"ism": "Ashley",
+"foiz": 2.39
+},
+{
+"ism": "Brittany",
+"foiz": 1.9
+},
+{
+"ism": "Amanda",
+"foiz": 1.85
+},
+{
+"ism": "Sarah",
+"foiz": 1.4
+},
+{
+"ism": "Samantha",
+"foiz": 1.24
+},
+{
+"ism": "Jennifer",
+"foiz": 1.21
+},
+{
+"ism": "Stephanie",
+"foiz": 1.14
+},
+{
+"ism": "Lauren",
+"foiz": 1.06
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.02
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1990": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 3.04
+},
+{
+"ism": "Christopher",
+"foiz": 2.44
+},
+{
+"ism": "Matthew",
+"foiz": 2.08
+},
+{
+"ism": "Joshua",
+"foiz": 2.01
+},
+{
+"ism": "Daniel",
+"foiz": 1.57
+},
+{
+"ism": "David",
+"foiz": 1.57
+},
+{
+"ism": "Andrew",
+"foiz": 1.56
+},
+{
+"ism": "James",
+"foiz": 1.5
+},
+{
+"ism": "Justin",
+"foiz": 1.42
+},
+{
+"ism": "Joseph",
+"foiz": 1.4
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 2.26
+},
+{
+"ism": "Ashley",
+"foiz": 2.22
+},
+{
+"ism": "Brittany",
+"foiz": 1.78
+},
+{
+"ism": "Amanda",
+"foiz": 1.68
+},
+{
+"ism": "Samantha",
+"foiz": 1.26
+},
+{
+"ism": "Sarah",
+"foiz": 1.26
+},
+{
+"ism": "Stephanie",
+"foiz": 1.21
+},
+{
+"ism": "Jennifer",
+"foiz": 1.08
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.01
+},
+{
+"ism": "Lauren",
+"foiz": 1.0
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1991": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 2.87
+},
+{
+"ism": "Christopher",
+"foiz": 2.23
+},
+{
+"ism": "Matthew",
+"foiz": 1.97
+},
+{
+"ism": "Joshua",
+"foiz": 1.95
+},
+{
+"ism": "Andrew",
+"foiz": 1.49
+},
+{
+"ism": "Daniel",
+"foiz": 1.46
+},
+{
+"ism": "James",
+"foiz": 1.44
+},
+{
+"ism": "David",
+"foiz": 1.44
+},
+{
+"ism": "Joseph",
+"foiz": 1.41
+},
+{
+"ism": "John",
+"foiz": 1.31
+}
+],
+"qizlar_top10": [
+{
+"ism": "Ashley",
+"foiz": 2.14
+},
+{
+"ism": "Jessica",
+"foiz": 2.14
+},
+{
+"ism": "Brittany",
+"foiz": 1.43
+},
+{
+"ism": "Amanda",
+"foiz": 1.42
+},
+{
+"ism": "Samantha",
+"foiz": 1.26
+},
+{
+"ism": "Sarah",
+"foiz": 1.24
+},
+{
+"ism": "Stephanie",
+"foiz": 1.12
+},
+{
+"ism": "Jennifer",
+"foiz": 1.02
+},
+{
+"ism": "Elizabeth",
+"foiz": 1.0
+},
+{
+"ism": "Emily",
+"foiz": 1.0
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1992": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 2.59
+},
+{
+"ism": "Christopher",
+"foiz": 2.03
+},
+{
+"ism": "Matthew",
+"foiz": 1.8
+},
+{
+"ism": "Joshua",
+"foiz": 1.73
+},
+{
+"ism": "Andrew",
+"foiz": 1.46
+},
+{
+"ism": "Brandon",
+"foiz": 1.41
+},
+{
+"ism": "Daniel",
+"foiz": 1.39
+},
+{
+"ism": "Tyler",
+"foiz": 1.37
+},
+{
+"ism": "James",
+"foiz": 1.36
+},
+{
+"ism": "David",
+"foiz": 1.35
+}
+],
+"qizlar_top10": [
+{
+"ism": "Ashley",
+"foiz": 1.92
+},
+{
+"ism": "Jessica",
+"foiz": 1.91
+},
+{
+"ism": "Amanda",
+"foiz": 1.25
+},
+{
+"ism": "Brittany",
+"foiz": 1.25
+},
+{
+"ism": "Sarah",
+"foiz": 1.23
+},
+{
+"ism": "Samantha",
+"foiz": 1.22
+},
+{
+"ism": "Emily",
+"foiz": 1.09
+},
+{
+"ism": "Stephanie",
+"foiz": 0.98
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.95
+},
+{
+"ism": "Megan",
+"foiz": 0.89
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1993": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 2.4
+},
+{
+"ism": "Christopher",
+"foiz": 1.86
+},
+{
+"ism": "Matthew",
+"foiz": 1.73
+},
+{
+"ism": "Joshua",
+"foiz": 1.63
+},
+{
+"ism": "Tyler",
+"foiz": 1.44
+},
+{
+"ism": "Brandon",
+"foiz": 1.39
+},
+{
+"ism": "Daniel",
+"foiz": 1.39
+},
+{
+"ism": "Nicholas",
+"foiz": 1.36
+},
+{
+"ism": "Jacob",
+"foiz": 1.33
+},
+{
+"ism": "Andrew",
+"foiz": 1.32
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 1.78
+},
+{
+"ism": "Ashley",
+"foiz": 1.77
+},
+{
+"ism": "Sarah",
+"foiz": 1.23
+},
+{
+"ism": "Samantha",
+"foiz": 1.2
+},
+{
+"ism": "Emily",
+"foiz": 1.2
+},
+{
+"ism": "Brittany",
+"foiz": 1.1
+},
+{
+"ism": "Taylor",
+"foiz": 1.08
+},
+{
+"ism": "Amanda",
+"foiz": 1.06
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.89
+},
+{
+"ism": "Stephanie",
+"foiz": 0.87
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1994": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 2.18
+},
+{
+"ism": "Christopher",
+"foiz": 1.71
+},
+{
+"ism": "Matthew",
+"foiz": 1.65
+},
+{
+"ism": "Joshua",
+"foiz": 1.54
+},
+{
+"ism": "Tyler",
+"foiz": 1.5
+},
+{
+"ism": "Brandon",
+"foiz": 1.45
+},
+{
+"ism": "Jacob",
+"foiz": 1.44
+},
+{
+"ism": "Daniel",
+"foiz": 1.38
+},
+{
+"ism": "Nicholas",
+"foiz": 1.36
+},
+{
+"ism": "Andrew",
+"foiz": 1.28
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 1.65
+},
+{
+"ism": "Ashley",
+"foiz": 1.55
+},
+{
+"ism": "Emily",
+"foiz": 1.24
+},
+{
+"ism": "Samantha",
+"foiz": 1.17
+},
+{
+"ism": "Sarah",
+"foiz": 1.14
+},
+{
+"ism": "Taylor",
+"foiz": 1.06
+},
+{
+"ism": "Brittany",
+"foiz": 0.97
+},
+{
+"ism": "Amanda",
+"foiz": 0.96
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.86
+},
+{
+"ism": "Megan",
+"foiz": 0.85
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1995": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 2.06
+},
+{
+"ism": "Matthew",
+"foiz": 1.64
+},
+{
+"ism": "Christopher",
+"foiz": 1.63
+},
+{
+"ism": "Jacob",
+"foiz": 1.55
+},
+{
+"ism": "Joshua",
+"foiz": 1.53
+},
+{
+"ism": "Nicholas",
+"foiz": 1.45
+},
+{
+"ism": "Tyler",
+"foiz": 1.45
+},
+{
+"ism": "Brandon",
+"foiz": 1.34
+},
+{
+"ism": "Daniel",
+"foiz": 1.33
+},
+{
+"ism": "Austin",
+"foiz": 1.29
+}
+],
+"qizlar_top10": [
+{
+"ism": "Jessica",
+"foiz": 1.45
+},
+{
+"ism": "Ashley",
+"foiz": 1.39
+},
+{
+"ism": "Emily",
+"foiz": 1.27
+},
+{
+"ism": "Samantha",
+"foiz": 1.13
+},
+{
+"ism": "Sarah",
+"foiz": 1.11
+},
+{
+"ism": "Taylor",
+"foiz": 1.06
+},
+{
+"ism": "Hannah",
+"foiz": 0.89
+},
+{
+"ism": "Brittany",
+"foiz": 0.86
+},
+{
+"ism": "Amanda",
+"foiz": 0.85
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.84
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1996": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 1.92
+},
+{
+"ism": "Matthew",
+"foiz": 1.6
+},
+{
+"ism": "Jacob",
+"foiz": 1.59
+},
+{
+"ism": "Christopher",
+"foiz": 1.55
+},
+{
+"ism": "Joshua",
+"foiz": 1.46
+},
+{
+"ism": "Nicholas",
+"foiz": 1.38
+},
+{
+"ism": "Tyler",
+"foiz": 1.35
+},
+{
+"ism": "Brandon",
+"foiz": 1.29
+},
+{
+"ism": "Austin",
+"foiz": 1.28
+},
+{
+"ism": "Andrew",
+"foiz": 1.26
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.31
+},
+{
+"ism": "Jessica",
+"foiz": 1.26
+},
+{
+"ism": "Ashley",
+"foiz": 1.24
+},
+{
+"ism": "Sarah",
+"foiz": 1.1
+},
+{
+"ism": "Samantha",
+"foiz": 1.07
+},
+{
+"ism": "Taylor",
+"foiz": 1.0
+},
+{
+"ism": "Hannah",
+"foiz": 0.97
+},
+{
+"ism": "Alexis",
+"foiz": 0.87
+},
+{
+"ism": "Rachel",
+"foiz": 0.84
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.83
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1997": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 1.88
+},
+{
+"ism": "Jacob",
+"foiz": 1.71
+},
+{
+"ism": "Matthew",
+"foiz": 1.58
+},
+{
+"ism": "Christopher",
+"foiz": 1.46
+},
+{
+"ism": "Joshua",
+"foiz": 1.42
+},
+{
+"ism": "Nicholas",
+"foiz": 1.37
+},
+{
+"ism": "Brandon",
+"foiz": 1.26
+},
+{
+"ism": "Andrew",
+"foiz": 1.26
+},
+{
+"ism": "Austin",
+"foiz": 1.26
+},
+{
+"ism": "Tyler",
+"foiz": 1.25
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.35
+},
+{
+"ism": "Jessica",
+"foiz": 1.1
+},
+{
+"ism": "Ashley",
+"foiz": 1.09
+},
+{
+"ism": "Sarah",
+"foiz": 1.08
+},
+{
+"ism": "Hannah",
+"foiz": 1.08
+},
+{
+"ism": "Samantha",
+"foiz": 1.06
+},
+{
+"ism": "Taylor",
+"foiz": 1.02
+},
+{
+"ism": "Alexis",
+"foiz": 0.9
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.81
+},
+{
+"ism": "Madison",
+"foiz": 0.8
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1998": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Michael",
+"foiz": 1.81
+},
+{
+"ism": "Jacob",
+"foiz": 1.78
+},
+{
+"ism": "Matthew",
+"foiz": 1.54
+},
+{
+"ism": "Joshua",
+"foiz": 1.39
+},
+{
+"ism": "Christopher",
+"foiz": 1.34
+},
+{
+"ism": "Nicholas",
+"foiz": 1.31
+},
+{
+"ism": "Brandon",
+"foiz": 1.18
+},
+{
+"ism": "Tyler",
+"foiz": 1.17
+},
+{
+"ism": "Andrew",
+"foiz": 1.17
+},
+{
+"ism": "Austin",
+"foiz": 1.16
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.35
+},
+{
+"ism": "Hannah",
+"foiz": 1.1
+},
+{
+"ism": "Samantha",
+"foiz": 1.04
+},
+{
+"ism": "Ashley",
+"foiz": 1.03
+},
+{
+"ism": "Sarah",
+"foiz": 1.03
+},
+{
+"ism": "Alexis",
+"foiz": 1.02
+},
+{
+"ism": "Taylor",
+"foiz": 0.96
+},
+{
+"ism": "Jessica",
+"foiz": 0.94
+},
+{
+"ism": "Madison",
+"foiz": 0.92
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.78
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"1999": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.73
+},
+{
+"ism": "Michael",
+"foiz": 1.66
+},
+{
+"ism": "Matthew",
+"foiz": 1.49
+},
+{
+"ism": "Joshua",
+"foiz": 1.34
+},
+{
+"ism": "Christopher",
+"foiz": 1.26
+},
+{
+"ism": "Nicholas",
+"foiz": 1.26
+},
+{
+"ism": "Andrew",
+"foiz": 1.17
+},
+{
+"ism": "Joseph",
+"foiz": 1.14
+},
+{
+"ism": "Tyler",
+"foiz": 1.11
+},
+{
+"ism": "Daniel",
+"foiz": 1.11
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.36
+},
+{
+"ism": "Hannah",
+"foiz": 1.11
+},
+{
+"ism": "Alexis",
+"foiz": 0.99
+},
+{
+"ism": "Sarah",
+"foiz": 0.98
+},
+{
+"ism": "Samantha",
+"foiz": 0.98
+},
+{
+"ism": "Ashley",
+"foiz": 0.93
+},
+{
+"ism": "Madison",
+"foiz": 0.93
+},
+{
+"ism": "Taylor",
+"foiz": 0.87
+},
+{
+"ism": "Jessica",
+"foiz": 0.84
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.79
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2000": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.65
+},
+{
+"ism": "Michael",
+"foiz": 1.53
+},
+{
+"ism": "Matthew",
+"foiz": 1.37
+},
+{
+"ism": "Joshua",
+"foiz": 1.32
+},
+{
+"ism": "Christopher",
+"foiz": 1.2
+},
+{
+"ism": "Nicholas",
+"foiz": 1.18
+},
+{
+"ism": "Andrew",
+"foiz": 1.13
+},
+{
+"ism": "Joseph",
+"foiz": 1.09
+},
+{
+"ism": "Daniel",
+"foiz": 1.07
+},
+{
+"ism": "Tyler",
+"foiz": 1.03
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.3
+},
+{
+"ism": "Hannah",
+"foiz": 1.16
+},
+{
+"ism": "Madison",
+"foiz": 1.0
+},
+{
+"ism": "Ashley",
+"foiz": 0.9
+},
+{
+"ism": "Sarah",
+"foiz": 0.89
+},
+{
+"ism": "Alexis",
+"foiz": 0.88
+},
+{
+"ism": "Samantha",
+"foiz": 0.87
+},
+{
+"ism": "Jessica",
+"foiz": 0.79
+},
+{
+"ism": "Taylor",
+"foiz": 0.76
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.76
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2001": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.57
+},
+{
+"ism": "Michael",
+"foiz": 1.44
+},
+{
+"ism": "Matthew",
+"foiz": 1.3
+},
+{
+"ism": "Joshua",
+"foiz": 1.26
+},
+{
+"ism": "Christopher",
+"foiz": 1.12
+},
+{
+"ism": "Nicholas",
+"foiz": 1.11
+},
+{
+"ism": "Andrew",
+"foiz": 1.08
+},
+{
+"ism": "Joseph",
+"foiz": 1.06
+},
+{
+"ism": "Daniel",
+"foiz": 1.01
+},
+{
+"ism": "William",
+"foiz": 0.97
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.27
+},
+{
+"ism": "Madison",
+"foiz": 1.12
+},
+{
+"ism": "Hannah",
+"foiz": 1.05
+},
+{
+"ism": "Ashley",
+"foiz": 0.84
+},
+{
+"ism": "Alexis",
+"foiz": 0.83
+},
+{
+"ism": "Sarah",
+"foiz": 0.8
+},
+{
+"ism": "Samantha",
+"foiz": 0.8
+},
+{
+"ism": "Abigail",
+"foiz": 0.75
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.75
+},
+{
+"ism": "Olivia",
+"foiz": 0.71
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2002": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.48
+},
+{
+"ism": "Michael",
+"foiz": 1.37
+},
+{
+"ism": "Joshua",
+"foiz": 1.26
+},
+{
+"ism": "Matthew",
+"foiz": 1.22
+},
+{
+"ism": "Ethan",
+"foiz": 1.07
+},
+{
+"ism": "Andrew",
+"foiz": 1.07
+},
+{
+"ism": "Joseph",
+"foiz": 1.06
+},
+{
+"ism": "Christopher",
+"foiz": 1.05
+},
+{
+"ism": "Nicholas",
+"foiz": 1.04
+},
+{
+"ism": "Daniel",
+"foiz": 1.03
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.24
+},
+{
+"ism": "Madison",
+"foiz": 1.1
+},
+{
+"ism": "Hannah",
+"foiz": 0.95
+},
+{
+"ism": "Emma",
+"foiz": 0.84
+},
+{
+"ism": "Alexis",
+"foiz": 0.79
+},
+{
+"ism": "Ashley",
+"foiz": 0.78
+},
+{
+"ism": "Abigail",
+"foiz": 0.78
+},
+{
+"ism": "Sarah",
+"foiz": 0.75
+},
+{
+"ism": "Samantha",
+"foiz": 0.74
+},
+{
+"ism": "Olivia",
+"foiz": 0.74
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2003": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.41
+},
+{
+"ism": "Michael",
+"foiz": 1.29
+},
+{
+"ism": "Joshua",
+"foiz": 1.19
+},
+{
+"ism": "Matthew",
+"foiz": 1.14
+},
+{
+"ism": "Andrew",
+"foiz": 1.05
+},
+{
+"ism": "Ethan",
+"foiz": 1.02
+},
+{
+"ism": "Joseph",
+"foiz": 1.02
+},
+{
+"ism": "Daniel",
+"foiz": 1.0
+},
+{
+"ism": "Christopher",
+"foiz": 0.99
+},
+{
+"ism": "Anthony",
+"foiz": 0.96
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.28
+},
+{
+"ism": "Emma",
+"foiz": 1.13
+},
+{
+"ism": "Madison",
+"foiz": 1.01
+},
+{
+"ism": "Hannah",
+"foiz": 0.88
+},
+{
+"ism": "Olivia",
+"foiz": 0.81
+},
+{
+"ism": "Abigail",
+"foiz": 0.79
+},
+{
+"ism": "Alexis",
+"foiz": 0.74
+},
+{
+"ism": "Ashley",
+"foiz": 0.72
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.7
+},
+{
+"ism": "Samantha",
+"foiz": 0.69
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2004": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.32
+},
+{
+"ism": "Michael",
+"foiz": 1.2
+},
+{
+"ism": "Joshua",
+"foiz": 1.14
+},
+{
+"ism": "Matthew",
+"foiz": 1.08
+},
+{
+"ism": "Ethan",
+"foiz": 1.05
+},
+{
+"ism": "Andrew",
+"foiz": 1.03
+},
+{
+"ism": "Daniel",
+"foiz": 0.99
+},
+{
+"ism": "William",
+"foiz": 0.96
+},
+{
+"ism": "Joseph",
+"foiz": 0.95
+},
+{
+"ism": "Christopher",
+"foiz": 0.93
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.24
+},
+{
+"ism": "Emma",
+"foiz": 1.07
+},
+{
+"ism": "Madison",
+"foiz": 1.02
+},
+{
+"ism": "Olivia",
+"foiz": 0.8
+},
+{
+"ism": "Hannah",
+"foiz": 0.77
+},
+{
+"ism": "Abigail",
+"foiz": 0.77
+},
+{
+"ism": "Isabella",
+"foiz": 0.75
+},
+{
+"ism": "Ashley",
+"foiz": 0.71
+},
+{
+"ism": "Samantha",
+"foiz": 0.68
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.67
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2005": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.21
+},
+{
+"ism": "Michael",
+"foiz": 1.12
+},
+{
+"ism": "Joshua",
+"foiz": 1.09
+},
+{
+"ism": "Matthew",
+"foiz": 1.01
+},
+{
+"ism": "Ethan",
+"foiz": 1.0
+},
+{
+"ism": "Andrew",
+"foiz": 0.97
+},
+{
+"ism": "Daniel",
+"foiz": 0.95
+},
+{
+"ism": "Anthony",
+"foiz": 0.91
+},
+{
+"ism": "Christopher",
+"foiz": 0.91
+},
+{
+"ism": "Joseph",
+"foiz": 0.9
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.18
+},
+{
+"ism": "Emma",
+"foiz": 1.0
+},
+{
+"ism": "Madison",
+"foiz": 0.96
+},
+{
+"ism": "Abigail",
+"foiz": 0.78
+},
+{
+"ism": "Olivia",
+"foiz": 0.77
+},
+{
+"ism": "Isabella",
+"foiz": 0.75
+},
+{
+"ism": "Hannah",
+"foiz": 0.73
+},
+{
+"ism": "Samantha",
+"foiz": 0.67
+},
+{
+"ism": "Ava",
+"foiz": 0.67
+},
+{
+"ism": "Ashley",
+"foiz": 0.65
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2006": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.13
+},
+{
+"ism": "Michael",
+"foiz": 1.03
+},
+{
+"ism": "Joshua",
+"foiz": 1.02
+},
+{
+"ism": "Ethan",
+"foiz": 0.94
+},
+{
+"ism": "Matthew",
+"foiz": 0.93
+},
+{
+"ism": "Daniel",
+"foiz": 0.91
+},
+{
+"ism": "Christopher",
+"foiz": 0.9
+},
+{
+"ism": "Andrew",
+"foiz": 0.9
+},
+{
+"ism": "Anthony",
+"foiz": 0.89
+},
+{
+"ism": "William",
+"foiz": 0.86
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 1.02
+},
+{
+"ism": "Emma",
+"foiz": 0.92
+},
+{
+"ism": "Madison",
+"foiz": 0.89
+},
+{
+"ism": "Isabella",
+"foiz": 0.87
+},
+{
+"ism": "Ava",
+"foiz": 0.81
+},
+{
+"ism": "Abigail",
+"foiz": 0.75
+},
+{
+"ism": "Olivia",
+"foiz": 0.74
+},
+{
+"ism": "Hannah",
+"foiz": 0.7
+},
+{
+"ism": "Sophia",
+"foiz": 0.65
+},
+{
+"ism": "Samantha",
+"foiz": 0.6
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2007": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.09
+},
+{
+"ism": "Michael",
+"foiz": 0.99
+},
+{
+"ism": "Ethan",
+"foiz": 0.95
+},
+{
+"ism": "Joshua",
+"foiz": 0.93
+},
+{
+"ism": "Daniel",
+"foiz": 0.91
+},
+{
+"ism": "Christopher",
+"foiz": 0.91
+},
+{
+"ism": "Anthony",
+"foiz": 0.89
+},
+{
+"ism": "William",
+"foiz": 0.85
+},
+{
+"ism": "Matthew",
+"foiz": 0.85
+},
+{
+"ism": "Andrew",
+"foiz": 0.83
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emily",
+"foiz": 0.92
+},
+{
+"ism": "Isabella",
+"foiz": 0.9
+},
+{
+"ism": "Emma",
+"foiz": 0.87
+},
+{
+"ism": "Ava",
+"foiz": 0.85
+},
+{
+"ism": "Madison",
+"foiz": 0.85
+},
+{
+"ism": "Sophia",
+"foiz": 0.81
+},
+{
+"ism": "Olivia",
+"foiz": 0.78
+},
+{
+"ism": "Abigail",
+"foiz": 0.73
+},
+{
+"ism": "Hannah",
+"foiz": 0.63
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.62
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+},
+"2008": {
+"o'g'il_bolalar_top10": [
+{
+"ism": "Jacob",
+"foiz": 1.04
+},
+{
+"ism": "Michael",
+"foiz": 0.94
+},
+{
+"ism": "Ethan",
+"foiz": 0.93
+},
+{
+"ism": "Joshua",
+"foiz": 0.88
+},
+{
+"ism": "Daniel",
+"foiz": 0.87
+},
+{
+"ism": "Alexander",
+"foiz": 0.86
+},
+{
+"ism": "Anthony",
+"foiz": 0.84
+},
+{
+"ism": "William",
+"foiz": 0.84
+},
+{
+"ism": "Christopher",
+"foiz": 0.83
+},
+{
+"ism": "Matthew",
+"foiz": 0.81
+}
+],
+"qizlar_top10": [
+{
+"ism": "Emma",
+"foiz": 0.9
+},
+{
+"ism": "Isabella",
+"foiz": 0.89
+},
+{
+"ism": "Emily",
+"foiz": 0.84
+},
+{
+"ism": "Madison",
+"foiz": 0.82
+},
+{
+"ism": "Ava",
+"foiz": 0.82
+},
+{
+"ism": "Olivia",
+"foiz": 0.82
+},
+{
+"ism": "Sophia",
+"foiz": 0.77
+},
+{
+"ism": "Abigail",
+"foiz": 0.73
+},
+{
+"ism": "Elizabeth",
+"foiz": 0.57
+},
+{
+"ism": "Chloe",
+"foiz": 0.57
+}
+],
+"manba": "hadley/data-baby-names (AQSh Ijtimoiy Sug'urta Boshqarmasi ma'lumotlari), faqat AQSh; foiz = shu yilda tug'ilgan shu jinsdagi bolalarning necha foizi"
+}
+}
