@@ -20,6 +20,7 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/salomatlik_oila | COVID kunlik (OWID, CC BY 4.0), AQSh tug'ilishlar (FiveThirtyEight, CC BY 4.0), ismlar | 1880–2024 |
 | data/vikipediya_shu_kuni | Dunyo voqealari, tug'ilganlar, vafotlar, bayramlar (Vikipediya, CC BY-SA 4.0, inglizcha) | 366 kun, 1900–2026 |
 | data/seriallar_tvmaze | Seriallar premyera kunlari, Koreya dramalari (TVmaze, CC BY-SA 4.0) | 1950–2026 |
+| data/seriallar_epizodlar | Koreya (3 700) va O'zbekiston (19) seriallarining har bir epizodi efir sanasi bilan (TVmaze, CC BY-SA 4.0) | 2000–2026, 127 375 epizod |
 | data/obhavo_uzbekiston_2021_2025 | O'zbekiston ob-havosi (NOAA) | 2021–2025 |
 | data/moda_ovqat_tibbiyot_wikidata | Moda, ovqat, tibbiyot: shu kuni tug'ilgan va tashkil topganlar (Wikidata, CC0) | 366 kun |
 | data/kalendar_burj_muchal | Hafta kuni, burj (tropik, chegara kunlari bilan), xitoy muchali, hijriy sana, oy fazasi, bayramlar (hisoblangan, astronomiya) | 1900-01-01..2026-12-06 |
