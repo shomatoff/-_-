@@ -14,6 +14,7 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/texnologiya | Dasturiy ta'minot versiyalari | |
 | data/jang_sporti | UFC va jang sporti | |
 | data/oyinlar | Video o'yinlar | 1971–2026 |
+| data/avtomobillar | Avtomobillar: Formula 1 (CC BY 4.0, muallif F1DB ko'rsatilsin) | 1950–2026 |
 | skriptlar | Hamma ma'lumotni yig'ish kodi | |
 
 ## Huquq haqida ogohlik
