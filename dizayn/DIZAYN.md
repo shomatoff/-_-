@@ -29,3 +29,14 @@ Dizayn vositasiga shu topshiriq yuborildi va u o'zini tekshirib natijani yozishi
 
 ## Kechiktirilganlar (rejada)
 To'lov (Payme), kalitchak/yetkazib berish, nikoh ilovasi, sayt va Telegram Mini App ishlab chiqish.
+
+## Til tanlash (talab, 2026-12-07): O'zbekcha / Ruscha / Inglizcha
+Mijoz saytda tilni tanlaydi; interfeys va ma'lumotlar tanlangan tilga mos chiqadi. Sayt o'zbek tilida yursa ham, masalan qo'shiq o'z asl nomi bilan, yoniga o'zbekcha nomi (bo'lsa) ko'rsatiladi.
+Qoidalar (uydirma yo'q):
+1. Interfeys matnlari (tugmalar, sarlavhalar, izohlar, cheklov xabarlari) uchala tilda yoziladi.
+2. Har bir ma'lumot (qo'shiq, film, serial, o'yin, futbolchi, klub, voqea) uchun: ASL nom doim ko'rsatiladi; mahalliy nom faqat ishonchli manbada bor bo'lsa qo'shiladi.
+3. Mahalliy nom manbalari: Wikidata yorliqlari (uz, ru, en; CC0), Vikipediya uz/ru/en sahifalari (CC BY-SA). Mashina tarjimasi bilan FAKT tarjima QILINMAYDI (xato xavfi).
+4. Mahalliy nom topilmasa: asl nom + kichik belgi "tarjima mavjud emas" (tanlangan tilda). O'ylab topilmaydi.
+5. Raqam, sana, oy va hafta kuni nomlari, burj, muchal, hijriy oy nomlari tanlangan tilda (hisoblangan, xato xavfi past).
+6. Ma'lumot tuzilishi: har yozuvda `nom_asl`, `nom_uz`, `nom_ru`, `nom_en` (bo'sh bo'lishi mumkin) va `til_manba`.
+Hozirgi holat: ma'lumot fayllarida asosan asl nomlar (asosan inglizcha/lotin); Vikipediya voqealari inglizcha. Ruscha/o'zbekcha nomlarni Wikidata/Vikipediyadan yig'ish alohida bosqich (rejada).
