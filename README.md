@@ -16,6 +16,10 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/oyinlar | Video o'yinlar | 1971–2026 |
 | data/avtomobillar | Avtomobillar: Formula 1 (CC BY 4.0, muallif F1DB ko'rsatilsin) | 1950–2026 |
 | data/salomatlik_oila | COVID kunlik (OWID, CC BY 4.0), AQSh tug'ilishlar (FiveThirtyEight, CC BY 4.0), ismlar | 1880–2024 |
+| data/vikipediya_shu_kuni | Dunyo voqealari, tug'ilganlar, vafotlar, bayramlar (Vikipediya, CC BY-SA 4.0, inglizcha) | 366 kun, 1900–2026 |
+| data/seriallar_tvmaze | Seriallar premyera kunlari, Koreya dramalari (TVmaze, CC BY-SA 4.0) | 1950–2026 |
+| data/obhavo_uzbekiston_2021_2025 | O'zbekiston ob-havosi (NOAA) | 2021–2025 |
+| data/_xom_manbalar | Brauzer orqali olingan xom fayllar | |
 | skriptlar | Hamma ma'lumotni yig'ish kodi | |
 
 ## Huquq haqida ogohlik
