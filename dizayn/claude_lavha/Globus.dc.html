@@ -55,10 +55,19 @@ class Component extends DCLogic {
     }
     this.size();
     this.load();
-    let last = performance.now();
+    // Yengil rejim: globus ekranda ko'rinmasa chizilmaydi, nuqta pulsi sekundiga 12 marta.
+    this.vis = true;
+    if (window.IntersectionObserver && this.root) {
+      this.io = new IntersectionObserver((es) => { this.vis = es.some((e) => e.isIntersecting); });
+      this.io.observe(this.root);
+    }
+    let last = performance.now(), lastO = 0;
     const loop = (now) => {
       this.raf = requestAnimationFrame(loop);
+      if (!this.vis || document.hidden) { last = now; return; }
       const dt = Math.min(100, now - last); last = now;
+      if (!this.dirty && now - lastO < 83 && Math.abs(this.target().lon - this.lon0) < 0.02) return;
+      lastO = now;
       this.step(dt, now);
     };
     this.raf = requestAnimationFrame(loop);
@@ -69,6 +78,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
     if (this.ro) this.ro.disconnect();
+    if (this.io) this.io.disconnect();
     window.removeEventListener('pagehide', this.onHide);
     this.save();
   }
@@ -89,8 +99,8 @@ class Component extends DCLogic {
   size() {
     if (!this.root || !this.gc) return;
     const css = this.root.clientWidth || 480;
-    let d = Math.min(window.devicePixelRatio || 1, 2);
-    if (css * d > 900) d = 900 / css;
+    let d = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (css * d > 640) d = 640 / css;
     const px = Math.max(80, Math.round(css * d));
     if (px === this.px) return;
     this.css = css; this.px = px; this.dpr = d;

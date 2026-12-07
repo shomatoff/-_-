@@ -52,18 +52,24 @@ class Component extends DCLogic {
     if (this.props.when) this.mode = this.bodies.sun.alt > -4 ? 'day' : 'night';
     if (!prev || this.reduce) this.fromMode = this.mode;
     this.onResize = () => { this.build(); this.draw(performance.now()); };
-    this.onScroll = () => { if (this.reduce) this.draw(performance.now()); this.save(); };
+    this.onScroll = () => { this.kick(); this.save(); };
     this.onHide = () => this.save();
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('pagehide', this.onHide);
     this.build();
-    if (this.reduce) { this.draw(performance.now()); return; }
+    this.draw(performance.now());
+    this.kick();
+  }
+
+  // Yengil rejim: doimiy animatsiya yo'q. Faqat aylantirish, o'lcham o'zgarishi va kun/tun o'tishi paytida chiziladi.
+  kick() {
+    if (this.raf) return;
     const loop = (now) => {
-      this.raf = requestAnimationFrame(loop);
-      if (now - (this.last || 0) < 45) return;
-      this.last = now;
+      this.raf = 0;
       this.draw(now);
+      const moving = this.camFrom != null || this.fromMode !== this.mode;
+      if (moving && !this.reduce) this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
   }
@@ -95,7 +101,7 @@ class Component extends DCLogic {
   build() {
     if (!this.cv) return;
     const W = window.innerWidth || 1280, H = window.innerHeight || 800;
-    let d = Math.min(window.devicePixelRatio || 1, 2);
+    let d = 1;
     if (W * H * d * d > 8e6) d = Math.sqrt(8e6 / (W * H));
     this.W = W; this.H = H; this.d = d;
     this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d);
@@ -242,21 +248,24 @@ class Component extends DCLogic {
     // Sut yo'li
     const lv = D.mw.split('|').map((l) => l.split(';').map((p) => p.trim().split(' ').map((q) => q.split(',').map(Number))));
     const aLv = [0.030, 0.040, 0.050, 0.060, 0.070];
-    g.globalCompositeOperation = 'lighter';
-    try { g.filter = 'blur(' + Math.max(4, this.F * 0.012).toFixed(1) + 'px)'; } catch (e) {}
+    const q6 = 8, mc = this.canvas(S / q6, S / q6), mg = mc.getContext('2d');
+    mg.scale(1 / q6, 1 / q6); mg.translate(S / 2, S / 2);
+    mg.globalCompositeOperation = 'lighter';
     lv.forEach((polys, li) => {
-      g.fillStyle = li >= 3 ? 'rgba(255,232,200,' + aLv[li] + ')' : 'rgba(196,208,240,' + aLv[li] + ')';
+      mg.fillStyle = li >= 3 ? 'rgba(255,232,200,' + aLv[li] + ')' : 'rgba(196,208,240,' + aLv[li] + ')';
       polys.forEach((poly) => {
-        g.beginPath();
+        mg.beginPath();
         poly.forEach((q, i) => {
           const aa = this.altaz(q[0], q[1], true);
           const p = this.proj(Math.max(aa[0], -0.14), aa[1]);
-          if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+          if (i) mg.lineTo(p[0], p[1]); else mg.moveTo(p[0], p[1]);
         });
-        g.closePath(); g.fill();
+        mg.closePath(); mg.fill();
       });
     });
-    try { g.filter = 'none'; } catch (e) {}
+    g.imageSmoothingEnabled = true;
+    g.globalCompositeOperation = 'lighter';
+    g.drawImage(mc, -S / 2, -S / 2, S, S);
     // Yulduzlar (XHIP, kattaligi 5,5 gacha)
     const r = this.rng(20000516);
     this.tw = [];
@@ -475,7 +484,7 @@ class Component extends DCLogic {
     const tsec = now / 1000;
     for (let i = 0; i < this.tw.length; i++) {
       const s = this.tw[i];
-      const amp = this.reduce ? 0 : 0.22 * s.sc;
+      const amp = 0;
       const a = s.m * (1 - amp + amp * Math.sin(tsec * s.sp + s.ph) * Math.sin(tsec * s.sp * 0.37 + s.ph * 2));
       const sz = 5 + s.m * 12;
       const x = s.x - st.S / 2, y = s.y - st.S / 2;
@@ -583,7 +592,7 @@ class Component extends DCLogic {
       this.scene(ctx, this.mode, cam, now);
     }
     ctx.save();
-    ctx.translate(-Math.floor(Math.random() * 180), -Math.floor(Math.random() * 180));
+    ctx.translate(0, 0);
     ctx.fillStyle = this.grain; ctx.fillRect(0, 0, W + 180, H + 180);
     ctx.restore();
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.6);
