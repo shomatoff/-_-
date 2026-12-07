@@ -99,3 +99,8 @@ Topilgan nuqson: yomg'ir, tuman, shafaq va quyosh yaqinida panel orqasida kontra
 Men tekshirdim: 16.05.2000 ro'yxatda Ob-havo qatori termometr va +27 C bilan chiqdi; ruscha sahifada tepa, ko'rsatkichlar, ro'yxat va Musiqa ichi tarjima qilingan, "перевод отсутствует" belgisi o'z joyida.
 Tekshirilmadi: 375 px kenglik (belgi va panel o'zgarishlaridan keyin), inglizcha ichki sahifalar, ruscha Kino va Futbol ichi, panellarning yangi to'qligi ko'z bilan, lockPaid detal belgisi. Dizayn vositasi foydalanish limitiga (91%) yetib to'xtadi; limit 16:30 da tiklanadi.
 Manba kodi GitHub'da yangilandi (Kun-Kaliti.dc.html 134 311 bayt).
+
+
+## Kun-ma-kun tekshiruv (2000-01-01 .. 2026-12-07)
+9 838 kun, 11 toifa. Skript `skriptlar/tekshir_hamma_kunlar.py`, hisobot `dizayn/HISOBOT_KUNMA_KUN_TEKSHIRUV.md`, natija `data/tekshiruv/natija_2000_2026.json`.
+Natija: tekshirilgan yozuvlarning hech birida sanaga mos kelmaslik topilmadi (kalendar, osmon, musiqa, seriallar, epizodlar, ob-havo 2021-2025 xom NOAA bilan, dunyo voqealari xom Vikipediya bilan), lekin 3 ta haqiqiy muammo topildi: (1) o'yinlar 2026-10/11 bo'lak fayllari saytda yuklanmaydi (61 kun), (2) Wikidata'da 135 odamning tug'ilgan sanasi ziddiyatli edi, endi chiqarilgan, (3) epizodlar 2024-05-10 da bitta takror. Ochiq bo'shliqlar hisobotda ro'yxat qilingan.

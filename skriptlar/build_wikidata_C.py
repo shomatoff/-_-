@@ -17,8 +17,17 @@ for md_, v_ in otd.items():
 nomuv = []
 cal = collections.defaultdict(lambda: collections.defaultdict(lambda: {"tug'ilganlar": [], "tashkil_topganlar": []}))
 stat = collections.Counter(); seen = set()
+# Wikidata'da bir odamning bir nechta tug'ilgan sanasi bo'lsa (ziddiyat), sana ishonchsiz: chiqarib tashlanadi va alohida ro'yxatga yoziladi.
+_dates = collections.defaultdict(set)
+for _k in ("moda_odamlar", "ovqat_odamlar", "tibbiyot_odamlar"):
+    for _r in w[_k]: _dates[_r["id"]].add(_r["d"])
+ZID = {i: sorted(d) for i, d in _dates.items() if len(d) > 1}
+zid_chiq = []
 def add(cat, kind, r):
     key = (cat, kind, r["id"])
+    if kind == "tug'ilganlar" and r["id"] in ZID:
+        if key not in seen: seen.add(key); zid_chiq.append({"nomi": r["n"], "wikidata": r["id"], "sanalar": ZID[r["id"]], "kategoriya": cat}); stat[(cat, "ziddiyatli_sana_chiqarilgan")] += 1
+        return
     if key in seen: return
     seen.add(key); y, m, d = r["d"].split("-")
     tasdiq = "bitta_manba (Wikidata)"
@@ -46,6 +55,7 @@ for md in sorted(cal):
     months[md[:2]][md] = {c: v for c, v in cal[md].items()}
 for m, v in months.items(): json.dump({"manba": SRC, "kunlar": v}, open(os.path.join(out, f"moda_ovqat_tibbiyot_{m}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(nomuv, open(os.path.join(out, "nomuvofiq_sanalar_qolda_tekshirish.json"), "w"), ensure_ascii=False, indent=0)
+json.dump(zid_chiq, open(os.path.join(out, "ziddiyatli_tugilgan_sanalar.json"), "w"), ensure_ascii=False, indent=0)
 two = sum(1 for md in cal for c in cal[md] for e in cal[md][c]["tug'ilganlar"] if e["tasdiq"].startswith("ikki"))
 one = sum(1 for md in cal for c in cal[md] for e in cal[md][c]["tug'ilganlar"] if e["tasdiq"].startswith("bitta"))
 ok, bad, bads = two, len(nomuv), [(x["nomi"], x["wikidata_sana"], x["vikipediya_sanalari"][:2]) for x in nomuv[:8]]

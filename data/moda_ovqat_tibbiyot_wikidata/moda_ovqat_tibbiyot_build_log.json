@@ -1,31 +1,27 @@
 {
  "yozuvlar": {
-  "moda/tug'ilganlar": 673,
-  "moda/nomuvofiq_chiqarilgan": 15,
+  "moda/tug'ilganlar": 642,
+  "moda/ziddiyatli_sana_chiqarilgan": 38,
+  "moda/nomuvofiq_chiqarilgan": 8,
   "moda/tashkil_topganlar": 11,
-  "ovqat/tug'ilganlar": 289,
-  "ovqat/nomuvofiq_chiqarilgan": 8,
+  "ovqat/tug'ilganlar": 275,
+  "ovqat/nomuvofiq_chiqarilgan": 7,
+  "ovqat/ziddiyatli_sana_chiqarilgan": 15,
   "ovqat/tashkil_topganlar": 94,
-  "tibbiyot/tug'ilganlar": 932,
-  "tibbiyot/nomuvofiq_chiqarilgan": 57
+  "tibbiyot/tug'ilganlar": 869,
+  "tibbiyot/ziddiyatli_sana_chiqarilgan": 82,
+  "tibbiyot/nomuvofiq_chiqarilgan": 38
  },
- "OTD_bilan_kesishma": 849,
- "sana_mos(ikki_manba)": 769,
- "sana_mos_emas(chiqarilgan)": 80,
- "faqat_bitta_manba(tug'ilganlar)": 1125,
+ "OTD_bilan_kesishma": 793,
+ "sana_mos(ikki_manba)": 740,
+ "sana_mos_emas(chiqarilgan)": 53,
+ "faqat_bitta_manba(tug'ilganlar)": 1046,
  "mos_emas_namuna": [
   [
    "Daphne Guinness",
    "1967-11-09",
    [
     "1965-11-09"
-   ]
-  ],
-  [
-   "Katoucha Niane",
-   "1960-10-22",
-   [
-    "1960-10-23"
    ]
   ],
   [
@@ -64,12 +60,19 @@
    ]
   ],
   [
-   "Marc Jacobs",
-   "1963-04-08",
+   "Billy Martin",
+   "1981-06-15",
    [
-    "1963-04-09"
+    "1928-05-16"
+   ]
+  ],
+  [
+   "Lyubov Popova",
+   "1889-05-06",
+   [
+    "1889-04-24"
    ]
   ]
  ],
- "kalendar_kunlar_ma'lumotli": 364
+ "kalendar_kunlar_ma'lumotli": 362
 }
