@@ -13,13 +13,13 @@
 <helmet><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="source/js/astronomy.browser.min.js"></script><style>body{margin:0;background:#0b1020;color:#f1e9d8;font-family:'Manrope',system-ui,sans-serif}a{color:#f2a65a}a:hover{color:#ffc07a}input,select,button{font-family:inherit}input:focus,select:focus{outline:2px solid #f2a65a;outline-offset:2px}*{box-sizing:border-box}</style></helmet>
 <div style="{{ rootStyle }}"><canvas ref="{{ glRef }}" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;background:#0b1020"></canvas><canvas ref="{{ cvRef }}" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none"></canvas>
 
-<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;padding:12px 16px;margin-top:10px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px">
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;padding:12px 16px;margin-top:10px;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-shrink:0"><div style="width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--acc);color:var(--accText);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:19px">K</div><span style="font-family:'Instrument Serif',serif;font-size:24px;white-space:nowrap">Kun Kaliti</span></div>
 <div style="display:flex;align-items:center;gap:12px"><a href="#toifalar" style="font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap">{{ tx.nav15 }}</a><div style="display:flex;gap:4px"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="3"><button onClick="{{ lg.pick }}" style="font-size:12px;font-weight:700;min-width:36px;min-height:32px;padding:4px 8px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.code }}</button></sc-for></div></div>
 </header>
 
 <section style="padding:40px 0 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center">
-<div style="display:flex;flex-direction:column;gap:18px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:22px 24px">
+<div style="display:flex;flex-direction:column;gap:18px;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:22px 24px">
 <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.02em;text-wrap:balance">{{ tx.h1 }}</h1>
 <p style="margin:0;font-size:18px;line-height:1.5;color:var(--sec);max-width:460px;text-wrap:pretty">{{ tx.sub }}</p>
 </div>
@@ -42,7 +42,7 @@
 
 <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
 <section ref="{{ resRef }}" style="padding:28px 0 20px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px">
 <div><div style="font-size:14px;color:var(--sec)">{{ r.weekday }} · {{ r.placeTime }}</div><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1">{{ r.dateText }}</h2></div>
 <button onClick="{{ share }}" style="font-size:15px;font-weight:700;padding:11px 18px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--card)">{{ shareLabel }}</button>
 </div>
@@ -50,20 +50,21 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
 <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4"><div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-width:0"><div style="font-size:13px;color:var(--mut)">{{ st.l }}</div><div style="font-family:'Instrument Serif',serif;font-size:{{ st.fs }};line-height:1.1;overflow-wrap:anywhere">{{ st.v }}</div><div style="font-size:13px;color:var(--sec)">{{ st.s }}</div></div></sc-for>
 </div>
-<div style="font-size:12.5px;color:var(--sec);line-height:1.5;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.seasonN }}</div>
+<div style="font-size:12.5px;color:var(--sec);line-height:1.5;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.seasonN }}</div>
 <sc-if value="{{ inList }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:8px">
-<div style="background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px">{{ tx.catListT }}</h3><div style="font-size:13.5px;color:var(--sec)">{{ tx.catListS }}</div></div>
+<div style="background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px">{{ tx.catListT }}</h3><div style="font-size:13.5px;color:var(--sec)">{{ tx.catListS }}</div></div>
 <sc-for list="{{ rows }}" as="rw" hint-placeholder-count="6"><button onClick="{{ rw.open }}" style="display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:12px 14px;background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:rgba(8,12,28,.8)">
-<div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px"><b style="font-size:16px">{{ rw.name }}</b><span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);color:{{ rw.pfg }};background:{{ rw.pbg }}">{{ rw.price }}</span><sc-if value="{{ rw.lock }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--mut)">{{ rw.lockT }}</span></sc-if></div><div style="font-size:13.5px;color:var(--sec);overflow-wrap:anywhere">{{ rw.sum }}</div></div>
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px"><b style="font-size:16px">{{ rw.name }}</b><span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);color:{{ rw.pfg }};background:{{ rw.pbg }}">{{ rw.price }}</span><sc-if value="{{ rw.lock }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--mut)">{{ rw.lockT }}</span></sc-if></div><div style="display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--sec);overflow-wrap:anywhere">{{ rw.iconEl }}<span>{{ rw.sum }}</span></div></div>
 <span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;color:#1c1a17;background:{{ rw.sbg }}">{{ rw.status }}</span><span style="font-size:20px;color:var(--mut)">&rsaquo;</span></button></sc-for>
-<sc-if value="{{ anyLock }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--sec);background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.lockNote }}</div></sc-if>
+<sc-if value="{{ anyLock }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--sec);background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.lockNote }}</div></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ inDetail }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px"><button onClick="{{ back }}" style="font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:var(--card)">{{ tx.back }}</button><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px">{{ detailName }}</h3><span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)">{{ detailPrice }}</span><span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:#1c1a17;background:{{ detailSbg }}">{{ detailStatus }}</span></div>
-<sc-if value="{{ isWx }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;background:rgba(8,12,28,.62);backdrop-filter:blur(8px);border:1.5px solid var(--line);border-radius:18px;padding:22px"><div style="font-size:72px;line-height:1">{{ wxh.icon }}</div><div><div style="font-family:'Instrument Serif',serif;font-size:clamp(72px,22vw,120px);line-height:1">{{ wxh.temp }}<span style="font-size:.38em"> &deg;C</span></div><div style="font-size:22px;font-weight:700">{{ wxh.word }}</div></div><div style="font-size:14px;color:var(--sec);flex:1;min-width:200px">{{ wxh.sub }}</div></div></sc-if>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px"><button onClick="{{ back }}" style="font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:var(--card)">{{ tx.back }}</button><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px">{{ detailName }}</h3><span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)">{{ detailPrice }}</span><span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:#1c1a17;background:{{ detailSbg }}">{{ detailStatus }}</span></div>
+<sc-if value="{{ detailLock }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--sec);background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.lockNote }}</div></sc-if>
+<sc-if value="{{ isWx }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;background:rgba(8,12,28,.62);backdrop-filter:blur(8px);border:1.5px solid var(--line);border-radius:18px;padding:22px">{{ wxh.iconEl }}<div><div style="font-family:'Instrument Serif',serif;font-size:clamp(72px,22vw,120px);line-height:1">{{ wxh.temp }}<span style="font-size:.38em"> &deg;C</span></div><div style="font-size:22px;font-weight:700">{{ wxh.word }}</div></div><div style="font-size:14px;color:var(--sec);flex:1;min-width:200px">{{ wxh.sub }}</div></div></sc-if>
 <sc-if value="{{ isKal }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
 <div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px"><div style="font-size:13px;color:var(--mut)">{{ tx.next }}</div><div style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.1">{{ r.nextText }}</div><div style="font-size:14px;color:var(--sec)">{{ r.nextSub }}</div></div>
 <div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;color:var(--mut)">{{ tx.miles }}</div><sc-for list="{{ r.milestones }}" as="ms" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;border-bottom:1px dashed var(--dash)"><b>{{ ms.label }}</b><span style="color:var(--sec)">{{ ms.when }}</span></div></sc-for></div>
@@ -79,14 +80,14 @@
 </article>
 </sc-for>
 </div>
-<div style="font-size:13.5px;color:var(--sec);line-height:1.5;max-width:640px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px">{{ tx.wnote }}</div>
+<div style="font-size:13.5px;color:var(--sec);line-height:1.5;max-width:640px;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px">{{ tx.wnote }}</div>
 </div>
 </sc-if>
 </section>
 </sc-if>
 
 <sc-if value="{{ showCatalog }}" hint-placeholder-val="{{ true }}"><section id="toifalar" style="padding:40px 0 10px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px">
 <div><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1">{{ tx.catT }}</h2><div style="margin-top:6px;color:var(--sec);font-size:15px">{{ tx.catS }}</div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ groups }}" as="gp" hint-placeholder-count="4"><button onClick="{{ gp.pick }}" style="font-size:14px;font-weight:600;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:{{ gp.bg }};color:{{ gp.fg }}">{{ gp.name }}</button></sc-for></div>
 </div>
@@ -108,7 +109,7 @@
 <div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">{{ tx.tr3 }}</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">{{ tx.tr3t }}</div></div>
 </section>
 
-<footer style="margin-top:30px;font-size:12.5px;color:var(--sec);line-height:1.6;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:14px 18px">{{ tx.foot }}</footer>
+<footer style="margin-top:30px;font-size:12.5px;color:var(--sec);line-height:1.6;background:rgba(8,12,28,.74);backdrop-filter:blur(8px);border-radius:14px;padding:14px 18px">{{ tx.foot }}</footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;lockPaid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Narx&quot;},&quot;background&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;A: Yulduzli osmon&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;A: Yulduzli osmon&quot;,&quot;B: Tog' va quyosh nurlari&quot;,&quot;C: Nam oyna va yaltiroq ko'l&quot;,&quot;D: Tuman vodiysi&quot;],&quot;section&quot;:&quot;Fon&quot;},&quot;lite&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Avto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Avto&quot;,&quot;Yoqilgan&quot;,&quot;O'chirilgan&quot;],&quot;section&quot;:&quot;Fon&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Tun&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Tun&quot;,&quot;Tong&quot;,&quot;Qum&quot;],&quot;section&quot;:&quot;Osmon&quot;},&quot;parallax&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;twinkle&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;constellations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Osmon&quot;}}">
@@ -224,9 +225,9 @@ class Component extends DCLogic {
   };
   WDN2 = (() => { const m = {}; this.WDN.uz.forEach((u, i) => { m[u] = [this.WDN.ru[i], this.WDN.en[i]]; }); return m; })();
   THEMES = {
-    'Tun': { bg: '#0b1020', card: 'rgba(21,28,56,.72)', ink: '#f1e9d8', acc: '#f2a65a', acc2: '#ffc07a', accText: '#1a1320', glow: ['70,90,200', '140,80,190', '40,130,170'] },
-    'Tong': { bg: '#1a1330', card: 'rgba(48,30,70,.72)', ink: '#fbeee0', acc: '#ff8f7a', acc2: '#ffb09f', accText: '#2a1020', glow: ['220,100,130', '240,150,90', '120,80,200'] },
-    'Qum': { bg: '#07201f', card: 'rgba(14,52,48,.72)', ink: '#eaf2e3', acc: '#e8c36a', acc2: '#f5d98e', accText: '#10201a', glow: ['40,160,150', '90,170,110', '60,110,170'] }
+    'Tun': { bg: '#0b1020', card: 'rgba(21,28,56,.85)', ink: '#f1e9d8', acc: '#f2a65a', acc2: '#ffc07a', accText: '#1a1320', glow: ['70,90,200', '140,80,190', '40,130,170'] },
+    'Tong': { bg: '#1a1330', card: 'rgba(48,30,70,.85)', ink: '#fbeee0', acc: '#ff8f7a', acc2: '#ffb09f', accText: '#2a1020', glow: ['220,100,130', '240,150,90', '120,80,200'] },
+    'Qum': { bg: '#07201f', card: 'rgba(14,52,48,.85)', ink: '#eaf2e3', acc: '#e8c36a', acc2: '#f5d98e', accText: '#10201a', glow: ['40,160,150', '90,170,110', '60,110,170'] }
   };
   theme() { return this.THEMES[this.props.theme] || this.THEMES['Tun']; }
   CITIES = { 'Toshkent': [41.31, 69.28], 'Samarqand': [39.65, 66.96], 'Buxoro': [39.77, 64.42], 'Andijon': [40.78, 72.34], 'Namangan': [41.0, 71.67], 'Farg\'ona': [40.38, 71.78], 'Guliston': [40.49, 68.78], 'Jizzax': [40.12, 67.84], 'Navoiy': [40.1, 65.37], 'Qarshi': [38.86, 65.79], 'Termiz': [37.22, 67.28], 'Urganch': [41.55, 60.63], 'Xiva': [41.38, 60.36], 'Nukus': [42.46, 59.61] };
@@ -548,8 +549,13 @@ void main(){
     list.sort((a, b) => a.t - b.t); const tg = Date.UTC(y, m - 1, d); let cur = null; list.forEach(s => { if (s.t <= tg) cur = s; }); if (!cur) return null;
     const sd = new Date(cur.t); return { k: cur.k, n: Math.round((tg - cur.t) / day) + 1, start: this.dateStr(sd.getUTCDate(), sd.getUTCMonth() + 1, sd.getUTCFullYear()) };
   }
-  tempFmt(v) { if (v === null || v === undefined) return null; const r = Math.round(v); return r > 0 ? '+' + r : r < 0 ? '\u2212' + Math.abs(r) : '0'; }
-  wxIcon(w) { return !w ? '' : w.thunder ? '\u26A1' : w.snow ? '\u2744' : (w.rain || w.hail) ? '\u2602' : w.fog ? '\u224B' : '\u2600'; }
+  tempFmt(v) { if (v === null || v === undefined) return null; if (v !== 0 && Math.abs(v) < 1) return (v < 0 ? '\u2212' : '+') + Math.abs(v).toFixed(1); const r = Math.round(v); return r > 0 ? '+' + r : r < 0 ? '\u2212' + Math.abs(r) : '0'; }
+  wxKind(w) { return !w ? '' : w.thunder ? 'storm' : w.snow ? 'snow' : (w.rain || w.hail) ? 'rain' : w.fog ? 'fog' : 'thermo'; }
+  wxSvg(w) {
+    const k = this.wxKind(w); if (!k) return '';
+    const P = { thermo: "<path d='M26 38V14a6 6 0 0 1 12 0v24a11 11 0 1 1-12 0z'/><path d='M32 24v22'/><path d='M43 14h6M43 22h6M43 30h6'/>", rain: "<path d='M8 32a24 24 0 0 1 48 0z'/><path d='M32 32v18a5 5 0 0 1-10 0'/>", snow: "<path d='M32 8v48M11 20l42 24M11 44l42-24'/><path d='M26 10l6 6 6-6M26 54l6-6 6 6'/>", storm: "<path d='M36 6L16 36h14l-4 22 22-32H34z'/>", fog: "<path d='M8 22h48M14 32h40M8 42h48M16 52h32'/>" };
+    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23f1e9d8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'>" + P[k] + "</svg>";
+  }
   scrollRes() { setTimeout(() => { if (this.res) window.scrollTo({ top: this.res.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); }, 40); }
   catModel() {
     const it = this.state.items, T = (k, ...a) => this.T(k, ...a), li = this.li();
@@ -564,7 +570,7 @@ void main(){
         if (off.indexOf(id) >= 0) { const c = this.CATS.find(x => x.id === id); st = 'none'; sum = T('nodataS') + ' · ' + T('rowNotConn'); cards = [{ title: nm(id), sub: '', lines: [], note: c.note[li], src: c.src }]; }
         else if (id === 'kal') { const ci = this.calInfo(); if (ci) { st = 'ok'; sum = this.zodText(ci) + ' · ' + this.tr(this.MUCH, ci.r.muchal); } }
         else if (id === 'osmon') { const c = first('osmon'); if (lines(c)) { st = 'ok'; sum = c.lines[0].b; } }
-        else if (id === 'obhavo') { const wp = this.weatherPick(it); if (wp.ok) { const w = this.weather, tm = wp.mean !== null ? this.tempFmt(wp.mean) + ' \u00B0C' : (wp.min !== null ? wp.min + ' \u2026 ' + wp.max + ' \u00B0C' : T('wUnr')); st = (wp.mean !== null || wp.min !== null) ? 'ok' : 'part'; sum = this.wxIcon(w) + ' ' + tm; } }
+        else if (id === 'obhavo') { const wp = this.weatherPick(it); if (wp.ok) { const w = this.weather, tm = wp.mean !== null ? this.tempFmt(wp.mean) + ' \u00B0C' : (wp.min !== null ? wp.min + ' \u2026 ' + wp.max + ' \u00B0C' : T('wUnr')); st = (wp.mean !== null || wp.min !== null) ? 'ok' : 'part'; sum = tm; } }
         else if (id === 'musiqa') { const c = first('musiqa'); if (lines(c)) { st = 'ok'; sum = c.lines[0].a + ' \u2014 ' + c.lines[0].b; } }
         else if (id === 'kino') { const c = first('kino'); if (lines(c)) { st = 'ok'; sum = c.lines[0].a; } }
         else if (id === 'serial') { const a = first('serial', 0), b = first('serial', 1), na = lines(a), nb = lines(b); if (na || nb) { st = (na && nb) ? 'ok' : 'part'; sum = T('rowSer', it.seriallar.rec && it.seriallar.rec.jami ? it.seriallar.rec.jami : 0, it.epizod.rec && it.epizod.rec.length ? it.epizod.rec.length : 0); } }
@@ -574,7 +580,7 @@ void main(){
         else if (id === 'moda' || id === 'ovqat') { const c = first(id); if (lines(c)) { st = 'ok'; sum = c.sub; } }
         else if (id === 'salom') { const c = first('salom'); if (lines(c)) { st = 'part'; sum = c.sub; } }
       }
-      res[id] = { id, name: nm(id), st, sum, cards };
+      res[id] = { id, name: nm(id), st, sum, cards, icon: id === 'obhavo' && st !== 'none' ? this.wxSvg(this.weather) : '' };
     });
     return res;
   }
@@ -741,10 +747,11 @@ void main(){
     const fs = v => String(v).length > 9 ? '26px' : '44px';
     const stats = [{ l: T('lived'), v: r.daysLived, s: r.ageText, fs: '44px' }, { l: T('zodiac'), v: r.zodiac, s: r.season, fs: fs(r.zodiac) }, { l: T('yDay'), v: String(yd), s: T(leap ? 'yLeap' : 'yNorm'), fs: '44px' }, sn ? { l: T('sDay', T(sn.k)), v: String(sn.n), s: T('sStart', sn.start), fs: '44px' } : { l: T('sDay', ''), v: T('nodataS'), s: '', fs: '26px' }];
     const stCol = { ok: '#bfe3b4', part: '#f6e08a', none: '#d8d1c0', '': '#d8d1c0' }, stTx = { ok: T('stOk'), part: T('stPart'), none: T('stNone'), '': '\u2026' };
-    const rows = this.ORDER.map(id => { const m = M[id], nr = this.TOIFA_NARX[id], free = nr.bepul; return { name: m.name, sum: m.sum, status: stTx[m.st], sbg: stCol[m.st], price: free ? T('free') : T('paid') + (nr.narx ? ' · ' + nr.narx : ''), pbg: free ? '#bfe3b4' : 'transparent', pfg: free ? '#1c1a17' : 'var(--ink)', lock: lock && !free, lockT: T('lockedTag'), open: () => { this.setState({ view: id }); this.scrollRes(); } }; });
+    const rows = this.ORDER.map(id => { const m = M[id], nr = this.TOIFA_NARX[id], free = nr.bepul; return { name: m.name, sum: m.sum, iconEl: m.icon ? React.createElement('img', { src: m.icon, width: 18, height: 18, alt: '' }) : null, status: stTx[m.st], sbg: stCol[m.st], price: free ? T('free') : T('paid') + (nr.narx ? ' · ' + nr.narx : ''), pbg: free ? '#bfe3b4' : 'transparent', pfg: free ? '#1c1a17' : 'var(--ink)', lock: lock && !free, lockT: T('lockedTag'), open: () => { this.setState({ view: id }); this.scrollRes(); } }; });
     const dv = s.view && M[s.view] ? M[s.view] : null, wp = this.state.items ? this.weatherPick(this.state.items) : null, w = this.weather;
-    let wxh = {}; if (dv && dv.id === 'obhavo') { if (wp && wp.ok) { const tm = wp.mean !== null ? wp.mean : null, big = this.tempFmt(tm); wxh = { icon: this.wxIcon(w), temp: big === null ? '\u2014' : big, word: tm === null ? '' : tm <= 0 ? T('cold') : tm >= 25 ? T('hot') : '', sub: T('wxHeroSub', wp.station + ' \u00B7 ' + wp.km + ' ' + T('kmU'), wp.mm === null ? T('wUnr') : wp.mm + ' ' + T('mmU')) }; } else wxh = { icon: '', temp: '\u2014', word: '', sub: wp ? wp.reason : '' }; }
+    let wxh = {}; if (dv && dv.id === 'obhavo') { if (wp && wp.ok) { const tm = wp.mean !== null ? wp.mean : null, big = this.tempFmt(tm); wxh = { icon: this.wxSvg(w), hasIcon: true, temp: big === null ? '\u2014' : big, word: tm === null ? '' : tm <= 0 ? T('cold') : tm >= 25 ? T('hot') : '', sub: T('wxHeroSub', wp.station + ' \u00B7 ' + wp.km + ' ' + T('kmU'), wp.mm === null ? T('wUnr') : wp.mm + ' ' + T('mmU')) }; } else wxh = { icon: '', hasIcon: false, temp: '\u2014', word: '', sub: wp ? wp.reason : '' }; }
     const ndv = dv ? this.CATS.find(c => c.id === dv.id) : null;
+    if (wxh.hasIcon && wxh.icon) wxh.iconEl = React.createElement('img', { src: wxh.icon, width: 88, height: 88, alt: '' });
     return { stats, rows, inList: !dv, inDetail: !!dv, isWx: !!dv && dv.id === 'obhavo', isKal: !!dv && dv.id === 'kal', detailCards: dv ? dv.cards : [], detailName: dv ? dv.name : '', detailStatus: dv ? stTx[dv.st] : '', detailSbg: dv ? stCol[dv.st] : '', detailPrice: dv ? (this.TOIFA_NARX[dv.id].bepul ? T('free') : T('paid')) : '', detailLock: lock && dv && !this.TOIFA_NARX[dv.id].bepul, wxh, back: () => { this.setState({ view: null }); this.scrollRes(); } };
   }
   renderVals() {
