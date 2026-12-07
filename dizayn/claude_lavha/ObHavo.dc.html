@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Kun Kaliti — Ob-havo, Toshkent, 16-may 2000</title>
+<title>Kun Kaliti — Ob-havo, Toshkent</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -16,14 +16,50 @@ html,body{margin:0}
 a{color:#f2a65a}a:hover{color:#ffc07a}
 button{font-family:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2px}
+@keyframes wxdrop{from{transform:translateY(0)}to{transform:translateY(1500px)}}
+@keyframes wxsnow{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),1500px,0)}}
+@keyframes wxfog{from{transform:translateX(0)}to{transform:translateX(22%)}}
+@keyframes wxflash{0%,90%,100%{opacity:0}91%{opacity:.16}92.5%{opacity:0}94%{opacity:.1}96%{opacity:0}}
+.wx-layer{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}
+.wx-rainbox{position:absolute;left:-20%;right:-20%;top:0;bottom:0;transform:rotate(9deg)}
+.wx-drop{position:absolute;top:-90px;width:1.5px;border-radius:1px;background:linear-gradient(180deg,rgba(215,230,255,0),rgba(215,230,255,.8));animation:wxdrop linear infinite}
+.wx-flake{position:absolute;top:-12px;border-radius:50%;background:#f4f8ff;animation:wxsnow linear infinite}
+.wx-fogband{position:absolute;left:-30%;width:160%;height:360px;background:radial-gradient(ellipse at center,rgba(228,233,240,.62),rgba(228,233,240,0) 68%);animation:wxfog linear infinite alternate}
+.wx-flash{position:absolute;left:0;right:0;top:0;bottom:0;background:#dfe8ff;opacity:0;animation:wxflash 9s linear infinite}
+@media (prefers-reduced-motion:reduce){
+.wx-drop,.wx-flake,.wx-fogband{animation:none!important;top:var(--y)!important}
+.wx-flash{display:none}
+}
 </style>
 </helmet>
-<div style="position:relative;overflow:hidden;min-height:1180px;display:flex;flex-direction:column;background:#2c5f9e;color:#f1e9d8;font-family:'Manrope',system-ui,sans-serif;--acc:{{accent}};--sec:#cfd6e4;--mut:#b6c0d4;--line:rgba(241,233,216,.2)">
+<div style="position:relative;overflow:hidden;min-height:1340px;display:flex;flex-direction:column;background:{{ bg }};color:#f1e9d8;font-family:'Manrope',system-ui,sans-serif;--acc:{{ accent }};--sec:#cfd6e4;--mut:#b6c0d4;--line:rgba(241,233,216,.2)">
 
+<sc-if value="{{ skyA }}" hint-placeholder-val="{{ true }}">
 <dc-import name="Osmon" mode="day" base="0" when="2000-05-16T07:00:00Z" lat="41.2995" lon="69.2401" hint-size="100%,0px"></dc-import>
+</sc-if>
+<sc-if value="{{ skyB }}" hint-placeholder-val="{{ false }}">
+<dc-import name="Osmon" mode="day" base="0" when="2009-10-24T07:00:00Z" lat="41.2995" lon="69.2401" hint-size="100%,0px"></dc-import>
+</sc-if>
 
+<div class="wx-layer" aria-hidden="true">
+<sc-if value="{{ hasRain }}" hint-placeholder-val="{{ false }}">
+<div class="wx-rainbox">
+<sc-for list="{{ drops }}" as="d" hint-placeholder-count="0"><div class="wx-drop" style="{{ d.style }}"></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasSnow }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ flakes }}" as="f" hint-placeholder-count="0"><div class="wx-flake" style="{{ f.style }}"></div></sc-for>
+</sc-if>
+<sc-if value="{{ hasFog }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(214,220,229,.22),rgba(214,220,229,.5))"></div>
+<sc-for list="{{ fogs }}" as="g" hint-placeholder-count="0"><div class="wx-fogband" style="{{ g.style }}"></div></sc-for>
+</sc-if>
+<sc-if value="{{ hasThunder }}" hint-placeholder-val="{{ false }}">
+<div class="wx-flash"></div>
+</sc-if>
+</div>
 
-<div style="position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:28px;width:100%;max-width:1180px;margin:0 auto;padding:0 32px 220px">
+<div style="position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:28px;width:100%;max-width:1180px;margin:0 auto;padding:0 32px 160px">
 
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 18px;margin-top:20px;background:rgba(8,14,32,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
 <a href="Artboard-rxti.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#f1e9d8;min-height:44px">
@@ -39,39 +75,50 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2p
 
 <section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;padding-top:16px">
 <div style="display:flex;flex-direction:column;gap:6px;background:rgba(8,14,32,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:20px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
-<div style="font-size:15px;font-weight:600;color:var(--mut)">Toshkent · 16-may 2000, seshanba</div>
+<div style="font-size:15px;font-weight:600;color:var(--mut)">{{ dateLine }}</div>
 <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,5.5vw,64px);line-height:1;letter-spacing:-.02em">Ob-havo</h1>
 </div>
 <a href="Natija.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;font-size:15px;font-weight:700;text-decoration:none;color:#f1e9d8;background:rgba(8,14,32,.8);border:1.5px solid var(--line);border-radius:12px"><span aria-hidden="true">‹</span>Orqaga</a>
 </section>
 
+<section style="display:flex;flex-direction:column;gap:12px;background:rgba(8,14,32,.84);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
+<div style="font-size:13px;font-weight:600;color:var(--mut)">Namuna kunlar. Hammasi haqiqiy NOAA yozuvi, sahifa tanlangan kunning hodisasiga qarab o'zgaradi</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{ d.pressed }}" onClick="{{ d.pick }}" style="{{ d.style }}"><span style="font-size:14px;font-weight:700;font-variant-numeric:tabular-nums">{{ d.date }}</span><span style="font-size:12.5px;font-weight:600">{{ d.word }}</span></button>
+</sc-for>
+</div>
+</section>
+
 <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px;align-items:stretch">
 <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;background:rgba(8,14,32,.84);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:32px 36px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 60px rgba(8,20,48,.4)">
 <div style="font-size:15px;font-weight:600;color:var(--mut)">O'rtacha harorat</div>
-<div style="font-family:'Instrument Serif',serif;font-size:clamp(110px,16vw,184px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums">+27°</div>
+<div style="font-family:'Instrument Serif',serif;font-size:clamp(110px,16vw,184px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums">{{ meanBig }}</div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px">
-<span style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1;color:var(--acc)">issiq</span>
-<span style="font-size:14px;line-height:1.4;color:var(--sec)">25 °C va undan yuqori</span>
+<span style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1;color:var(--acc)">{{ word }}</span>
+<span style="font-size:14px;line-height:1.4;color:var(--sec)">{{ rule }}</span>
 </div>
-<div style="display:flex;align-items:center;gap:10px;margin-top:6px;font-size:15px;color:var(--sec)"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;border:2px solid var(--acc)"></span>Yog'in yo'q</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:6px;font-size:15px;color:var(--sec)"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--acc)"></span>{{ rainLine }}</div>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:var(--line)">
-<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Eng past</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">14,8°</div></div>
-<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Eng yuqori</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">35,0°</div></div>
-<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Yog'in</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">0 mm</div></div>
-<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Shamol</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">4,1 <span style="font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;color:var(--sec)">tugun</span></div></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Eng past</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">{{ minT }}</div></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Eng yuqori</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">{{ maxT }}</div></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Yog'in</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">{{ rain }}</div></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:rgba(8,14,32,.88)"><div style="font-size:13px;font-weight:600;color:var(--mut)">Shamol</div><div style="font-family:'Instrument Serif',serif;font-size:42px;line-height:1">{{ wind }} <span style="font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;color:var(--sec)">tugun</span></div></div>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 24px 24px;background:rgba(8,14,32,.88)">
 <div style="font-size:13px;font-weight:600;color:var(--mut)">Kun davomida harorat oralig'i</div>
 <div style="position:relative;height:56px">
 <div aria-hidden="true" style="position:absolute;left:0;right:0;top:24px;height:8px;border-radius:4px;background:rgba(255,255,255,.14)"></div>
-<div aria-hidden="true" style="position:absolute;left:16%;width:67.3%;top:24px;height:8px;border-radius:4px;background:var(--acc)"></div>
-<div aria-hidden="true" style="position:absolute;left:55.7%;top:16px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:#f1e9d8"></div>
-<div style="position:absolute;left:55.7%;top:-2px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap">26,7°</div>
+<div aria-hidden="true" style="position:absolute;left:{{ barLeft }}%;width:{{ barWidth }}%;top:24px;height:8px;border-radius:4px;background:var(--acc)"></div>
+<div aria-hidden="true" style="position:absolute;left:{{ meanPos }}%;top:16px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:#f1e9d8"></div>
+<div style="position:absolute;left:{{ meanPos }}%;top:-2px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap">{{ meanSmall }}</div>
 </div>
-<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)"><span>10 °C</span><span>20 °C</span><span>30 °C</span><span>40 °C</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)">
+<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="4"><span>{{ t.label }}</span></sc-for>
+</div>
 </div>
 </div>
 </section>
@@ -84,17 +131,138 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2p
 </div>
 <div style="display:flex;flex-direction:column;gap:8px;background:rgba(8,14,32,.84);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:22px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)">
 <div style="font-size:13px;font-weight:600;color:var(--mut)">Nimalar ma'lumotda yo'q</div>
-<p style="margin:0;font-size:15px;line-height:1.5;color:var(--sec)">Ob-havo kunlik, soatlik emas. Bulutlilik ma'lumotda yo'q, shuning uchun «bulutli» yoki «ochiq osmon» deb yozmaymiz. «Issiq» va «sovuq» faqat gradusdan: 25 °C va yuqori issiq, 0 °C va past sovuq. Fondagi Quyosh 16.05.2000 soat 12:00 (Toshkent) holatida hisoblangan: balandligi 67°, shuning uchun kadrdan yuqorida.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;color:var(--sec)">{{ gapText }}</p>
 </div>
 </section>
 
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f2a65a","options":["#f2a65a","#7fd6c8","#c3b3ff"]},"$preview":{"width":1280,"height":1180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f2a65a","options":["#f2a65a","#7fd6c8","#c3b3ff"]},"accentFromWeather":{"editor":"boolean","default":true},"day":{"editor":"int","default":0,"min":0,"max":6},"$preview":{"width":1280,"height":1340}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { accent: this.props.accent ?? '#f2a65a' };
+    // Haqiqiy yozuvlar: NOAA GSOD, Toshkent stansiyasi (384570). [sana, o'rtacha, eng past, eng yuqori, yog'in mm, shamol tugun, hodisalar]
+    const RAW = [
+      ['2000-05-16', 26.7, 14.8, 35.0, 0.0, 4.1, []],
+      ['2009-10-24', 14.0, 5.9, 22.4, 0.0, 2.2, []],
+      ['2010-05-26', 19.7, 13.4, 26.0, 11.9, 7.9, ["yomg'ir"]],
+      ['2010-06-18', 28.8, 18.6, 36.0, 5.1, 7.0, ["yomg'ir", 'momaqaldiroq']],
+      ['2008-02-09', -8.7, -14.0, -5.0, 0.3, 4.2, ['qor']],
+      ['2008-12-24', 1.8, -0.4, 3.9, 0.0, 3.2, ['tuman']],
+      ['2009-02-05', 1.6, -2.1, 4.0, 0.5, 3.9, ["yomg'ir", 'qor', "do'l"]]
+    ];
+    // Quyosh balandligi (Toshkent, 12:00), astronomy-engine bilan hisoblangan. Faqat hodisasiz kunlarda fonga chiziladi.
+    const SUN = { '2000-05-16': 67.5, '2009-10-24': 36.9 };
+    const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+    const WDAYS = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
+    const MINUS = '−';
+    const st = this.state || {};
+    const n = RAW.length;
+    let idx = st.idx != null ? st.idx : Number(this.props.day != null ? this.props.day : 0);
+    if (!(idx >= 0 && idx < n)) idx = 0;
+
+    const f1 = (v) => (v < 0 ? MINUS : '') + Math.abs(v).toFixed(1).replace('.', ',');
+    const deg = (v) => f1(v) + '°';
+    const rnd = (v) => { const r = Math.round(v); return r === 0 ? '0' : (r < 0 ? MINUS : '+') + Math.abs(r); };
+
+    const info = (r) => {
+      const ev = r[6], has = (e) => ev.indexOf(e) >= 0;
+      const y = r[0].split('-').map(Number);
+      const d = new Date(Date.UTC(y[0], y[1] - 1, y[2]));
+      const date = String(y[2]).padStart(2, '0') + '.' + String(y[1]).padStart(2, '0') + '.' + y[0];
+      const dateLine = 'Toshkent · ' + y[2] + '-' + MONTHS[y[1] - 1] + ' ' + y[0] + ', ' + WDAYS[d.getUTCDay()];
+      let theme;
+      if (has('momaqaldiroq')) theme = { key: 'gur', word: 'momaqaldiroq', acc: '#ffd36b', bg: 'linear-gradient(180deg,#232a40 0%,#0f1426 100%)' };
+      else if (has("do'l")) theme = { key: 'dol', word: "do'l", acc: '#bfe3ff', bg: 'linear-gradient(180deg,#56687f 0%,#2b3a4e 100%)' };
+      else if (has('qor')) theme = { key: 'qor', word: 'qorli', acc: '#bfe3ff', bg: 'linear-gradient(180deg,#7a8fab 0%,#465a73 100%)' };
+      else if (has("yomg'ir")) theme = { key: 'yom', word: "yomg'irli", acc: '#8cc4ff', bg: 'linear-gradient(180deg,#3b4659 0%,#1f2a3b 100%)' };
+      else if (has('tuman')) theme = { key: 'tum', word: 'tumanli', acc: '#e1e6ee', bg: 'linear-gradient(180deg,#8a95a4 0%,#5b6879 100%)' };
+      else if (r[1] >= 25) theme = { key: 'iss', word: 'issiq', acc: '#f2a65a', bg: '#2c5f9e' };
+      else if (r[1] <= 0) theme = { key: 'sov', word: 'sovuq', acc: '#9fd0ff', bg: 'linear-gradient(180deg,#496584 0%,#263b55 100%)' };
+      else theme = { key: 'mot', word: "mo'tadil", acc: '#7fd6c8', bg: '#3a6ea5' };
+      let rule;
+      if (ev.length) rule = 'Stansiya qayd etgan hodisalar: ' + ev.join(', ');
+      else if (r[1] >= 25) rule = '25 °C va undan yuqori';
+      else if (r[1] <= 0) rule = '0 °C va past';
+      else rule = '0 dan 25 °C gacha';
+      return { r, ev, has, date, dateLine, theme, rule };
+    };
+
+    const cur = info(RAW[idx]);
+    const r = cur.r, th = cur.theme;
+
+    // Tasodifiy emas, har gal bir xil joylashish (qayta chizishda miltillamasin)
+    const lcg = (seed) => { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
+    const rand = lcg(idx * 7919 + 13);
+
+    const hasRain = cur.has("yomg'ir");
+    const hasSnow = cur.has('qor') || cur.has("do'l");
+    const hasFog = cur.has('tuman');
+    const hasThunder = cur.has('momaqaldiroq');
+
+    // Zichlik o'lchangan yog'in miqdoriga qarab (taxminiy tasvir)
+    const mm = r[4];
+    const drops = [];
+    if (hasRain) {
+      const cnt = mm < 2 ? 26 : mm < 8 ? 44 : 66;
+      for (let i = 0; i < cnt; i++) {
+        const x = rand() * 100, h = 26 + rand() * 30, dur = 0.7 + rand() * 0.5, dl = rand() * 1.2, op = 0.35 + rand() * 0.45;
+        drops.push({ style: 'left:' + x.toFixed(1) + '%;height:' + h.toFixed(0) + 'px;animation-duration:' + dur.toFixed(2) + 's;animation-delay:-' + dl.toFixed(2) + 's;opacity:' + op.toFixed(2) + ';--y:' + Math.round(rand() * 1100) + 'px' });
+      }
+    }
+    const flakes = [];
+    if (hasSnow) {
+      const cnt = cur.has("do'l") ? 46 : 60;
+      for (let i = 0; i < cnt; i++) {
+        const x = rand() * 100, s = 2 + rand() * 4, dur = 7 + rand() * 7, dl = rand() * 14, dx = Math.round((rand() - 0.5) * 160), op = 0.55 + rand() * 0.4;
+        flakes.push({ style: 'left:' + x.toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + dl.toFixed(1) + 's;opacity:' + op.toFixed(2) + ';--dx:' + dx + 'px;--y:' + Math.round(rand() * 1100) + 'px' });
+      }
+    }
+    const fogs = hasFog ? [
+      { style: 'top:12%;animation-duration:46s;--y:140px' },
+      { style: 'top:38%;animation-duration:60s;animation-delay:-20s;--y:440px' },
+      { style: 'top:66%;animation-duration:52s;animation-delay:-35s;--y:760px' }
+    ] : [];
+
+    // Harorat shkalasi
+    const lo = Math.floor((r[2] - 1) / 10) * 10, hi = Math.ceil((r[3] + 1) / 10) * 10;
+    const span = hi - lo;
+    const ticks = [];
+    for (let v = lo; v <= hi; v += 10) ticks.push({ label: (v < 0 ? MINUS : '') + Math.abs(v) + ' °C' });
+    const pos = (v) => Math.max(0, Math.min(100, ((v - lo) / span) * 100));
+
+    const rainLine = (r[4] === 0 && !cur.ev.length) ? "Yog'in yo'q"
+      : (r[4] === 0 ? 'Hodisa qayd etilgan, o\'lchangan yog\'in 0 mm' : "O'lchangan yog'in: " + f1(r[4]) + ' mm');
+
+    // Nimalar yo'q
+    let gap = "Ob-havo kunlik, soatlik emas. Bulutlilik ma'lumotda yo'q, shuning uchun «bulutli» yoki «ochiq osmon» deb yozmaymiz. Hodisalar (yomg'ir, qor, tuman, do'l, momaqaldiroq) kun davomida qayd etilgan: qachon va qancha davom etgani ma'lumotda yo'q. «Issiq» va «sovuq» faqat gradusdan: 25 °C va yuqori issiq, 0 °C va past sovuq.";
+    const sunAlt = SUN[r[0]];
+    if (!cur.ev.length && sunAlt != null) gap += ' Fondagi Quyosh ' + cur.date + ' soat 12:00 (Toshkent) holatida hisoblangan, kuzatuv emas: balandligi ' + String(sunAlt.toFixed(0)) + '°.';
+    if (cur.ev.length) gap += " Fondagi tomchi, qor va tuman faqat shu hodisa qayd etilganini ko'rsatadi, ularning zichligi o'lchangan yog'in miqdoriga qarab taxminiy qilingan. Bu kuni Quyosh chizilmaydi.";
+
+    const accent = (this.props.accentFromWeather === false) ? (this.props.accent != null ? this.props.accent : '#f2a65a') : th.acc;
+
+    const days = RAW.map((row, i) => {
+      const t = info(row), on = i === idx;
+      return {
+        date: t.date, word: t.theme.word,
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ idx: i }),
+        style: 'display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:112px;min-height:52px;padding:6px 14px;border-radius:12px;cursor:pointer;text-align:left;border:1.5px solid ' + (on ? 'var(--acc)' : 'var(--line)') + ';background:' + (on ? 'var(--acc)' : 'transparent') + ';color:' + (on ? '#1a1226' : '#f1e9d8')
+      };
+    });
+
+    return {
+      bg: th.bg, accent: accent,
+      skyA: cur.r[0] === '2000-05-16', skyB: cur.r[0] === '2009-10-24',
+      hasRain: hasRain, hasSnow: hasSnow, hasFog: hasFog, hasThunder: hasThunder,
+      drops: drops, flakes: flakes, fogs: fogs,
+      dateLine: cur.dateLine, word: th.word, rule: cur.rule, rainLine: rainLine,
+      meanBig: rnd(r[1]) + '°', meanSmall: deg(r[1]),
+      minT: deg(r[2]), maxT: deg(r[3]), rain: Math.round(r[4]) === r[4] ? r[4] + ' mm' : f1(r[4]) + ' mm', wind: f1(r[5]),
+      barLeft: pos(r[2]).toFixed(1), barWidth: (pos(r[3]) - pos(r[2])).toFixed(1), meanPos: pos(r[1]).toFixed(1),
+      ticks: ticks, gapText: gap, days: days
+    };
   }
 }
 </script>
