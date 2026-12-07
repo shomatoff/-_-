@@ -15,7 +15,7 @@ export function parseDate(text) {
 }
 
 const num = (v) => String(v).replace('.', ',');
-const sign = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v));
+const sign = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v).toFixed(1));
 
 async function load(env, path) {
   const base = env.DATA_BASE || 'https://raw.githubusercontent.com/shomatoff/-_-/malumot/data';
