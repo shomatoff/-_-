@@ -71,3 +71,13 @@ Ochiq qolgan:
 - Mustaqil verifikator tekshiruvi tugamagan edi.
 - Mahalliy nomlar (Wikidata/Vikipediya) hali yig'ilmagan.
 - Mijoz fon variantini (A/B/C/D) tanlashi kutilmoqda.
+
+## Natija sahifasi tuzilishi: yangi talab (2026-12-07, mijoz)
+Hozirgi holat: sana kiritilgach hamma toifa matnli kartalar va jadvallar bilan birdan ochiladi. Mijoz buni xohlamaydi.
+Talab:
+1. Tepada sana sarlavhasi va qisqa ko'rsatkichlar: yashagan kun, burj, yilning N-kuni va faslning N-kuni (fasl kuni astronomik hisob, tengkunlik/kunburilish bo'yicha; sahifada qisqa izoh).
+2. Undan keyin toifalar RO'YXATI (qator yoki tab): nomi, belgisi, shu sana uchun holati (Ma'lumot bor / Qisman / Ma'lumot yo'q) va bir satrli qisqa ko'rinish. To'liq jadval yo'q.
+3. Qatorni bosganda toifa ichiga kiriladi: to'liq ma'lumot faqat shu yerda, orqaga tugmasi bor.
+4. Ob-havo ichiga kirilganda sahifa darhol ob-havo kayfiyatiga o'tadi (yomg'ir, qor, tuman, ochiq, tun) va katta harorat chiqadi. Sovuq/issiq so'zi faqat gradusdan (0 va past = sovuq, 25 va yuqori = issiq). Bulutlilik ma'lumotda yo'q, shuning uchun "bulutli" deb yozilmaydi.
+5. Narx: 15 toifadan 3-5 tasi bepul, qolgani pullik (5 000 yoki 10 000 so'm). Narxlar oxirida qo'yiladi. Hozir kodda TOIFA_NARX sozlamasi, vaqtincha bepul: Kalendar, Osmon, Ob-havo (mijoz o'zgartiradi). To'lov hozir ishlamaydi.
+Dizayn vositasiga topshiriq yuborildi (2026-12-07); natijasi tekshirilgach shu yerga yoziladi.
