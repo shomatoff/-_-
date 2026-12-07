@@ -120,3 +120,4 @@ Nusxa: `dizayn/claude_lavha/` (6 artboard + canvas.json).
 - Claude Design: o'yinlar bo'laklari (2026-10/11) yuklagichga ulandi, yangilangan Wikidata va epizod fayllari almashtirildi, uz/ru/en nomlar ulandi. Brauzer tekshiruvi qayta so'raldi (natija kutilmoqda).
 - Men o'zim sinadim (Claude Design preview, RU, 15.11.2026, Toshkent): O'yinlar 88 ta (repo: 11ab bo'lagida 88), Kalendar Chayon · Ot, Oy o'sayotgan o'roq 30%, Musiqa №1 Choosin' Texas (Ella Langley), Seriallar 6 premyera / 8 epizod, Futbol 11 o'yin. Hammasi repo bilan mos. Ob-havo va Kino "ma'lumot yo'q" deydi, bu ham to'g'ri (2026 NOAA yo'q, kassa 2025-01-04 dan keyin yo'q).
 - Hali tekshirilmagan: 375 px, RU/EN nomlar, termometr belgisi, kontrast (dizayn vositasining brauzeri ochilmadi, verifikatorda).
+- Natija va Telefon: toifalar ro'yxat o'rniga kataklarda (bosh sahifadagi kabi). Ob-havo katagi ochiladi. 'Yashagan kun' har kuni o'zi hisoblanadi (8-dekabr 2026: 9 702).

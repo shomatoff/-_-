@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2p
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
 <div style="display:flex;flex-direction:column;gap:4px;padding:22px 24px;background:rgba(10,14,32,.88)">
 <div style="font-size:13px;font-weight:600;color:var(--mut)">Yashagan kun</div>
-<div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1;font-variant-numeric:tabular-nums">9 701</div>
+<div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1;font-variant-numeric:tabular-nums">{{ lived }}</div>
 <div style="font-size:13.5px;line-height:1.4;color:var(--sec)">bugungacha</div>
 </div>
 <div style="display:flex;flex-direction:column;gap:4px;padding:22px 24px;background:rgba(10,14,32,.88)">
@@ -101,36 +101,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2p
 </div>
 </div>
 
-<div style="display:flex;flex-direction:column;background:rgba(10,14,32,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px">
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="15">
 <sc-if value="{{ r.link }}" hint-placeholder-val="{{ false }}">
-<a href="ObHavo.dc.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:16px 24px;border-bottom:1px solid var(--line);text-decoration:none;color:#f1e9d8" style-hover="background:rgba(255,255,255,.05)">
-<div style="font-family:'Instrument Serif',serif;font-size:22px;color:var(--acc);width:32px">{{ r.n }}</div>
-<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:3px">
-<div style="font-size:18px;font-weight:700">{{ r.name }}</div>
-<div style="font-size:15px;line-height:1.4;color:var(--sec)">{{ r.preview }}</div>
-<div style="font-size:12.5px;color:var(--mut)">{{ r.source }}</div>
-</div>
-<div style="display:flex;align-items:center;gap:14px">
-<span style="{{ r.chip }}">{{ r.status }}</span>
-<span style="min-width:56px;text-align:right;font-size:13px;font-weight:700;color:var(--mut)">{{ r.price }}</span>
-<span aria-hidden="true" style="font-size:22px;color:var(--acc)">›</span>
-</div>
+<a href="ObHavo.dc.html" style="display:flex;flex-direction:column;gap:8px;min-height:200px;background:rgba(10,14,32,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);text-decoration:none;color:#f1e9d8;border-color:var(--acc)" style-hover="background:rgba(22,28,56,.92)">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--acc)">{{ r.n }}</span><span style="font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.04em">{{ r.price }}</span></div>
+<div style="font-size:18px;font-weight:700;line-height:1.2">{{ r.name }}</div>
+<div><span style="{{ r.chip }}">{{ r.status }}</span></div>
+<div style="font-size:14.5px;line-height:1.45;color:var(--sec);flex:1">{{ r.preview }}</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--mut)">{{ r.source }}</div>
+<div style="font-size:13px;font-weight:700;color:var(--acc)">Ochish ›</div>
 </a>
 </sc-if>
 <sc-if value="{{ r.noLink }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:16px 24px;border-bottom:1px solid var(--line)">
-<div style="font-family:'Instrument Serif',serif;font-size:22px;color:var(--acc);width:32px">{{ r.n }}</div>
-<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:3px">
-<div style="font-size:18px;font-weight:700">{{ r.name }}</div>
-<div style="font-size:15px;line-height:1.4;color:var(--sec)">{{ r.preview }}</div>
-<div style="font-size:12.5px;color:var(--mut)">{{ r.source }}</div>
-</div>
-<div style="display:flex;align-items:center;gap:14px">
-<span style="{{ r.chip }}">{{ r.status }}</span>
-<span style="min-width:56px;text-align:right;font-size:13px;font-weight:700;color:var(--mut)">{{ r.price }}</span>
-<span aria-hidden="true" style="font-size:22px;color:var(--acc)">›</span>
-</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-height:200px;background:rgba(10,14,32,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);text-decoration:none;color:#f1e9d8">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--acc)">{{ r.n }}</span><span style="font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.04em">{{ r.price }}</span></div>
+<div style="font-size:18px;font-weight:700;line-height:1.2">{{ r.name }}</div>
+<div><span style="{{ r.chip }}">{{ r.status }}</span></div>
+<div style="font-size:14.5px;line-height:1.45;color:var(--sec);flex:1">{{ r.preview }}</div>
+<div style="font-size:12.5px;line-height:1.4;color:var(--mut)">{{ r.source }}</div>
 </div>
 </sc-if>
 </sc-for>
@@ -144,6 +133,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2p
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f2a65a","options":["#f2a65a","#7fd6c8","#c3b3ff"]},"$preview":{"width":1280,"height":3320}}'>
 class Component extends DCLogic {
   renderVals() {
+    const birth = Date.UTC(2000, 4, 16), now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const lived = Math.floor((today - birth) / 86400000).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
     const acc = 'var(--acc)';
     const chips = {
       bor: 'padding:4px 12px;border-radius:999px;background:var(--acc);color:#1a1226;font-weight:700;font-size:12.5px;white-space:nowrap',
@@ -170,7 +162,7 @@ class Component extends DCLogic {
       ['Tibbiyot', 'qisman', "Tug'ilgan: Dafydd Williams (1954), H. H. Holmes (1861)", 'Wikidata, CC0', P]
     ];
     return {
-      accent: this.props.accent ?? '#f2a65a',
+      accent: this.props.accent ?? '#f2a65a', lived: lived,
       jubilee: [
         { day: '10 000-kun', date: '2-oktabr 2027' },
         { day: '15 000-kun', date: '10-iyun 2041' },
