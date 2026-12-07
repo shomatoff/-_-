@@ -1,6 +1,6 @@
 # Kun Kaliti: Telegram bot (1-versiya)
 
-Cloudflare Workers, webhook. Ma'lumot GitHub'dagi tayyor fayllardan o'qiladi. Hozir: kalendar (1900–2026) va Toshkent ob-havosi (1980–2020). Boshqa toifalar keyin.
+Cloudflare Workers, webhook. Ma'lumot GitHub'dagi tayyor fayllardan o'qiladi (repo endi ommaviy, token shart emas). Hozir: kalendar (1900–2026) va Toshkent ob-havosi (1980–2020). Boshqa toifalar keyin.
 
 ## Mahalliy sinov
 `node test_local.mjs` (ma'lumotni ../data dan o'qiydi, tarmoq kerak emas).
