@@ -31,3 +31,5 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 
 ## Huquq haqida ogohlik
 Ba'zi manbalar (Billboard, Box Office Mojo, UFCStats, Transfermarkt, Steam/IGDB/Metacritic birlashmasi) uchun ma'lumotdan foydalanish huquqi tekshirilmagan. Sotishdan oldin tekshirish shart. Repo ochiq bo'lsa, bu fayllarni yopiq qilish tavsiya etiladi.
+
+| moda_ovqat_tibbiyot_wikidata/nomlar_uz_ru_en.json | Wikidata yorliqlari uz/ru/en (CC0), 2 078 yozuv; en 100%, ru 85%, uz 21%. Yo'q joyda null, uydirilmagan. |
