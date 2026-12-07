@@ -1,0 +1,4 @@
+name = "kun-kaliti-bot"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+# Maxfiy qiymatlar kodga yozilmaydi: wrangler secret put BOT_TOKEN / WEBHOOK_SECRET / GITHUB_TOKEN
