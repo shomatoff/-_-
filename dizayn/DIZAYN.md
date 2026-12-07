@@ -81,3 +81,13 @@ Talab:
 4. Ob-havo ichiga kirilganda sahifa darhol ob-havo kayfiyatiga o'tadi (yomg'ir, qor, tuman, ochiq, tun) va katta harorat chiqadi. Sovuq/issiq so'zi faqat gradusdan (0 va past = sovuq, 25 va yuqori = issiq). Bulutlilik ma'lumotda yo'q, shuning uchun "bulutli" deb yozilmaydi.
 5. Narx: 15 toifadan 3-5 tasi bepul, qolgani pullik (5 000 yoki 10 000 so'm). Narxlar oxirida qo'yiladi. Hozir kodda TOIFA_NARX sozlamasi, vaqtincha bepul: Kalendar, Osmon, Ob-havo (mijoz o'zgartiradi). To'lov hozir ishlamaydi.
 Dizayn vositasiga topshiriq yuborildi (2026-12-07); natijasi tekshirilgach shu yerga yoziladi.
+
+### Natija sahifasi: bajarildi va tekshirildi (2026-12-07)
+Dizayn vositasi yangi tuzilishni qurdi; men 16.05.2000 Toshkent bilan o'zim ochib tekshirdim.
+- Tepada: sana, yashagan kun (9 701), burj (Savr), yilning 137-kuni (kabisa yili, 366 kun), faslning 58-kuni (bahor 20.03.2000 dan; fasllar astronomik, izoh sahifada).
+- Toifalar ro'yxati: Bepul/Pullik belgisi, "Ma'lumot bor/Qisman" holati, bir satrli ko'rinish (Ob-havo +27 C; Musiqa 1. Maria Maria; Kino 1. Gladiator; Futbol: o'yinlar 0, tug'ilgan futbolchilar 13; O'yinlar 1; Seriallar: 0 premyera, 5 epizod). Jadvallar ro'yxatda chiqmaydi.
+- Ob-havo ichiga kirilganda: katta "+27 C" va "issiq" so'zi, stansiya (Tashkent Islam Karimov Intl, 6 km), harorat 14.8...35 C, yog'in 0 mm. "Orqaga" tugmasi ishlaydi.
+- Bepul: Kalendar, Osmon, Ob-havo (vaqtincha). TOIFA_NARX sozlamasi kodda; Tweaks'da "lockPaid" tanlagichi bor.
+Tekshirilmadi: yomg'irli kun uchun ob-havo kayfiyati (fon animatsiyasi), lockPaid tanlagichi, 375 px, RU va EN ichki sahifalari (dizayn vositasi o'zi sinaganini yozgan, men ko'rmadim).
+Qayd: ob-havo ikonkasi quyosh (yog'in 0 mm bo'lgani uchun), lekin bulutlilik ma'lumotda yo'q; ikonka "ochiq osmon" degani emas, faqat "yog'in yo'q" degani. Shuni aniqlashtirish mumkin.
+Manba kodi GitHub'da yangilandi: commit 17146ca (Kun-Kaliti.dc.html 132 959 bayt).
