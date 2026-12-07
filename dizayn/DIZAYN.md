@@ -40,3 +40,12 @@ Qoidalar (uydirma yo'q):
 5. Raqam, sana, oy va hafta kuni nomlari, burj, muchal, hijriy oy nomlari tanlangan tilda (hisoblangan, xato xavfi past).
 6. Ma'lumot tuzilishi: har yozuvda `nom_asl`, `nom_uz`, `nom_ru`, `nom_en` (bo'sh bo'lishi mumkin) va `til_manba`.
 Hozirgi holat: ma'lumot fayllarida asosan asl nomlar (asosan inglizcha/lotin); Vikipediya voqealari inglizcha. Ruscha/o'zbekcha nomlarni Wikidata/Vikipediyadan yig'ish alohida bosqich (rejada).
+
+## Fon qarori (2026-12-07, mijoz fikri)
+- Yomg'ir animatsiyasi, hamma narsaning ob-havo va soatga moslashishi yaxshi, saqlanadi.
+- Yulduzli gradient fon "shablonga o'xshash va zerikarli" deb topildi. Talab: fon real, yorqin, yaltiroq (glossy), kamerada olingandek, ob-havo va soatga moslashadigan.
+- QAROR: fonga tabiat FOTOSURATI QO'YILMAYDI (foto slot tizimi bekor qilindi, hech narsa yuklab olinmadi). O'rniga 4 ta fon varianti (A joriy, B, C, D) Tweaks panelidagi "Fon" tanlagichida: kod bilan chizilgan fotorealistik osmon (atmosfera sochilishi, hajmli bulutlar, nurlar, ufq qatlamlari, oynadagi yomg'ir tomchilari, bokeh, tuman). Mijoz variantlarni ko'rib, qaysi birini qilishni aytadi.
+- Fotosuratlar (Wikimedia Commons, ochiq litsenziya, odamsiz) faqat ko'rish uchun namuna sifatida ko'rilgan, yuklab olinmagan. Kerak bo'lsa mijoz ruxsati bilan keyin olinadi.
+
+## Yuklash qoidasi (mijoz talabi)
+Har bir ish bajarilishi bilan darhol GitHub'ga va Notion'ga yuklanadi (kod, hisobot, o'zgarishlar), oxirigacha kutilmaydi.
