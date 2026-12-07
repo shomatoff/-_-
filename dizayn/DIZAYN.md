@@ -91,3 +91,11 @@ Dizayn vositasi yangi tuzilishni qurdi; men 16.05.2000 Toshkent bilan o'zim ochi
 Tekshirilmadi: yomg'irli kun uchun ob-havo kayfiyati (fon animatsiyasi), lockPaid tanlagichi, 375 px, RU va EN ichki sahifalari (dizayn vositasi o'zi sinaganini yozgan, men ko'rmadim).
 Qayd: ob-havo ikonkasi quyosh (yog'in 0 mm bo'lgani uchun), lekin bulutlilik ma'lumotda yo'q; ikonka "ochiq osmon" degani emas, faqat "yog'in yo'q" degani. Shuni aniqlashtirish mumkin.
 Manba kodi GitHub'da yangilandi: commit 17146ca (Kun-Kaliti.dc.html 132 959 bayt).
+
+### Ikkinchi tekshiruv va tuzatish (2026-12-07)
+Tuzatildi: ob-havo belgisi endi yog'inga qarab chiqadi (yog'in yo'q = termometr, yomg'ir = soyabon, qor = qor parchasi, momaqaldiroq = chaqmoq, tuman = chiziqlar). Quyosh, oy va bulut belgisi olib tashlandi, chunki bulutlilik ma'lumotda yo'q. Harorat -1..+1 oralig'ida o'nlik bilan chiqadi (-0.4).
+Dizayn vositasi tekshirib o'tdi: 16.05.1997 yomg'ir chizmasi ob-havo ichiga kirganda kuchayadi va "Orqaga" da qaytadi; 15.01.2005 Toshkent -0.4 C "sovuq" va qor belgisi; 20.01.2008 -11 C; lockPaid yoqilganda "qulflangan" yozuvi va "To'lov hali ishlamaydi" izohi, o'chirilganda hammasi ochiq; fon A/B/C/D da matn kontrasti o'lchandi.
+Topilgan nuqson: yomg'ir, tuman, shafaq va quyosh yaqinida panel orqasida kontrast 1.8-3.5:1 chiqdi; panellar to'qroq qilindi (shaffoflik 0.52 -> 0.74, kartalar 0.72 -> 0.85). O'zgartirishdan keyin qayta o'lchanmagan.
+Men tekshirdim: 16.05.2000 ro'yxatda Ob-havo qatori termometr va +27 C bilan chiqdi; ruscha sahifada tepa, ko'rsatkichlar, ro'yxat va Musiqa ichi tarjima qilingan, "перевод отсутствует" belgisi o'z joyida.
+Tekshirilmadi: 375 px kenglik (belgi va panel o'zgarishlaridan keyin), inglizcha ichki sahifalar, ruscha Kino va Futbol ichi, panellarning yangi to'qligi ko'z bilan, lockPaid detal belgisi. Dizayn vositasi foydalanish limitiga (91%) yetib to'xtadi; limit 16:30 da tiklanadi.
+Manba kodi GitHub'da yangilandi (Kun-Kaliti.dc.html 134 311 bayt).
