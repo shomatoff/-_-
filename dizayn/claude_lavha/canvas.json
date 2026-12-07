@@ -1,0 +1,84 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-rxti.dc.html": {
+      "h": 2320,
+      "handmade": true,
+      "title": "Bosh sahifa",
+      "w": 1280,
+      "x": 0,
+      "y": 0,
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Natija.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 3320,
+      "title": "Natija: sana va toifalar ro'yxati",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ObHavo.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1180,
+      "title": "Toifa ichi: Ob-havo",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Telefon.dc.html": {
+      "x": 4080,
+      "y": 0,
+      "w": 390,
+      "h": 3560,
+      "title": "Telefon: natija",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Osmon.dc.html": {
+      "x": 0,
+      "y": 3680,
+      "w": 1280,
+      "h": 800,
+      "title": "Osmon foni (komponent: tun / kun)"
+    },
+    "Globus.dc.html": {
+      "x": 1360,
+      "y": 3680,
+      "w": 560,
+      "h": 560,
+      "title": "Globus (komponent)"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-07T18:31:19.602Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Kun Kaliti: sayt dizayni",
+      "kind": "title1",
+      "maxW": 4470
+    }
+  },
+  "order": [
+    "Artboard-rxti.dc.html",
+    "Natija.dc.html",
+    "ObHavo.dc.html",
+    "Telefon.dc.html",
+    "Osmon.dc.html",
+    "Globus.dc.html"
+  ],
+  "pages": [],
+  "title": "Kun Kaliti"
+}

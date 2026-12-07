@@ -104,3 +104,11 @@ Manba kodi GitHub'da yangilandi (Kun-Kaliti.dc.html 134 311 bayt).
 ## Kun-ma-kun tekshiruv (2000-01-01 .. 2026-12-07)
 9 838 kun, 11 toifa. Skript `skriptlar/tekshir_hamma_kunlar.py`, hisobot `dizayn/HISOBOT_KUNMA_KUN_TEKSHIRUV.md`, natija `data/tekshiruv/natija_2000_2026.json`.
 Natija: tekshirilgan yozuvlarning hech birida sanaga mos kelmaslik topilmadi (kalendar, osmon, musiqa, seriallar, epizodlar, ob-havo 2021-2025 xom NOAA bilan, dunyo voqealari xom Vikipediya bilan), lekin 3 ta haqiqiy muammo topildi: (1) o'yinlar 2026-10/11 bo'lak fayllari saytda yuklanmaydi (61 kun), (2) Wikidata'da 135 odamning tug'ilgan sanasi ziddiyatli edi, endi chiqarilgan, (3) epizodlar 2024-05-10 da bitta takror. Ochiq bo'shliqlar hisobotda ro'yxat qilingan.
+
+## Claude lavhasi "Kun Kaliti" (8-dekabr 2026): haqiqiy qilish
+Nusxa: `dizayn/claude_lavha/` (6 artboard + canvas.json).
+- Bosh sahifa: boshqa suhbatdagi tahrirda 15 toifa ro'yxati (`rows`) o'chib, sahifa xato berardi. Tiklandi; toifalar kataklar (grid) ko'rinishida qoladi.
+- Natija va Telefon: "Dunyo voqealari" qatorida 2011-yilgi STS-134 yozilgan edi. 2000-05-16 uchun haqiqiy yozuv bilan almashtirildi: shu yili tug'ilgan Luis García Jr. (Vikipediya), voqea yozuvi yo'q.
+- Namunaviy tug'ilgan vaqt 02:00 (Toshkent) qilindi: globus, fon osmoni va matn bir xil vaqtga mos. Osmon kartasi: Oy 94% (02:00), quyosh 05:03 dan 19:35 gacha, Toshkent (astronomy-engine).
+- Osmon foni: tasodifiy yulduzlar, qo'lda chizilgan Sut yo'li va tasodifiy meteorlar olib tashlandi. O'rniga: XHIP (Hipparcos) katalogidagi 2 851 yulduz (kattaligi ≤5,5; d3-celestial, BSD-3), Vieira Sut yo'li konturi, sana/vaqt/joy bo'yicha yulduz vaqti va presessiya bilan hisoblanadi. Oy o'rni va fazasi astronomy-engine bilan (16.05.2000 02:00 Toshkent: balandlik 23°, azimut 238°). Planetalar o'sha paytda ufqdan pastda, shuning uchun ko'rinmaydi.
+- Ochiq cheklovlar: Oy diski ko'rinish uchun 7 marta kattalashtirilgan; Oy relyefi fotosurat emas, dengizlar (maria) koordinatalari bo'yicha chizilgan; boshqa sana uchun Oy hali chizilmaydi (faqat yulduzlar); kunduzgi osmondagi Quyosh joyi hali hisoblanmagan.

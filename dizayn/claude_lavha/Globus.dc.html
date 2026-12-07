@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kun Kaliti — Yer globusi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" role="img" aria-label="{{ aria }}" style="position:relative;width:100%;aspect-ratio:1/1;font-family:'Manrope',system-ui,sans-serif">
+<canvas ref="{{ setGlobe }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<canvas ref="{{ setOver }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lat":{"editor":"float","default":41.311},"lon":{"editor":"float","default":69.24},"place":{"editor":"text","default":"Toshkent"},"utc":{"editor":"text","default":"2000-05-16T07:00:00Z"},"spin":{"editor":"float","default":0.12,"min":0,"max":0.5,"step":0.01},"$preview":{"width":560,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    if (!this.setRoot) {
+      this.setRoot = (el) => { this.root = el; };
+      this.setGlobe = (el) => { this.gc = el; };
+      this.setOver = (el) => { this.oc = el; };
+    }
+    const place = this.props.place || 'Toshkent';
+    return { setRoot: this.setRoot, setGlobe: this.setGlobe, setOver: this.setOver, aria: 'Yer globusi, ' + place + ' belgilangan' };
+  }
+
+  num(v, d) { const n = parseFloat(v); return isFinite(n) ? n : d; }
+  target() {
+    const lat = this.num(this.props.lat, 41.311), lon = this.num(this.props.lon, 69.24);
+    const spin = this.num(this.props.spin, 0.12);
+    const sy = window.scrollY || window.pageYOffset || 0;
+    return { lon: lon + 18 - sy * spin, lat: Math.max(-35, Math.min(35, lat * 0.55)) };
+  }
+
+  componentDidMount() {
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const t = this.target();
+    this.lon0 = t.lon; this.lat0 = t.lat;
+    try {
+      const s = JSON.parse(window.sessionStorage.getItem('kk-globus') || 'null');
+      if (s && Date.now() - s.t < 180000 && !this.reduce) { this.lon0 = s.lon; this.lat0 = s.lat; }
+    } catch (e) {}
+    this.dirty = true;
+    this.onHide = () => this.save();
+    window.addEventListener('pagehide', this.onHide);
+    if (window.ResizeObserver && this.root) {
+      this.ro = new ResizeObserver(() => { this.size(); });
+      this.ro.observe(this.root);
+    }
+    this.size();
+    this.load();
+    let last = performance.now();
+    const loop = (now) => {
+      this.raf = requestAnimationFrame(loop);
+      const dt = Math.min(100, now - last); last = now;
+      this.step(dt, now);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  componentDidUpdate() { this.dirty = true; }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    if (this.ro) this.ro.disconnect();
+    window.removeEventListener('pagehide', this.onHide);
+    this.save();
+  }
+
+  save() { try { window.sessionStorage.setItem('kk-globus', JSON.stringify({ lon: this.lon0, lat: this.lat0, t: Date.now() })); } catch (e) {} }
+
+  load() {
+    const get = (u) => fetch(u).then((r) => r.blob()).then((b) => createImageBitmap(b)).then((bm) => {
+      const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+      const g = c.getContext('2d'); g.drawImage(bm, 0, 0);
+      return { w: bm.width, h: bm.height, d: g.getImageData(0, 0, bm.width, bm.height).data };
+    });
+    Promise.all([get('/_blob/201cca3a08754b4300190433ad4f44c5'), get('/_blob/6b87272dc72052c2ec8c2fa877f1e885')])
+      .then((r) => { this.day = r[0]; this.night = r[1]; this.dirty = true; })
+      .catch(() => { this.failed = true; this.dirty = true; });
+  }
+
+  size() {
+    if (!this.root || !this.gc) return;
+    const css = this.root.clientWidth || 480;
+    let d = Math.min(window.devicePixelRatio || 1, 2);
+    if (css * d > 900) d = 900 / css;
+    const px = Math.max(80, Math.round(css * d));
+    if (px === this.px) return;
+    this.css = css; this.px = px; this.dpr = d;
+    this.gc.width = this.gc.height = px;
+    this.oc.width = this.oc.height = px;
+    this.R = px * 0.4;
+    const n = Math.ceil(this.R * 2);
+    this.img = this.gc.getContext('2d').createImageData(n, n);
+    const vx = new Float32Array(n * n), vy = new Float32Array(n * n), vz = new Float32Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const x = (i + 0.5 - this.R) / this.R, y = (this.R - j - 0.5) / this.R, q = x * x + y * y, k = j * n + i;
+      vx[k] = x; vy[k] = y; vz[k] = q <= 1 ? Math.sqrt(1 - q) : -1;
+    }
+    this.v = { x: vx, y: vy, z: vz, n: n };
+    this.dirty = true;
+  }
+
+  sunVec() {
+    let dt = new Date(this.props.utc || '');
+    if (isNaN(dt.getTime())) dt = new Date();
+    const start = Date.UTC(dt.getUTCFullYear(), 0, 0);
+    const n = (dt.getTime() - start) / 86400000;
+    const hours = dt.getUTCHours() + dt.getUTCMinutes() / 60;
+    const decl = 23.44 * Math.sin(2 * Math.PI * (284 + n) / 365);
+    const B = 2 * Math.PI * (n - 81) / 364;
+    const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+    const slon = (12 - hours) * 15 - eot / 4;
+    return this.toView(decl, slon);
+  }
+
+  toView(lat, lon) {
+    const r = Math.PI / 180, p = lat * r, l = (lon - this.lon0) * r, p0 = this.lat0 * r;
+    return {
+      x: Math.cos(p) * Math.sin(l),
+      y: Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l),
+      z: Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l)
+    };
+  }
+
+  step(dt, now) {
+    if (!this.v) return;
+    const t = this.target();
+    let dl = ((t.lon - this.lon0) % 360 + 540) % 360 - 180;
+    const dp = t.lat - this.lat0;
+    const k = this.reduce ? 1 : 1 - Math.exp(-dt / 220);
+    if (Math.abs(dl) > 0.02 || Math.abs(dp) > 0.02) { this.lon0 += dl * k; this.lat0 += dp * k; this.dirty = true; }
+    if (this.dirty) { this.renderGlobe(); this.dirty = false; }
+    this.renderOverlay(now);
+  }
+
+  renderGlobe() {
+    const g = this.gc.getContext('2d'), px = this.px, R = this.R, v = this.v, n = v.n;
+    g.clearRect(0, 0, px, px);
+    const cx = px / 2, cy = px / 2;
+    const atm = g.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.22);
+    atm.addColorStop(0, 'rgba(120,180,255,0.55)'); atm.addColorStop(0.35, 'rgba(90,150,255,0.18)'); atm.addColorStop(1, 'rgba(80,140,255,0)');
+    g.fillStyle = atm; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, 6.2832); g.fill();
+    if (!this.day) {
+      const ph = g.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
+      ph.addColorStop(0, '#2d5d9a'); ph.addColorStop(1, '#08162e');
+      g.fillStyle = ph; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
+      return;
+    }
+    const s = this.sunVec();
+    const hx = s.x, hy = s.y, hz = s.z + 1, hl = Math.hypot(hx, hy, hz) || 1;
+    const H = { x: hx / hl, y: hy / hl, z: hz / hl };
+    const r = Math.PI / 180, p0 = this.lat0 * r, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
+    const D = this.day, N = this.night, tw = D.w, th = D.h, nw = N.w, nh = N.h;
+    const out = this.img.data;
+    for (let k = 0, o = 0; k < n * n; k++, o += 4) {
+      const z = v.z[k];
+      if (z < 0) { out[o + 3] = 0; continue; }
+      const x = v.x[k], y = v.y[k];
+      const lat = Math.asin(z * sp0 + y * cp0);
+      let lon = this.lon0 * r + Math.atan2(x, z * cp0 - y * sp0);
+      let u = (lon / (2 * Math.PI) + 0.5); u -= Math.floor(u);
+      const vv = 0.5 - lat / Math.PI;
+      const ti = ((Math.min(th - 1, (vv * th) | 0) * tw) + ((u * tw) | 0)) * 4;
+      const ni = ((Math.min(nh - 1, (vv * nh) | 0) * nw) + ((u * nw) | 0)) * 4;
+      const dr = D.d[ti], dg = D.d[ti + 1], db = D.d[ti + 2];
+      const dot = x * s.x + y * s.y + z * s.z;
+      let dayF = (dot + 0.08) / 0.24; dayF = dayF < 0 ? 0 : dayF > 1 ? 1 : dayF; dayF = dayF * dayF * (3 - 2 * dayF);
+      const light = 0.28 + 0.9 * Math.pow(dot > 0 ? dot : 0, 0.7);
+      let water = (db - (dr > dg ? dr : dg) - 4) / 40; water = water < 0 ? 0 : water > 1 ? 1 : water;
+      const nh2 = x * H.x + y * H.y + z * H.z;
+      const spec = water * dayF * Math.pow(nh2 > 0 ? nh2 : 0, 36) * 140;
+      const limb = 0.6 + 0.4 * Math.sqrt(z);
+      const rim = Math.pow(1 - z, 3) * 120 * (0.08 + 0.92 * dayF);
+      const lum = (N.d[ni] + N.d[ni + 1]) * 0.5 - 26;
+      const city = lum > 0 ? Math.pow(lum / 229, 0.9) * 900 * (1 - dayF) : 0;
+      const amb = 0.07 * (1 - dayF);
+      let R2 = (dr * light * dayF + dr * amb) * limb + city + spec + rim * 0.4;
+      let G2 = (dg * light * dayF + dg * amb) * limb + city * 0.74 + spec + rim * 0.62;
+      let B2 = (db * light * dayF + db * amb * 1.3) * limb + city * 0.42 + spec * 0.95 + rim;
+      out[o] = R2 > 255 ? 255 : R2; out[o + 1] = G2 > 255 ? 255 : G2; out[o + 2] = B2 > 255 ? 255 : B2;
+      const edge = (1 - (x * x + y * y)) * R * 1.4;
+      out[o + 3] = edge >= 1 ? 255 : Math.max(0, edge * 255);
+    }
+    const tmp = this.tmp || (this.tmp = document.createElement('canvas'));
+    tmp.width = n; tmp.height = n;
+    tmp.getContext('2d').putImageData(this.img, 0, 0);
+    g.drawImage(tmp, cx - R, cy - R, n, n);
+  }
+
+  renderOverlay(now) {
+    const g = this.oc.getContext('2d'), px = this.px, R = this.R, d = this.dpr;
+    g.clearRect(0, 0, px, px);
+    const lat = this.num(this.props.lat, 41.311), lon = this.num(this.props.lon, 69.24);
+    const p = this.toView(lat, lon);
+    if (p.z <= 0.02) return;
+    const x = px / 2 + p.x * R, y = px / 2 - p.y * R;
+    const fade = Math.min(1, (p.z - 0.02) / 0.15);
+    const tsec = this.reduce ? 0.4 : now / 1000;
+    g.globalAlpha = fade;
+    for (let i = 0; i < 2; i++) {
+      const ph = (tsec * 0.6 + i * 0.5) % 1;
+      g.strokeStyle = 'rgba(255,196,120,' + (0.85 * (1 - ph)) + ')';
+      g.lineWidth = 2 * d;
+      g.beginPath(); g.ellipse(x, y, (6 + ph * 34) * d, (6 + ph * 34) * d * Math.max(0.25, p.z), 0, 0, 6.2832); g.stroke();
+    }
+    const glow = g.createRadialGradient(x, y, 0, x, y, 26 * d);
+    glow.addColorStop(0, 'rgba(255,236,200,0.95)'); glow.addColorStop(0.25, 'rgba(255,170,80,0.55)'); glow.addColorStop(1, 'rgba(255,150,60,0)');
+    g.globalCompositeOperation = 'lighter';
+    g.fillStyle = glow; g.beginPath(); g.arc(x, y, 26 * d, 0, 6.2832); g.fill();
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#f2a65a'; g.beginPath(); g.arc(x, y, 5 * d, 0, 6.2832); g.fill();
+    g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(x, y, 2.2 * d, 0, 6.2832); g.fill();
+    const label = String(this.props.place || 'Toshkent');
+    g.font = '700 ' + Math.round(14 * d) + "px 'Manrope', system-ui, sans-serif";
+    const tw = g.measureText(label).width, pad = 10 * d, bh = 30 * d;
+    const left = x > px * 0.62;
+    const lx = left ? x - 44 * d - tw - pad * 2 : x + 44 * d, ly = y - 46 * d;
+    g.strokeStyle = 'rgba(255,236,200,0.8)'; g.lineWidth = 1.2 * d;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(left ? lx + tw + pad * 2 : lx, ly + bh / 2); g.stroke();
+    g.fillStyle = 'rgba(8,12,28,0.86)';
+    g.beginPath(); g.roundRect(lx, ly, tw + pad * 2, bh, bh / 2); g.fill();
+    g.strokeStyle = 'rgba(242,166,90,0.9)'; g.stroke();
+    g.fillStyle = '#f1e9d8'; g.textBaseline = 'middle';
+    g.fillText(label, lx + pad, ly + bh / 2 + 0.5 * d);
+    g.globalAlpha = 1;
+  }
+}
+</script>
+</body>
+</html>

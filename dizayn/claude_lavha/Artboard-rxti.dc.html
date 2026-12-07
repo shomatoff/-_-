@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kun Kaliti — Bosh sahifa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+*{box-sizing:border-box}
+a{color:#f2a65a}a:hover{color:#ffc07a}
+input,select,button{font-family:inherit}
+input:focus,select:focus,a:focus-visible,button:focus-visible{outline:2px solid #f2a65a;outline-offset:2px}
+</style>
+</helmet>
+<div style="position:relative;overflow:hidden;min-height:2320px;display:flex;flex-direction:column;background:#070b1c;color:#f1e9d8;font-family:'Manrope',system-ui,sans-serif;--acc:{{accent}};--sec:#cfc8d8;--mut:#b4aec6;--line:rgba(241,233,216,.16)">
+
+<dc-import name="Osmon" mode="night" base="0" hint-size="100%,0px"></dc-import>
+
+
+<div style="position:relative;z-index:1;flex:1;display:flex;flex-direction:column;width:100%;max-width:1180px;margin:0 auto;padding:0 32px 220px">
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 18px;margin-top:20px;background:rgba(8,12,28,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
+<div style="display:flex;align-items:center;gap:10px">
+<div aria-hidden="true" style="width:32px;height:32px;border-radius:50%;background:var(--acc);color:#1a1226;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:22px;line-height:1">K</div>
+<div style="font-family:'Instrument Serif',serif;font-size:26px;letter-spacing:-.01em">Kun Kaliti</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<a href="#toifalar" style="font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap">15 toifa</a>
+<div style="display:flex;gap:4px">
+<button type="button" aria-pressed="true" style="min-width:44px;height:44px;border:1.5px solid var(--acc);border-radius:10px;background:var(--acc);color:#1a1226;font-size:13px;font-weight:700;cursor:pointer">UZ</button>
+<button type="button" aria-pressed="false" style="min-width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:#f1e9d8;font-size:13px;font-weight:700;cursor:pointer">RU</button>
+<button type="button" aria-pressed="false" style="min-width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:#f1e9d8;font-size:13px;font-weight:700;cursor:pointer">EN</button>
+</div>
+</div>
+</header>
+
+<section style="padding:150px 0 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:40px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:18px;background:rgba(8,12,28,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.02em;text-wrap:balance">Tug'ilgan kuningda dunyoda nima bo'lgan?</h1>
+<p style="margin:0;font-size:18px;line-height:1.5;color:var(--sec);max-width:480px;text-wrap:pretty">Sanangizni kiriting. O'sha kuni osmon, ob-havo, musiqa, kino va yana o'nlab toifalarda nima bo'lganini manbasi bilan ko'rsatamiz.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;color:var(--mut);max-width:480px">Faqat haqiqiy ma'lumot. Biror toifada yozuv bo'lmasa, buni ochiq aytamiz.</p>
+</div>
+
+<div role="group" aria-label="Tug'ilgan sana formasi" style="background:rgba(10,14,32,.86);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.45)">
+<div style="font-weight:700;font-size:15px">Tug'ilgan sana</div>
+<div style="display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Kun<input type="number" inputmode="numeric" min="1" max="31" placeholder="15" value="{{ d }}" onInput="{{ setD }}" style="width:100%;min-width:0;font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:#f1e9d8"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Oy<select value="{{ m }}" onChange="{{ setM }}" style="width:100%;min-width:0;font-size:20px;padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;background:#141a38;color:#f1e9d8"><sc-for list="{{ months }}" as="mo" hint-placeholder-count="12"><option value="{{ mo.v }}">{{ mo.n }}</option></sc-for></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Yil<input type="number" inputmode="numeric" placeholder="2004" value="{{ y }}" onInput="{{ setY }}" style="width:100%;min-width:0;font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:#f1e9d8"></label>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Vaqt (ixtiyoriy)<input type="time" value="{{ t }}" onInput="{{ setT }}" style="width:100%;min-width:0;font-size:20px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.06);color:#f1e9d8"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Tug'ilgan shahar<select value="{{ city }}" onChange="{{ setCity }}" style="width:100%;min-width:0;font-size:20px;padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;background:#141a38;color:#f1e9d8"><sc-for list="{{ cities }}" as="c" hint-placeholder-count="10"><option value="{{ c.n }}">{{ c.n }}</option></sc-for></select></label>
+</div>
+<a href="Natija.dc.html" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-size:18px;font-weight:700;border:1.5px solid var(--acc);border-radius:12px;background:var(--acc);color:#1a1226;text-decoration:none" style-hover="background:#ffc07a">Ko'rish</a>
+<div style="font-size:13px;color:var(--mut);line-height:1.4">Sana qurilmangizda qoladi, serverga yuborilmaydi.</div>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:32px;align-items:center;padding-bottom:72px">
+<div style="width:100%;max-width:560px;justify-self:center">
+<dc-import name="Globus" lat="{{ cityLat }}" lon="{{ cityLon }}" place="{{ city }}" utc="{{ utc }}" hint-size="100%,560px"></dc-import>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;background:rgba(8,12,28,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.01em">Tug'ilgan joying Yer sharida</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:var(--sec)">Shaharni tanlang: nuqta aynan o'sha joyda yonadi. Sahifani pastga aylantirsangiz, Yer ham aylanadi.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:600"><span style="color:var(--acc)">{{ city }}</span><span style="font-variant-numeric:tabular-nums">{{ coords }}</span></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--mut)">{{ sunNote }}</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:var(--mut)">Yer surati: NASA Blue Marble va tungi chiroqlar (NASA, jamoat mulki).</p>
+</div>
+</section>
+
+<section id="toifalar" style="display:flex;flex-direction:column;gap:22px;padding-top:8px">
+<div style="display:flex;flex-direction:column;gap:8px;background:rgba(8,12,28,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:22px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.01em">15 toifa, har birining manbasi ochiq</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:var(--sec);max-width:720px">Kalendar, Osmon va Ob-havo bepul. Qolgan toifalar pullik: 5 000 yoki 10 000 so'm. To'lov hozircha ishlamaydi.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="15">
+<div style="display:flex;flex-direction:column;gap:6px;min-height:132px;background:rgba(10,14,32,.86);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--acc)">{{ c.n }}</span><span style="font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.04em">{{ c.price }}</span></div>
+<div style="font-size:18px;font-weight:700;line-height:1.2">{{ c.name }}</div>
+<div style="font-size:13.5px;line-height:1.4;color:var(--sec)">{{ c.source }}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer style="margin-top:auto;padding-top:56px;font-size:13px;line-height:1.5;color:var(--mut);max-width:760px">Manbalar: NOAA, Vikipediya (CC BY-SA 4.0), Wikidata (CC0), TVmaze (CC BY-SA 4.0), F1DB (CC BY 4.0), Billboard, Box Office Mojo. Har faktning yonida manbasi ko'rsatiladi.</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f2a65a","options":["#f2a65a","#7fd6c8","#c3b3ff"]},"$preview":{"width":1280,"height":2320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const cities = [
+      { n: 'Toshkent', lat: 41.311, lon: 69.24 }, { n: 'Samarqand', lat: 39.654, lon: 66.976 },
+      { n: 'Buxoro', lat: 39.768, lon: 64.421 }, { n: 'Nukus', lat: 42.46, lon: 59.603 },
+      { n: 'Urganch', lat: 41.55, lon: 60.631 }, { n: 'Andijon', lat: 40.783, lon: 72.344 },
+      { n: "Farg'ona", lat: 40.389, lon: 71.784 }, { n: 'Namangan', lat: 40.998, lon: 71.673 },
+      { n: 'Qarshi', lat: 38.861, lon: 65.79 }, { n: 'Termiz', lat: 37.224, lon: 67.278 }
+    ];
+    const mn = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+    const city = st.city || 'Toshkent';
+    const c = cities.find((x) => x.n === city) || cities[0];
+    const d = st.d || '', m = st.m || '5', y = st.y || '', t = st.t || '';
+    const dn = parseInt(d, 10), mnum = parseInt(m, 10), yn = parseInt(y, 10);
+    const tp = /^(\d{1,2}):(\d{2})/.exec(t);
+    const hh = tp ? +tp[1] : 12, mi = tp ? +tp[2] : 0;
+    let utc, sunNote;
+    if (dn >= 1 && dn <= 31 && yn >= 1900 && yn <= 2100) {
+      utc = new Date(Date.UTC(yn, mnum - 1, dn, hh - 5, mi)).toISOString();
+      sunNote = 'Kun va tun chegarasi ' + String(dn).padStart(2, '0') + '.' + String(mnum).padStart(2, '0') + '.' + yn + ', soat ' + String(hh).padStart(2, '0') + ':' + String(mi).padStart(2, '0') + (tp ? '' : ' (vaqt kiritilmagan, tush payti olindi)') + ' dagi Quyosh holatidan hisoblangan.';
+    } else {
+      utc = new Date().toISOString();
+      sunNote = 'Sana kiritilmagan: kun va tun chegarasi hozirgi Quyosh holatini ko\'rsatadi.';
+    }
+    const free = 'BEPUL', paid = 'PULLIK';
+    const rows = [
+      ['Kalendar va burj', 'Hisoblangan: astronomy-engine, Umm al-Qura', free],
+      ['Osmon', 'Hisoblangan: astronomy-engine (kuzatuv emas)', free],
+      ['Ob-havo', 'NOAA GSOD, 2000–2025', free],
+      ['Dunyo voqealari', 'Vikipediya, CC BY-SA 4.0 (inglizcha)', paid],
+      ['Musiqa', 'Billboard Hot 100 (AQSh)', paid],
+      ['Kino', 'Box Office Mojo (AQSh)', paid],
+      ['Seriallar', 'TVmaze, CC BY-SA 4.0', paid],
+      ["O'yinlar", 'Steam va GOG jamlanmasi', paid],
+      ['Futbol', 'openfootball, football-data, Transfermarkt', paid],
+      ['Jang sporti', 'UFCStats (faqat UFC)', paid],
+      ['Avtomobillar', 'F1DB, CC BY 4.0 (faqat Formula 1)', paid],
+      ['Texnologiya', 'GitHub reliz sanalari', paid],
+      ['Moda', 'Wikidata, CC0', paid],
+      ['Ovqat', 'Wikidata, CC0', paid],
+      ['Tibbiyot', 'Wikidata, CC0', paid]
+    ];
+    const f = (v) => v.toFixed(2).replace('.', ',');
+    const set = (k) => (e) => this.setState({ [k]: e.target.value });
+    if (!this.h) this.h = { setD: set('d'), setM: set('m'), setY: set('y'), setT: set('t'), setCity: set('city') };
+    return {
+      accent: this.props.accent ?? '#f2a65a',
+      ...this.h, cities: cities, city: city, cityLat: c.lat, cityLon: c.lon, utc: utc, sunNote: sunNote,
+      coords: f(c.lat) + '° sh.k., ' + f(c.lon) + '° sh.u.', d: d, m: m, y: y, t: t,
+      months: mn.map((n, i) => ({ n: n, v: String(i + 1) })),
+      cats: rows.map((r, i) => ({ n: String(i + 1).padStart(2, '0'), name: r[0], source: r[1], price: r[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
