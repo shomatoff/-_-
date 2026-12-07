@@ -3,6 +3,13 @@
 const KAL = [1900, 2026], OBH = [1980, 2020];
 const MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
 
+// Admin Telegram ID lar: barcha toifalar doim bepul. Qo'shimcha: env.ADMIN_IDS (vergul bilan).
+const ADMINS = ['877412655'];
+export function isAdmin(env, id) { return [...ADMINS, ...String(env.ADMIN_IDS || '').split(',').map(x => x.trim()).filter(Boolean)].includes(String(id)); }
+// Toifaga kirish huquqi. To'lov hali yo'q: hozir hamma toifa ochiq. To'lov qo'shilganda pullik toifalar shu yerda yopiladi, admin esa har doim ochiq.
+export function hasAccess(env, userId, category) { if (isAdmin(env, userId)) return true; return !PAID.includes(category); }
+const PAID = [];
+
 export function parseDate(text) {
   const m = String(text || '').trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/) ||
             String(text || '').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
@@ -57,7 +64,8 @@ export default {
     if (!msg?.chat) return new Response('ok');
     const text = (msg.text || '').trim();
     let reply;
-    if (text.startsWith('/start') || text.startsWith('/help'))
+    if (text.startsWith('/id')) reply = `Sizning ID: ${msg.from?.id}` + (isAdmin(env, msg.from?.id) ? '\nAdmin: barcha toifalar bepul.' : '');
+    else if (text.startsWith('/start') || text.startsWith('/help'))
       reply = "Salom! Tug'ilgan yoki istalgan sanani yuboring, masalan: 16.05.2000\nShu kunning kalendari va ob-havosini (Toshkent) ko'rsataman.";
     else {
       const dt = parseDate(text);
