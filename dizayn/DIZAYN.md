@@ -112,3 +112,9 @@ Nusxa: `dizayn/claude_lavha/` (6 artboard + canvas.json).
 - Namunaviy tug'ilgan vaqt 02:00 (Toshkent) qilindi: globus, fon osmoni va matn bir xil vaqtga mos. Osmon kartasi: Oy 94% (02:00), quyosh 05:03 dan 19:35 gacha, Toshkent (astronomy-engine).
 - Osmon foni: tasodifiy yulduzlar, qo'lda chizilgan Sut yo'li va tasodifiy meteorlar olib tashlandi. O'rniga: XHIP (Hipparcos) katalogidagi 2 851 yulduz (kattaligi ≤5,5; d3-celestial, BSD-3), Vieira Sut yo'li konturi, sana/vaqt/joy bo'yicha yulduz vaqti va presessiya bilan hisoblanadi. Oy o'rni va fazasi astronomy-engine bilan (16.05.2000 02:00 Toshkent: balandlik 23°, azimut 238°). Planetalar o'sha paytda ufqdan pastda, shuning uchun ko'rinmaydi.
 - Ochiq cheklovlar: Oy diski ko'rinish uchun 7 marta kattalashtirilgan; Oy relyefi fotosurat emas, dengizlar (maria) koordinatalari bo'yicha chizilgan; boshqa sana uchun Oy hali chizilmaydi (faqat yulduzlar); kunduzgi osmondagi Quyosh joyi hali hisoblanmagan.
+
+### Davomi (8-dekabr, 00:40)
+- Osmon komponenti endi Quyosh va Oy o'rnini istalgan sana, vaqt va joy uchun o'zi hisoblaydi (Meeus qatorlari, `skriptlar/osmon_quyosh_oy_hisobi.js`). astronomy-engine bilan 5 ta sanada solishtirildi: ufqdan yuqorida farq 0,1° dan kam.
+- Osmon turi (kun/tun) Quyosh balandligidan tanlanadi: -4° dan past bo'lsa tun. Kunduzgi Quyosh haqiqiy joyida chiziladi, ufqqa yaqinda to'q sariq.
+- Ob-havo sahifasi fonida 16.05.2000 soat 12:00 (Toshkent) Quyoshi: balandligi 67°, shu sababli kadrdan yuqorida (sahifada yozilgan).
+- Claude Design: o'yinlar bo'laklari (2026-10/11) yuklagichga ulandi, yangilangan Wikidata va epizod fayllari almashtirildi, uz/ru/en nomlar ulandi. Brauzer tekshiruvi qayta so'raldi (natija kutilmoqda).
