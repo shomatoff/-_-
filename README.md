@@ -26,10 +26,10 @@ Qoida: hech narsa uydirilmaydi, har faktning manbasi bor, bo'shliqlar ochiq ayti
 | data/kalendar_burj_muchal | Hafta kuni, burj (tropik, chegara kunlari bilan), xitoy muchali, hijriy sana, oy fazasi, bayramlar (hisoblangan, astronomiya) | 1900-01-01..2026-12-06 |
 | data/futbol_klub_1980_1992 | Klub o'yinlari 1980–1993 (Angliya 1-4 div., Germaniya, Fransiya, Ispaniya, Italiya va b., Chempionlar kubogi), faqat natija | 50 617 o'yin |
 | data/HISOBOT_ANIQLIK.md | Har toifaning aniqlik darajasi | |
+| data/moda_ovqat_tibbiyot_wikidata/nomlar_uz_ru_en.json | Wikidata yorliqlari uz/ru/en (CC0), 2 078 yozuv; en 100%, ru 85%, uz 21%. Yo'q joyda null, uydirilmagan. | |
+| data/tekshiruv | Kun-ma-kun tekshiruv natijasi 2000–2026 (skript: skriptlar/tekshir_hamma_kunlar.py, hisobot: dizayn/HISOBOT_KUNMA_KUN_TEKSHIRUV.md) | |
 | data/_xom_manbalar | Brauzer orqali olingan xom fayllar | |
 | skriptlar | Hamma ma'lumotni yig'ish kodi | |
 
 ## Huquq haqida ogohlik
 Ba'zi manbalar (Billboard, Box Office Mojo, UFCStats, Transfermarkt, Steam/IGDB/Metacritic birlashmasi) uchun ma'lumotdan foydalanish huquqi tekshirilmagan. Sotishdan oldin tekshirish shart. Repo ochiq bo'lsa, bu fayllarni yopiq qilish tavsiya etiladi.
-
-| moda_ovqat_tibbiyot_wikidata/nomlar_uz_ru_en.json | Wikidata yorliqlari uz/ru/en (CC0), 2 078 yozuv; en 100%, ru 85%, uz 21%. Yo'q joyda null, uydirilmagan. |
