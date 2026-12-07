@@ -13,78 +13,81 @@
 <helmet><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="source/js/astronomy.browser.min.js"></script><style>body{margin:0;background:#0b1020;color:#f1e9d8;font-family:'Manrope',system-ui,sans-serif}a{color:#f2a65a}a:hover{color:#ffc07a}input,select,button{font-family:inherit}input:focus,select:focus{outline:2px solid #f2a65a;outline-offset:2px}*{box-sizing:border-box}</style></helmet>
 <div style="{{ rootStyle }}"><canvas ref="{{ glRef }}" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;background:#0b1020"></canvas><canvas ref="{{ cvRef }}" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none"></canvas>
 
-<header style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;white-space:nowrap">
-<div style="display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accText);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:19px">K</div><span style="font-family:'Instrument Serif',serif;font-size:24px">Kun Kaliti</span></div>
-<a href="#toifalar" style="font-size:14px;font-weight:600;text-decoration:none">15 toifa</a>
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;padding:12px 16px;margin-top:10px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px">
+<div style="display:flex;align-items:center;gap:10px;flex-shrink:0"><div style="width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--acc);color:var(--accText);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:19px">K</div><span style="font-family:'Instrument Serif',serif;font-size:24px;white-space:nowrap">Kun Kaliti</span></div>
+<div style="display:flex;align-items:center;gap:12px"><a href="#toifalar" style="font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap">{{ tx.nav15 }}</a><div style="display:flex;gap:4px"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="3"><button onClick="{{ lg.pick }}" style="font-size:12px;font-weight:700;min-width:36px;min-height:32px;padding:4px 8px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.code }}</button></sc-for></div></div>
 </header>
 
 <section style="padding:40px 0 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center">
-<div style="display:flex;flex-direction:column;gap:18px">
-<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.02em;text-wrap:balance">Tug'ilgan kuningda dunyoda nima bo'lgan?</h1>
-<p style="margin:0;font-size:18px;line-height:1.5;color:var(--sec);max-width:460px;text-wrap:pretty">Faqat sanangni kiriting. Ro'yxatdan o'tish ham, hujjat ham kerak emas. Har bir ma'lumot manbasi bilan ko'rsatiladi.</p>
+<div style="display:flex;flex-direction:column;gap:18px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:22px 24px">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.02em;text-wrap:balance">{{ tx.h1 }}</h1>
+<p style="margin:0;font-size:18px;line-height:1.5;color:var(--sec);max-width:460px;text-wrap:pretty">{{ tx.sub }}</p>
 </div>
 <form onSubmit="{{ submit }}" style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)">
-<div style="font-weight:700;font-size:15px">Tug'ilgan sana</div>
+<div style="font-weight:700;font-size:15px">{{ tx.bdate }}</div>
 <div style="display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:10px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Kun<input type="number" inputmode="numeric" min="1" max="31" placeholder="15" value="{{ d }}" onInput="{{ setD }}" style="font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Oy<select value="{{ m }}" onChange="{{ setM }}" style="font-size:20px;padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"><option value="">Tanlang</option><option value="1">Yanvar</option><option value="2">Fevral</option><option value="3">Mart</option><option value="4">Aprel</option><option value="5">May</option><option value="6">Iyun</option><option value="7">Iyul</option><option value="8">Avgust</option><option value="9">Sentabr</option><option value="10">Oktabr</option><option value="11">Noyabr</option><option value="12">Dekabr</option></select></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Yil<input type="number" inputmode="numeric" placeholder="2004" value="{{ y }}" onInput="{{ setY }}" style="font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">{{ tx.day }}<input type="number" inputmode="numeric" min="1" max="31" placeholder="15" value="{{ d }}" onInput="{{ setD }}" style="font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">{{ tx.month }}<select value="{{ m }}" onChange="{{ setM }}" style="font-size:20px;padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"><sc-for list="{{ monthOpts }}" as="mo" hint-placeholder-count="13"><option value="{{ mo.v }}">{{ mo.t }}</option></sc-for></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">{{ tx.year }}<input type="number" inputmode="numeric" placeholder="2004" value="{{ y }}" onInput="{{ setY }}" style="font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"></label>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Vaqt (ixtiyoriy)<input type="time" value="{{ t }}" onInput="{{ setT }}" style="font-size:20px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">Tug'ilgan shahar<select value="{{ city }}" onChange="{{ setC }}" style="font-size:20px;padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"><option value="Toshkent">Toshkent</option><option value="Samarqand">Samarqand</option><option value="Buxoro">Buxoro</option><option value="Andijon">Andijon</option><option value="Namangan">Namangan</option><option value="Farg'ona">Farg'ona</option><option value="Guliston">Guliston</option><option value="Jizzax">Jizzax</option><option value="Navoiy">Navoiy</option><option value="Qarshi">Qarshi</option><option value="Termiz">Termiz</option><option value="Urganch">Urganch</option><option value="Xiva">Xiva</option><option value="Nukus">Nukus</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">{{ tx.time }}<input type="time" value="{{ t }}" onInput="{{ setT }}" style="font-size:20px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)">{{ tx.city }}<select value="{{ city }}" onChange="{{ setC }}" style="font-size:20px;padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);width:100%"><sc-for list="{{ cityOpts }}" as="co" hint-placeholder-count="14"><option value="{{ co.v }}">{{ co.t }}</option></sc-for></select></label>
 </div>
 <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div style="color:#ff9d8a;font-size:14px;font-weight:600">{{ error }}</div></sc-if>
-<button type="submit" style="font-size:18px;font-weight:700;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--acc);color:var(--accText);cursor:pointer" style-hover="background:var(--acc2)">Ko'rish →</button>
-<div style="font-size:12.5px;color:var(--mut);line-height:1.4">Sana qurilmangizda qoladi, serverga yuborilmaydi. Soatlik ob-havo ma'lumoti yo'q: soat faqat kun yoki tunni belgilaydi.</div>
+<button type="submit" style="font-size:18px;font-weight:700;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--acc);color:var(--accText);cursor:pointer" style-hover="background:var(--acc2)">{{ tx.show }}</button>
+<div style="font-size:12.5px;color:var(--mut);line-height:1.4">{{ tx.priv }}</div>
 </form>
 </section>
 
 <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
 <section ref="{{ resRef }}" style="padding:28px 0 20px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
-<div><div style="font-size:14px;color:var(--mut)">{{ r.weekday }} · {{ r.placeTime }}</div><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1">{{ r.dateText }}</h2></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px">
+<div><div style="font-size:14px;color:var(--sec)">{{ r.weekday }} · {{ r.placeTime }}</div><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1">{{ r.dateText }}</h2></div>
 <button onClick="{{ share }}" style="font-size:15px;font-weight:700;padding:11px 18px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--card)">{{ shareLabel }}</button>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
-<div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px"><div style="font-size:13px;color:var(--mut)">Yashagan kuning</div><div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1.1">{{ r.daysLived }}</div><div style="font-size:14px;color:var(--sec)">{{ r.ageText }}</div></div>
-<div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px"><div style="font-size:13px;color:var(--mut)">Keyingi tug'ilgan kun</div><div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1.1">{{ r.nextText }}</div><div style="font-size:14px;color:var(--sec)">{{ r.nextSub }}</div></div>
-<div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px"><div style="font-size:13px;color:var(--mut)">Burj</div><div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1.1">{{ r.zodiac }}</div><div style="font-size:14px;color:var(--sec)">{{ r.season }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<sc-for list="{{ stats }}" as="st" hint-placeholder-count="4"><div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-width:0"><div style="font-size:13px;color:var(--mut)">{{ st.l }}</div><div style="font-family:'Instrument Serif',serif;font-size:{{ st.fs }};line-height:1.1;overflow-wrap:anywhere">{{ st.v }}</div><div style="font-size:13px;color:var(--sec)">{{ st.s }}</div></div></sc-for>
 </div>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
-<div style="background:rgba(6,9,22,.78);color:var(--ink);border:1.5px solid var(--line);backdrop-filter:blur(10px);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;justify-content:space-between;font-size:13px;opacity:.85"><span>Osmon · shu kuni oy</span><span>hisoblangan</span></div>
-<div style="font-family:'Instrument Serif',serif;font-size:36px;line-height:1.05">{{ r.moonName }}</div>
-<div style="font-size:15px;line-height:1.5;opacity:.92">Oy yoshi {{ r.moonAge }} kun · yoritilgan qismi taxminan {{ r.moonLit }}%</div>
-<div style="position:relative;height:8px;border-radius:4px;background:rgba(241,233,216,.25)"><div style="position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--ink);left:{{ r.moonPos }};transform:translateX(-50%)"></div></div>
-<div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75"><span>yangi oy</span><span>to'lin oy</span><span>yangi oy</span></div>
+<div style="font-size:12.5px;color:var(--sec);line-height:1.5;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.seasonN }}</div>
+<sc-if value="{{ inList }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px">{{ tx.catListT }}</h3><div style="font-size:13.5px;color:var(--sec)">{{ tx.catListS }}</div></div>
+<sc-for list="{{ rows }}" as="rw" hint-placeholder-count="6"><button onClick="{{ rw.open }}" style="display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:12px 14px;background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:rgba(8,12,28,.8)">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px"><b style="font-size:16px">{{ rw.name }}</b><span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);color:{{ rw.pfg }};background:{{ rw.pbg }}">{{ rw.price }}</span><sc-if value="{{ rw.lock }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--mut)">{{ rw.lockT }}</span></sc-if></div><div style="font-size:13.5px;color:var(--sec);overflow-wrap:anywhere">{{ rw.sum }}</div></div>
+<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;color:#1c1a17;background:{{ rw.sbg }}">{{ rw.status }}</span><span style="font-size:20px;color:var(--mut)">&rsaquo;</span></button></sc-for>
+<sc-if value="{{ anyLock }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--sec);background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px">{{ tx.lockNote }}</div></sc-if>
 </div>
-<div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="font-size:13px;color:var(--mut)">Yaqin yubileylar</div>
-<sc-for list="{{ r.milestones }}" as="ms" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--dash)"><b>{{ ms.label }}</b><span style="color:var(--sec)">{{ ms.when }}</span></div></sc-for>
-</div>
-</div>
-
-<div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px">Shu kuni dunyoda</h3>
+</sc-if>
+<sc-if value="{{ inDetail }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px"><button onClick="{{ back }}" style="font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:var(--card)">{{ tx.back }}</button><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px">{{ detailName }}</h3><span style="font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)">{{ detailPrice }}</span><span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:#1c1a17;background:{{ detailSbg }}">{{ detailStatus }}</span></div>
+<sc-if value="{{ isWx }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;background:rgba(8,12,28,.62);backdrop-filter:blur(8px);border:1.5px solid var(--line);border-radius:18px;padding:22px"><div style="font-size:72px;line-height:1">{{ wxh.icon }}</div><div><div style="font-family:'Instrument Serif',serif;font-size:clamp(72px,22vw,120px);line-height:1">{{ wxh.temp }}<span style="font-size:.38em"> &deg;C</span></div><div style="font-size:22px;font-weight:700">{{ wxh.word }}</div></div><div style="font-size:14px;color:var(--sec);flex:1;min-width:200px">{{ wxh.sub }}</div></div></sc-if>
+<sc-if value="{{ isKal }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+<div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px"><div style="font-size:13px;color:var(--mut)">{{ tx.next }}</div><div style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.1">{{ r.nextText }}</div><div style="font-size:14px;color:var(--sec)">{{ r.nextSub }}</div></div>
+<div style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;color:var(--mut)">{{ tx.miles }}</div><sc-for list="{{ r.milestones }}" as="ms" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;border-bottom:1px dashed var(--dash)"><b>{{ ms.label }}</b><span style="color:var(--sec)">{{ ms.when }}</span></div></sc-for></div>
+<div style="background:rgba(6,9,22,.78);border:1.5px solid var(--line);backdrop-filter:blur(10px);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;color:var(--mut)">{{ tx.moonT }}</div><div style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1.05">{{ r.moonName }}</div><div style="font-size:14px">{{ r.moonLine }}</div><div style="position:relative;height:8px;border-radius:4px;background:rgba(241,233,216,.25)"><div style="position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--ink);left:{{ r.moonPos }};transform:translateX(-50%)"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>{{ tx.newM }}</span><span>{{ tx.fullM }}</span><span>{{ tx.newM }}</span></div></div>
+</div></sc-if>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px">
-<sc-for list="{{ cards }}" as="cd" hint-placeholder-count="4">
+<sc-for list="{{ detailCards }}" as="cd" hint-placeholder-count="2">
 <article style="background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h4 style="margin:0;font-size:17px">{{ cd.title }}</h4><span style="font-size:12px;color:var(--mut)">{{ cd.sub }}</span></div>
-<sc-for list="{{ cd.lines }}" as="ln" hint-placeholder-count="2"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14.5px;line-height:1.4;padding:5px 0;border-bottom:1px dashed var(--dash)"><span>{{ ln.a }}</span><b style="text-align:right;font-weight:600;color:var(--sec)">{{ ln.b }}</b></div></sc-for>
+<sc-for list="{{ cd.lines }}" as="ln" hint-placeholder-count="2"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14.5px;line-height:1.4;padding:5px 0;border-bottom:1px dashed var(--dash)"><span>{{ ln.a }} <i style="font-style:normal;font-size:11px;color:var(--mut)">{{ ln.n }}</i></span><b style="text-align:right;font-weight:600;color:var(--sec)">{{ ln.b }}</b></div></sc-for>
 <div style="font-size:14px;line-height:1.45;color:var(--sec)">{{ cd.note }}</div>
 <div style="font-size:11.5px;color:var(--mut);margin-top:auto">{{ cd.src }}</div>
 </article>
 </sc-for>
-</div></div>
-<div style="font-size:13.5px;color:var(--mut);line-height:1.5;max-width:640px">Har kartaning manbasi pastida yozilgan. Ma'lumot bo'lmasa "ma'lumot yo'q" deb yoziladi, o'ylab topilmaydi.</div>
+</div>
+<div style="font-size:13.5px;color:var(--sec);line-height:1.5;max-width:640px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px">{{ tx.wnote }}</div>
+</div>
+</sc-if>
 </section>
 </sc-if>
 
-<section id="toifalar" style="padding:40px 0 10px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
-<div><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1">15 ta toifa</h2><div style="margin-top:6px;color:var(--sec);font-size:15px">Har toifa nimani qamrab olishi va nima yo'qligi ochiq yozilgan.</div></div>
+<sc-if value="{{ showCatalog }}" hint-placeholder-val="{{ true }}"><section id="toifalar" style="padding:40px 0 10px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:16px 20px">
+<div><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1">{{ tx.catT }}</h2><div style="margin-top:6px;color:var(--sec);font-size:15px">{{ tx.catS }}</div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ groups }}" as="gp" hint-placeholder-count="4"><button onClick="{{ gp.pick }}" style="font-size:14px;font-weight:600;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:{{ gp.bg }};color:{{ gp.fg }}">{{ gp.name }}</button></sc-for></div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
@@ -97,39 +100,129 @@
 </article>
 </sc-for>
 </div>
-</section>
+</section></sc-if>
 
 <section style="margin-top:50px;background:var(--ink);color:var(--bg);border-radius:18px;padding:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
-<div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">To'qib chiqarilmaydi</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">Har fakt manbasi bilan saqlanadi. Topilmasa, "ma'lumot topilmadi" deb yoziladi.</div></div>
-<div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">Faqat sana</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">Pasport, telefon raqami yoki hujjat so'ralmaydi.</div></div>
-<div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">Telegram ichida ham</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">Sayt brauzerda va Telegram bot ichidagi Mini App sifatida bir xil ishlaydi.</div></div>
+<div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">{{ tx.tr1 }}</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">{{ tx.tr1t }}</div></div>
+<div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">{{ tx.tr2 }}</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">{{ tx.tr2t }}</div></div>
+<div><div style="font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:6px">{{ tx.tr3 }}</div><div style="font-size:14.5px;line-height:1.5;opacity:.88">{{ tx.tr3t }}</div></div>
 </section>
 
-<footer style="margin-top:30px;font-size:12.5px;color:var(--mut);line-height:1.6">Ma'lumot: astronomy-engine (MIT), Umm al-Qura (hijridate), NOAA GSOD (jamoat mulki), Wikidata (CC0), TVmaze (CC BY-SA 4.0), Box Office Mojo, Billboard Hot 100, martj42 (CC0), d3-celestial (yulduzlar). Box Office Mojo, Billboard va boshqa ba'zi manbalarning tijoriy huquqi hali tekshirilmagan. Rasmlar: odamlarning fotosuratlari ishlatilmagan.</footer>
+<footer style="margin-top:30px;font-size:12.5px;color:var(--sec);line-height:1.6;background:rgba(8,12,28,.52);backdrop-filter:blur(8px);border-radius:14px;padding:14px 18px">{{ tx.foot }}</footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;background&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;A: Yulduzli osmon&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;A: Yulduzli osmon&quot;,&quot;B: Tog' va quyosh nurlari&quot;,&quot;C: Nam oyna va yaltiroq ko'l&quot;,&quot;D: Tuman vodiysi&quot;],&quot;section&quot;:&quot;Fon&quot;},&quot;lite&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Avto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Avto&quot;,&quot;Yoqilgan&quot;,&quot;O'chirilgan&quot;],&quot;section&quot;:&quot;Fon&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Tun&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Tun&quot;,&quot;Tong&quot;,&quot;Qum&quot;],&quot;section&quot;:&quot;Osmon&quot;},&quot;parallax&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;twinkle&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;constellations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Osmon&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;lockPaid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Narx&quot;},&quot;background&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;A: Yulduzli osmon&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;A: Yulduzli osmon&quot;,&quot;B: Tog' va quyosh nurlari&quot;,&quot;C: Nam oyna va yaltiroq ko'l&quot;,&quot;D: Tuman vodiysi&quot;],&quot;section&quot;:&quot;Fon&quot;},&quot;lite&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Avto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Avto&quot;,&quot;Yoqilgan&quot;,&quot;O'chirilgan&quot;],&quot;section&quot;:&quot;Fon&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Tun&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Tun&quot;,&quot;Tong&quot;,&quot;Qum&quot;],&quot;section&quot;:&quot;Osmon&quot;},&quot;parallax&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;twinkle&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Osmon&quot;},&quot;constellations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Osmon&quot;}}">
 class Component extends DCLogic {
-  state = { d: '', m: '', y: '', t: '', city: 'Toshkent', error: '', shown: false, group: 'Hammasi', copied: false };
+  state = { view: null, lang: 'uz', d: '', m: '', y: '', t: '', city: 'Toshkent', error: '', shown: false, group: 'all', copied: false };
   MON = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
   WD = ['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
-  CATS = [
-    ['Osmon','Hammasi','To\'liq',9837,9837,'Oy fazasi, quyosh chiqishi/botishi, tutilishlar. Samarqand uchun hisoblangan.','astronomy-engine (MIT)'],
-    ['Ob-havo','Hammasi','Deyarli to\'liq',9352,9837,'O\'zbekiston: NOAA stansiyalari, 2000–2025 (2021–2025 da 47 stansiya). 2025 da faqat 236 kun, 2026 yo\'q. Soatlik ma\'lumot yo\'q. Saytga hozircha 2000–2003 ulangan.','NOAA GSOD'],
-    ['Kino','Hammasi','Qisman',9122,9837,'AQShda kunlik eng yaxshi 10 film, 2025-yil 3-yanvargacha. Faqat AQSh.','Box Office Mojo'],
-    ['Musiqa','Hammasi','Deyarli to\'liq',9836,9837,'Haftalik eng yaxshi 10 qo\'shiq. Faqat AQSh.','Billboard Hot 100'],
-    ['Dunyo voqealari','Hammasi','Qisman',7490,9837,'Vikipediya "Shu kuni": 7 490 / 9 837 kunda aniq hodisa, tug\'ilgan yoki vafot. Matn inglizcha. Saytga hali ulanmagan.','Vikipediya (CC BY-SA 4.0)'],
-    ['Futbol','Erkaklar','Qisman',14432,17142,'1980–2026: 426 883 o\'yin. 1980–1992 faqat terma jamoalar. Saytga hozircha xalqaro o\'yinlar ulangan.','martj42 (CC0), openfootball'],
-    ['Jang sporti','Erkaklar','Kam',767,9837,'Faqat UFC tadbirlari. Boks va rekordlar yo\'q. Saytga hali ulanmagan.','UFCStats'],
-    ['O\'yinlar','Erkaklar','Qisman',7588,20429,'Kompyuter va 6 ta AQSh konsoli. 1980–2009 ko\'p kunlar bo\'sh. Saytga hali ulanmagan.','steamdb'],
-    ['Avtomobillar','Erkaklar','Kam',1957,28099,'Faqat Formula 1 poygalari va haydovchilar. Saytga hali ulanmagan.','F1DB (CC BY 4.0)'],
-    ['Texnologiya va AI','Erkaklar','Kam',3208,9837,'26 dastur loyihasining relizlari (git teg sanasi, e\'londan 1–10 kun farq). Ixtirolar yo\'q. Saytga hali ulanmagan.','GitHub'],
-    ['Seriallar','Ayollar','Deyarli to\'liq',9295,9837,'TVmaze premyera kunlari: 9 295 / 9 837 kun, Koreya: 3 703 serial. Epizod efirlari (Koreya, 2000–2026) hozir yuklanmoqda. Saytga 2000–2015 ulangan.','TVmaze (CC BY-SA 4.0)'],
-    ['Moda va go\'zallik','Ayollar','Qisman',305,366,'673 shu kuni tug\'ilgan modelyer/vizajist va 11 shu kuni tashkil topgan tashkilot. Faqat mashhurlar, nomlar inglizcha. Tarixiy voqealar yo\'q.','Wikidata (CC0)','305 / 366 oy-kun'],
-    ['Salomatlik va tibbiyot','Ayollar','Kam',1657,9837,'COVID-19: kunlik 2023-03-07 gacha, keyin haftalik 2024-08-04 gacha (1 657 / 9 837 kun). Tibbiyot: 932 shu kuni tug\'ilgan shifokor, 344 / 366 oy-kun (tarixiy voqealar yo\'q). COVID fayllari saytga hali ulanmagan.','OWID/JHU/WHO (CC BY 4.0); Wikidata (CC0)'],
-    ['Oila','Ayollar','Kam',7670,9837,'AQSh tug\'ilishlar 1994–2014 (7 670 kun), ismlar 1880–2008 (yilga bog\'langan). O\'zbekiston bo\'yicha yo\'q. Saytga hali ulanmagan.','CDC/SSA, FiveThirtyEight (CC BY 4.0)'],
-    ['Ovqat va taomlar','Ayollar','Qisman',238,366,'289 shu kuni tug\'ilgan oshpaz/restoran egasi va 94 shu kuni tashkil topgan kompaniya/restoran. Faqat mashhurlar, nomlar inglizcha.','Wikidata (CC0)','238 / 366 oy-kun']
-  ];
+  CATS = [{"id":"osmon","g":"all","tag":0,"c":9837,"n":9837,"name":["Osmon","Небо","Sky"],"note":["Oy fazasi, quyosh chiqishi/botishi, tutilishlar. Samarqand uchun hisoblangan.","Фаза Луны, восход и закат Солнца, затмения. Рассчитано для Самарканда.","Moon phase, sunrise and sunset, eclipses. Calculated for Samarkand."],"src":"astronomy-engine (MIT)"},{"id":"obhavo","g":"all","tag":1,"c":9352,"n":9837,"name":["Ob-havo","Погода","Weather"],"note":["O'zbekiston: NOAA stansiyalari, 2000–2025 (2021–2025 da 47 stansiya). 2025 da faqat 236 kun, 2026 yo'q. Soatlik ma'lumot yo'q. Toshkent va Samarqand uchun 1980–2020 arxivi ham ulangan.","Узбекистан: станции NOAA, 2000–2025 (в 2021–2025 — 47 станций). За 2025 только 236 дней, за 2026 данных нет. Почасовых данных нет. Подключён также архив Ташкента и Самарканда за 1980–2020.","Uzbekistan: NOAA stations, 2000–2025 (47 stations in 2021–2025). Only 236 days for 2025, none for 2026. No hourly data. The 1980–2020 Tashkent and Samarkand archive is connected too."],"src":"NOAA GSOD"},{"id":"kino","g":"all","tag":2,"c":9122,"n":9837,"name":["Kino","Кино","Film"],"note":["AQShda kunlik eng yaxshi 10 film, 2025-yil 3-yanvargacha. Faqat AQSh.","Десять лучших фильмов дня в США, до 3 января 2025 года. Только США.","Top 10 films per day in the US, up to 3 January 2025. US only."],"src":"Box Office Mojo"},{"id":"musiqa","g":"all","tag":1,"c":9836,"n":9837,"name":["Musiqa","Музыка","Music"],"note":["Haftalik eng yaxshi 10 qo'shiq. Faqat AQSh.","Десять лучших песен недели. Только США.","Top 10 songs of the week. US only."],"src":"Billboard Hot 100"},{"id":"dunyo","g":"all","tag":2,"c":366,"n":366,"name":["Dunyo voqealari","События в мире","World events"],"note":["Ingliz Vikipediyasining «Shu kuni» sahifalari: 366 oy-kun uchun voqealar, tug'ilganlar, vafot etganlar. Matn inglizcha, tarjima qilinmagan. Har yil uchun yozuv bo'lmasligi mumkin.","Страницы «В этот день» английской Википедии: события, рождения и смерти для 366 дат. Текст на английском, не переведён. Записи за каждый год может не быть.","English Wikipedia “On this day” pages: events, births and deaths for 366 calendar dates. Text is in English, not translated. A given year may have no entry."],"src":"Wikipedia (CC BY-SA 4.0)","cm":366},{"id":"futbol","g":"men","tag":2,"c":14432,"n":17142,"name":["Futbol","Футбол","Football"],"note":["Ulangan: 1980 – 1993-yil iyun klub o'yinlari (50 617 o'yin, 2 901 kun), 1993–2025 futbol qismlari (o'yinlar va shu kuni tug'ilgan futbolchilar) va 2000–2026 xalqaro terma jamoa o'yinlari. 1980–1999 yillardagi terma jamoa o'yinlari hali ulanmagan.","Подключено: клубные матчи 1980 — июнь 1993 (50 617 матчей, 2 901 день), футбольные части 1993–2025 (матчи и родившиеся в эту дату футболисты) и матчи сборных 2000–2026. Матчи сборных за 1980–1999 пока не подключены.","Connected: club matches from 1980 to June 1993 (50,617 matches, 2,901 days), football parts for 1993–2025 (matches and footballers born on the date) and national-team matches 2000–2026. National-team matches for 1980–1999 are not connected yet."],"src":"martj42 (CC0), footballcsv (CC0), openfootball"},{"id":"jang","g":"men","tag":3,"c":767,"n":9837,"name":["Jang sporti","Единоборства","Combat sports"],"note":["Faqat UFC tadbirlari. Boks va rekordlar yo'q. Saytga hali ulanmagan.","Только турниры UFC. Бокса и рекордов нет. К сайту пока не подключено.","UFC events only. No boxing and no records. Not yet connected to the site."],"src":"UFCStats"},{"id":"oyinlar","g":"men","tag":2,"c":7588,"n":20429,"name":["O'yinlar","Игры","Games"],"note":["Kompyuter (Steam) va AQSh konsollari, 2000–2026. 1980–2009 yillarda ko'p kunlar bo'sh.","ПК (Steam) и консоли США, 2000–2026. За 1980–2009 многие дни пусты.","PC (Steam) and US consoles, 2000–2026. Many days are empty in 1980–2009."],"src":"steamdb"},{"id":"avto","g":"men","tag":3,"c":1957,"n":28099,"name":["Avtomobillar","Автомобили","Cars"],"note":["Faqat Formula 1 poygalari va haydovchilar. Saytga hali ulanmagan.","Только гонки и пилоты Формулы-1. К сайту пока не подключено.","Formula 1 races and drivers only. Not yet connected to the site."],"src":"F1DB (CC BY 4.0)"},{"id":"tex","g":"men","tag":3,"c":3208,"n":9837,"name":["Texnologiya va AI","Технологии и ИИ","Technology and AI"],"note":["26 dastur loyihasining relizlari (git teg sanasi, e'londan 1–10 kun farq qilishi mumkin). Ixtirolar yo'q. Saytga hali ulanmagan.","Релизы 26 программных проектов (дата git-тега, может отличаться от анонса на 1–10 дней). Изобретений нет. К сайту пока не подключено.","Releases of 26 software projects (git tag date, may differ from the announcement by 1–10 days). No inventions. Not yet connected to the site."],"src":"GitHub"},{"id":"serial","g":"women","tag":1,"c":9295,"n":9837,"name":["Seriallar","Сериалы","TV series"],"note":["TVmaze premyera kunlari (2000–2026, 9 295 / 9 837 kun) va Koreya seriallari epizodlari (127 375 epizod, 2000–2026 ning har kuni).","Дни премьер TVmaze (2000–2026, 9 295 / 9 837 дней) и эпизоды корейских сериалов (127 375 эпизодов, каждый день 2000–2026).","TVmaze premiere days (2000–2026, 9,295 / 9,837 days) and Korean series episodes (127,375 episodes, every day of 2000–2026)."],"src":"TVmaze (CC BY-SA 4.0)"},{"id":"moda","g":"women","tag":2,"c":305,"n":366,"name":["Moda va go'zallik","Мода и красота","Fashion and beauty"],"note":["Wikidata: shu kuni tug'ilgan 673 modelyer/vizajist va 11 tashkilot. Faqat mashhurlar, nomlar inglizcha. Tarixiy voqealar yo'q.","Wikidata: 673 родившихся в эту дату модельера/визажиста и 11 организаций. Только известные, названия на английском. Исторических событий нет.","Wikidata: 673 fashion designers and make-up artists born on this date and 11 organisations. Notable only, names in English. No historical events."],"src":"Wikidata (CC0)","cm":305},{"id":"salom","g":"women","tag":3,"c":1657,"n":9837,"name":["Salomatlik va tibbiyot","Здоровье и медицина","Health and medicine"],"note":["COVID-19: kunlik 2023-03-07 gacha, haftalik 2024-08-04 gacha (1 657 / 9 837 kun), saytga hali ulanmagan. Tibbiyot (ulangan): Wikidata, shu kuni tug'ilgan 932 shifokor, 344 / 366 oy-kun. Tarixiy voqealar yo'q.","COVID-19: ежедневно до 2023-03-07, еженедельно до 2024-08-04 (1 657 / 9 837 дней), к сайту пока не подключено. Медицина (подключено): Wikidata, 932 родившихся в эту дату врача, 344 / 366 дат. Исторических событий нет.","COVID-19: daily until 2023-03-07, weekly until 2024-08-04 (1,657 / 9,837 days), not yet connected to the site. Medicine (connected): Wikidata, 932 doctors born on this date, 344 / 366 calendar dates. No historical events."],"src":"OWID/JHU/WHO (CC BY 4.0); Wikidata (CC0)"},{"id":"oila","g":"women","tag":3,"c":7670,"n":9837,"name":["Oila","Семья","Family"],"note":["AQSh tug'ilishlar 1994–2014 (7 670 kun), ismlar 1880–2008. O'zbekiston bo'yicha yo'q. Saytga hali ulanmagan.","Рождаемость в США 1994–2014 (7 670 дней), имена 1880–2008. По Узбекистану данных нет. К сайту пока не подключено.","US births 1994–2014 (7,670 days), names 1880–2008. No data for Uzbekistan. Not yet connected to the site."],"src":"CDC/SSA, FiveThirtyEight (CC BY 4.0)"},{"id":"ovqat","g":"women","tag":2,"c":238,"n":366,"name":["Ovqat va taomlar","Еда и кухня","Food and cuisine"],"note":["Wikidata: shu kuni tug'ilgan 289 oshpaz/restoran egasi va 94 tashkil topgan kompaniya/restoran. Faqat mashhurlar, nomlar inglizcha.","Wikidata: 289 родившихся в эту дату поваров/рестораторов и 94 основанные компании/ресторана. Только известные, названия на английском.","Wikidata: 289 chefs and restaurateurs born on this date and 94 companies/restaurants founded. Notable only, names in English."],"src":"Wikidata (CC0)","cm":238}];
+  L = {
+    nav15: ["15 toifa", "15 категорий", "15 categories"],
+    h1: ["Tug'ilgan kuningda dunyoda nima bo'lgan?", "Что происходило в мире в день вашего рождения?", "What happened in the world on the day you were born?"],
+    sub: ["Faqat sanangni kiriting. Ro'yxatdan o'tish ham, hujjat ham kerak emas. Har bir ma'lumot manbasi bilan ko'rsatiladi.", "Введите только дату. Регистрация и документы не нужны. У каждого факта указан источник.", "Enter just your date. No sign-up, no documents. Every fact shows its source."],
+    bdate: ["Tug'ilgan sana", "Дата рождения", "Date of birth"], day: ["Kun", "День", "Day"], month: ["Oy", "Месяц", "Month"], year: ["Yil", "Год", "Year"], choose: ["Tanlang", "Выберите", "Select"],
+    time: ["Vaqt (ixtiyoriy)", "Время (необязательно)", "Time (optional)"], city: ["Tug'ilgan shahar", "Город рождения", "Birth city"], show: ["Ko'rish →", "Показать →", "Show →"],
+    priv: ["Sana qurilmangizda qoladi, serverga yuborilmaydi. Soatlik ob-havo ma'lumoti yo'q: soat faqat kun yoki tunni belgilaydi.", "Дата остаётся на вашем устройстве и не отправляется на сервер. Почасовой погоды нет: время определяет только день или ночь.", "Your date stays on your device and is never sent to a server. There is no hourly weather: the time only sets day or night."],
+    lived: ["Yashagan kuning", "Прожито дней", "Days lived"], next: ["Keyingi tug'ilgan kun", "Следующий день рождения", "Next birthday"], zodiac: ["Burj", "Знак зодиака", "Zodiac sign"],
+    moonT: ["Osmon · shu kuni oy", "Небо · Луна в этот день", "Sky · the Moon that day"], calc: ["hisoblangan", "рассчитано", "calculated"],
+    moonLine: ["Oy yoshi {0} kun · yoritilgan qismi {1}%", "Возраст Луны {0} дн. · освещено {1}%", "Moon age {0} days · {1}% lit"], newM: ["yangi oy", "новолуние", "new moon"], fullM: ["to'lin oy", "полнолуние", "full moon"],
+    miles: ["Yaqin yubileylar", "Ближайшие юбилеи", "Upcoming milestones"], world: ["Shu kuni dunyoda", "В этот день в мире", "On this day in the world"],
+    wnote: ["Har kartaning manbasi pastida yozilgan. Ma'lumot bo'lmasa “ma'lumot yo'q” deb yoziladi, o'ylab topilmaydi.", "Источник указан внизу каждой карточки. Если данных нет, написано «данных нет», ничего не выдумывается.", "Each card names its source at the bottom. If there is no data it says “no data”; nothing is made up."],
+    catT: ["15 ta toifa", "15 категорий", "15 categories"], catS: ["Har toifa nimani qamrab olishi va nima yo'qligi ochiq yozilgan.", "Для каждой категории открыто указано, что охвачено и чего нет.", "Each category states openly what it covers and what is missing."],
+    gAll: ["Hammasi (15)", "Все (15)", "All (15)"], gMen: ["Erkaklar", "Мужчины", "Men"], gWomen: ["Ayollar", "Женщины", "Women"],
+    tr1: ["To'qib chiqarilmaydi", "Ничего не выдумывается", "Nothing is invented"], tr1t: ["Har fakt manbasi bilan saqlanadi. Topilmasa, “ma'lumot yo'q” deb yoziladi.", "У каждого факта есть источник. Если данных нет, так и написано: «данных нет».", "Every fact keeps its source. If there is no data, it says “no data”."],
+    tr2: ["Faqat sana", "Только дата", "Just the date"], tr2t: ["Pasport, telefon raqami yoki hujjat so'ralmaydi.", "Паспорт, номер телефона и документы не запрашиваются.", "No passport, phone number or documents are requested."],
+    tr3: ["Telegram ichida ham", "И внутри Telegram", "Inside Telegram too"], tr3t: ["Sayt brauzerda va Telegram bot ichidagi Mini App sifatida bir xil ishlaydi.", "Сайт одинаково работает в браузере и как Mini App в боте Telegram.", "The site works the same in a browser and as a Mini App inside a Telegram bot."],
+    foot: ["Ma'lumot: astronomy-engine (MIT), Umm al-Qura (hijridate), NOAA GSOD (jamoat mulki), Wikidata (CC0), Vikipediya (CC BY-SA 4.0), TVmaze (CC BY-SA 4.0), Box Office Mojo, Billboard Hot 100, martj42 (CC0), d3-celestial (yulduzlar). Box Office Mojo, Billboard va boshqa ba'zi manbalarning tijoriy huquqi hali tekshirilmagan. Odamlarning fotosuratlari ishlatilmagan.", "Данные: astronomy-engine (MIT), Umm al-Qura (hijridate), NOAA GSOD (общественное достояние), Wikidata (CC0), Википедия (CC BY-SA 4.0), TVmaze (CC BY-SA 4.0), Box Office Mojo, Billboard Hot 100, martj42 (CC0), d3-celestial (звёзды). Коммерческие права на Box Office Mojo, Billboard и некоторые другие источники пока не проверены. Фотографии людей не используются.", "Data: astronomy-engine (MIT), Umm al-Qura (hijridate), NOAA GSOD (public domain), Wikidata (CC0), Wikipedia (CC BY-SA 4.0), TVmaze (CC BY-SA 4.0), Box Office Mojo, Billboard Hot 100, martj42 (CC0), d3-celestial (stars). Commercial rights to Box Office Mojo, Billboard and some other sources are not yet verified. No photos of people are used."],
+    loading: ["yuklanmoqda…", "загрузка…", "loading…"], nodataS: ["ma'lumot yo'q", "данных нет", "no data"], share: ["↗ Do'stga yuborish", "↗ Отправить другу", "↗ Send to a friend"], copiedL: ["Nusxa olindi ✓", "Скопировано ✓", "Copied ✓"],
+    shareTxt: ["{0} kuni tug'ilganman. {1} kun yashadim. Seniki-chi? Kun Kaliti", "Я родился {0}. Прожил {1} дн. А вы? Kun Kaliti", "I was born on {0}. I have lived {1} days. And you? Kun Kaliti"],
+    eEmpty: ["Kun, oy va yilni kiriting.", "Введите день, месяц и год.", "Enter day, month and year."], eBad: ["Bunday sana mavjud emas.", "Такой даты не существует.", "This date does not exist."], eFut: ["Sana kelajakda bo'lishi mumkin emas.", "Дата не может быть в будущем.", "The date cannot be in the future."],
+    today: ["Bugun!", "Сегодня!", "Today!"], turn: ["{0} yoshga to'lasiz · {1}", "Вам исполнится {0} · {1}", "You turn {0} · {1}"],
+    msL: ["{0} yosh · muchal", "{0} лет · год вашего животного", "Age {0} · your animal year"], msPast: [" · o'tdi", " · прошло", " · passed"], msNow: [" · bugun", " · сегодня", " · today"], msLeft: [" · {0} kun qoldi", " · осталось {0} дн.", " · {0} days left"],
+    tg0: ["To'liq", "Полностью", "Complete"], tg1: ["Deyarli to'liq", "Почти полностью", "Almost complete"], tg2: ["Qisman", "Частично", "Partial"], tg3: ["Kam", "Мало", "Limited"], tg4: ["Manba yo'q", "Нет источника", "No source"],
+    covD: ["{0} / {1} kun", "{0} / {1} дн.", "{0} / {1} days"], covM: ["{0} / 366 oy-kun", "{0} / 366 дат календаря", "{0} / 366 calendar dates"], covN: ["ma'lumot yo'q", "данных нет", "no data"],
+    cCal: ["Kalendar", "Календарь", "Calendar"], cWx: ["Ob-havo", "Погода", "Weather"], cSky: ["Osmon (Samarqand)", "Небо (Самарканд)", "Sky (Samarkand)"], cMus: ["Musiqa", "Музыка", "Music"], cFilm: ["Kino (AQSh)", "Кино (США)", "Film (US)"], cSer: ["Seriallar", "Сериалы", "TV series"], cFb: ["Futbol", "Футбол", "Football"], cGame: ["O'yinlar", "Игры", "Games"], cWorld: ["Dunyo voqealari", "События в мире", "World events"], cMod: ["Moda va go'zallik", "Мода и красота", "Fashion and beauty"], cFood: ["Ovqat va taomlar", "Еда и кухня", "Food and cuisine"], cMed: ["Tibbiyot", "Медицина", "Medicine"],
+    lBurj: ["Burj (tropik)", "Знак зодиака (тропический)", "Zodiac (tropical)"], lMuch: ["Xitoy muchali", "Китайский гороскоп", "Chinese zodiac"], lCny: ["Xitoy yili", "Китайский год", "Chinese year"], lHij: ["Hijriy sana", "Дата по хиджре", "Hijri date"], lMoon: ["Oy fazasi", "Фаза Луны", "Moon phase"], lHol: ["Bayram", "Праздник", "Holiday"],
+    cNone: ["yo'q", "нет", "none"], cPre2000: ["2000 gacha berilmagan", "до 2000 года не заданы", "not given before 2000"], cPre1924: ["berilmagan (1924 gacha)", "не задана (до 1924)", "not given (before 1924)"],
+    cSub: ["{0}, yilning {1}-kuni", "{0}, {1}-й день года", "{0}, day {1} of the year"], cNy: ["{0} (yangi yil {1})", "{0} (Новый год {1})", "{0} (New Year {1})"], cOr: ["yoki", "или", "or"],
+    cNoteB: ["Burj almashgan kun: Quyosh {0} da (UTC+5) o'tadi. Siz {1} da tug'ilgansiz → {2}.", "День смены знака: Солнце переходит в {0} (UTC+5). Вы родились в {1} → {2}.", "Sign-change day: the Sun crosses at {0} (UTC+5). Born at {1} → {2}."],
+    cNoteN: ["Burj almashgan kun: {0} gacha {1}, keyin {2} (UTC+5). Aniq burj uchun tug'ilgan soatni kiriting.", "День смены знака: до {0} — {1}, после — {2} (UTC+5). Введите время рождения для точного знака.", "Sign-change day: {1} until {0}, then {2} (UTC+5). Enter your birth time for the exact sign."],
+    cHij: ["Hijriy sana mahalliy oy kuzatuvidan ±1 kun farq qilishi mumkin.", "Дата по хиджре может отличаться от местного наблюдения Луны на ±1 день.", "The Hijri date may differ by ±1 day from local moon sighting."],
+    cCalNo: ["Ma'lumot yo'q: kalendar 1900–2026 yillar uchun.", "Данных нет: календарь охватывает 1900–2026 годы.", "No data: the calendar covers 1900–2026."],
+    wSt: ["Stansiya", "Станция", "Station"], wT: ["Harorat", "Температура", "Temperature"], wR: ["Yog'in", "Осадки", "Precipitation"], wW: ["Shamol", "Ветер", "Wind"], wE: ["Hodisalar", "Явления", "Events"], wUnr: ["yozilmagan", "не записано", "not recorded"], wNoEv: ["qayd etilmagan", "не отмечено", "none recorded"], kn: ["tugun", "уз.", "kn"],
+    wNote: ["Ma'lumot kun bo'yicha, soatlik emas: soat faqat kun yoki tunni belgilaydi. Bulutlilik ma'lumotda yo'q. Fon: {0} chizilgan.", "Данные посуточные, не почасовые: время определяет только день или ночь. Облачности в данных нет. Фон: {0}.", "Data is daily, not hourly: the time only sets day or night. Cloud cover is not in the data. Background: {0}."],
+    wBgE: ["hodisalar bo'yicha", "по отмеченным явлениям", "drawn from the recorded events"], wBgR: ["yog'in > 0 bo'lsa yomg'ir, harorat ≤ 0 °C bo'lsa qor deb", "дождь при осадках > 0, снег при температуре ≤ 0 °C", "rain if precipitation > 0, snow if temperature ≤ 0 °C"],
+    wNoData: ["Ob-havo ma'lumoti yo'q. {0} Fon faqat osmon. Soatlik ob-havo yo'q: soat faqat kun yoki tunni belgilaydi.", "Данных о погоде нет. {0} Фон — только небо. Почасовой погоды нет: время определяет только день или ночь.", "No weather data. {0} The background shows the sky only. There is no hourly weather: the time only sets day or night."],
+    wrRange: ["O'zbekiston stansiyalari ma'lumoti faqat {0}–{1} yillar uchun.", "Данные станций Узбекистана есть только за {0}–{1} годы.", "Uzbekistan station data exists only for {0}–{1}."],
+    wrFile: ["Bu oyning stansiya fayli yo'q.", "Файла станций за этот месяц нет.", "There is no station file for this month."], wrRec: ["Bu kun uchun stansiya yozuvi yo'q.", "На эту дату записей станций нет.", "No station record for this date."],
+    wrFar: ["Yaqin stansiya yo'q: eng yaqini ({0}) {1} km uzoqda.", "Ближайшей станции нет: самая близкая ({0}) в {1} км.", "No nearby station: the closest ({0}) is {1} km away."],
+    wrArch: ["Arxiv faqat Toshkent va Samarqand uchun, {0} ularga yaqin emas.", "Архив только по Ташкенту и Самарканду, {0} далеко от них.", "The archive covers only Tashkent and Samarkand; {0} is not close to them."], wrNone: ["Bu sana uchun stansiya ma'lumoti yo'q.", "Для этой даты данных станций нет.", "No station data for this date."],
+    kSun: ["Quyosh chiqishi", "Восход Солнца", "Sunrise"], kSet: ["Quyosh botishi", "Закат Солнца", "Sunset"], kLen: ["Kun uzunligi", "Длина дня", "Day length"], kLenV: ["{0} soat {1} daq", "{0} ч {1} мин", "{0} h {1} min"],
+    xNo: ["Ma'lumot yo'q.", "Данных нет.", "No data."], xRange: ["Ma'lumot yo'q: saytga {0}–{1} yillar ulangan.", "Данных нет: к сайту подключены {0}–{1} годы.", "No data: {0}–{1} is connected to the site."], xFile: ["Ma'lumot yo'q: bu oyning fayli yo'q.", "Данных нет: файла за этот месяц нет.", "No data: there is no file for this month."],
+    mWeek: ["hafta: {0}", "неделя: {0}", "week: {0}"], fDaily: ["kunlik tushum", "сборы за день", "daily gross"], fNo: ["Bu kun uchun ma'lumot yo'q.", "На эту дату данных нет.", "No data for this date."],
+    sCnt: ["{0} ta premyera", "премьер: {0}", "premieres: {0}"], sNote: ["Faqat premyera kuni, epizod emas.", "Только день премьеры, не эпизоды.", "Premiere day only, not episodes."], sNo: ["Bu kuni premyera bo'lgan serial topilmadi.", "Сериалов с премьерой в этот день не найдено.", "No series premiered on this day."],
+    fbCnt: ["{0} ta o'yin", "матчей: {0}", "matches: {0}"], fbNo: ["Bu kuni xalqaro terma jamoa o'yini topilmadi.", "В этот день матчей сборных не найдено.", "No national-team matches found on this day."],
+    gCnt: ["{0} ta o'yin chiqqan", "вышло игр: {0}", "games released: {0}"], gNo: ["Bu kuni chiqqan o'yin topilmadi.", "Игр, вышедших в этот день, не найдено.", "No games released on this day."],
+    noTr: ["tarjima mavjud emas", "перевод отсутствует", "no translation available"],
+    wdSub: ["{0} tug'ilgan · {1} tashkil topgan", "родились: {0} · основано: {1}", "{0} born · {1} founded"], wdFounded: ["{0}-yil tashkil topgan", "основано в {0}", "founded {0}"], wdTwo: ["2 manba", "2 источника", "2 sources"], wdOne: ["1 manba", "1 источник", "1 source"],
+    wdNote: ["Faqat shu oy-kunda tug'ilgan yoki tashkil topganlar, tarixiy voqea emas. Nomlar inglizcha, faqat mashhurlar. Ko'rsatilgan: {0} / {1}.", "Только родившиеся или основанные в эту календарную дату, не исторические события. Названия на английском, только известные. Показано: {0} / {1}.", "Only people born or organisations founded on this calendar date, not historical events. Names in English, notable ones only. Shown: {0} / {1}."],
+    wdNone: ["Bu oy-kun uchun yozuv yo'q.", "На эту дату записей нет.", "No entries for this date."],
+    vEv: ["hodisa", "событие", "event"], vBorn: ["tug'ilgan", "родился", "born"], vDied: ["vafot", "умер", "died"],
+    vNote: ["Matn ingliz Vikipediyasidan, tarjima qilinmagan.", "Текст из английской Википедии, не переведён.", "Text from English Wikipedia, not translated."],
+    vNoYear: ["Bu yil uchun yozuv yo'q. Shu kuni boshqa yillarda: {0} hodisa, {1} tug'ilgan, {2} vafot.", "За этот год записей нет. В эту дату в другие годы: событий {0}, рождений {1}, смертей {2}.", "No entry for this year. On this date in other years: {0} events, {1} births, {2} deaths."],
+    vSub: ["{0} yil bo'yicha", "за {0} год", "for {0}"],
+    dDay: ["kunduz", "день", "daytime"], dTw: ["shafaq", "сумерки", "twilight"], dNight: ["tun", "ночь", "night"], tAt: ["soat {0}", "время {0}", "time {0}"],
+    wbirth: ["{0} ta tug'ilgan", "{0}", "{0}"]
+  };
+  PLN = { Moon: ["Oy", "Луна", "Moon"], Mercury: ["Merkuriy", "Меркурий", "Mercury"], Venus: ["Venera", "Венера", "Venus"], Mars: ["Mars", "Марс", "Mars"], Jupiter: ["Yupiter", "Юпитер", "Jupiter"], Saturn: ["Saturn", "Сатурн", "Saturn"], Sun: ["Quyosh", "Солнце", "Sun"] };
+  MONN = { uz: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"], ru: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"], en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] };
+  MONG = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  WDN = { uz: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"], ru: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+  ZRU = { Aries: "Овен", Taurus: "Телец", Gemini: "Близнецы", Cancer: "Рак", Leo: "Лев", Virgo: "Дева", Libra: "Весы", Scorpio: "Скорпион", Sagittarius: "Стрелец", Capricorn: "Козерог", Aquarius: "Водолей", Pisces: "Рыбы" };
+  MUCH = { "Sichqon": ["Крыса", "Rat"], "Sigir": ["Бык", "Ox"], "Yo'lbars": ["Тигр", "Tiger"], "Quyon": ["Кролик", "Rabbit"], "Ajdaho": ["Дракон", "Dragon"], "Ilon": ["Змея", "Snake"], "Ot": ["Лошадь", "Horse"], "Qo'y": ["Коза", "Goat"], "Maymun": ["Обезьяна", "Monkey"], "Tovuq": ["Петух", "Rooster"], "It": ["Собака", "Dog"], "Cho'chqa": ["Свинья", "Pig"] };
+  ELEM = { "Tuproq": ["Земля", "Earth"], "Metall": ["Металл", "Metal"], "Yog'och": ["Дерево", "Wood"], "Olov": ["Огонь", "Fire"], "Suv": ["Вода", "Water"] };
+  YY = { "Yin": ["Инь", "Yin"], "Yang": ["Ян", "Yang"] };
+  FAZA = { "Yangi oy": ["Новолуние", "New moon"], "O'sayotgan o'roq": ["Растущий серп", "Waxing crescent"], "Birinchi chorak": ["Первая четверть", "First quarter"], "O'sayotgan oy (to'lishga yaqin)": ["Растущая Луна (перед полнолунием)", "Waxing gibbous"], "To'lin oy": ["Полнолуние", "Full moon"], "Kamayayotgan oy (to'lindan keyin)": ["Убывающая Луна (после полнолуния)", "Waning gibbous"], "Oxirgi chorak": ["Последняя четверть", "Last quarter"], "Kamayayotgan o'roq": ["Убывающий серп", "Waning crescent"] };
+  HOL = { "Yangi yil": ["Новый год", "New Year's Day"], "Xalqaro xotin-qizlar kuni": ["Международный женский день", "International Women's Day"], "Navro'z": ["Навруз", "Navruz"], "Xotira va qadrlash kuni": ["День памяти и почестей", "Day of Remembrance and Honor"], "Ramazon hayit (hisoblangan)": ["Рамазан хайит (расчётная дата)", "Eid al-Fitr (calculated)"], "Qurbon hayit (hisoblangan)": ["Курбан хайит (расчётная дата)", "Eid al-Adha (calculated)"], "Mustaqillik kuni": ["День независимости", "Independence Day"], "O'qituvchi va murabbiylar kuni": ["День учителей и наставников", "Teachers' and Mentors' Day"], "Konstitutsiya kuni": ["День Конституции", "Constitution Day"] };
+  HIJ = { uz: ["Muharram", "Safar", "Rabiul avval", "Rabiul oxir", "Jumodul avval", "Jumodul oxir", "Rajab", "Sha'bon", "Ramazon", "Shavvol", "Zulqa'da", "Zulhijja"], ru: ["Мухаррам", "Сафар", "Раби уль-авваль", "Раби уль-ахир", "Джумада аль-уля", "Джумада ас-сани", "Раджаб", "Шаабан", "Рамадан", "Шавваль", "Зуль-када", "Зуль-хиджа"], en: ["Muharram", "Safar", "Rabi' al-awwal", "Rabi' al-thani", "Jumada al-awwal", "Jumada al-thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"] };
+  CITYN = { "Toshkent": ["Ташкент", "Tashkent"], "Samarqand": ["Самарканд", "Samarkand"], "Buxoro": ["Бухара", "Bukhara"], "Andijon": ["Андижан", "Andijan"], "Namangan": ["Наманган", "Namangan"], "Farg'ona": ["Фергана", "Fergana"], "Guliston": ["Гулистан", "Guliston"], "Jizzax": ["Джизак", "Jizzakh"], "Navoiy": ["Навои", "Navoiy"], "Qarshi": ["Карши", "Karshi"], "Termiz": ["Термез", "Termez"], "Urganch": ["Ургенч", "Urgench"], "Xiva": ["Хива", "Khiva"], "Nukus": ["Нукус", "Nukus"] };
+  LX = {
+    back: ["← Orqaga", "← Назад", "← Back"],
+    catListT: ["Toifalar", "Категории", "Categories"],
+    catListS: ["Toifani bosing: to'liq ma'lumot shu yerda ochiladi.", "Нажмите на категорию: полные данные откроются здесь.", "Tap a category: the full data opens there."],
+    free: ["Bepul", "Бесплатно", "Free"],
+    paid: ["Pullik", "Платно", "Paid"],
+    lockedTag: ["qulflangan", "заблокировано", "locked"],
+    stOk: ["Ma'lumot bor", "Данные есть", "Data available"],
+    stPart: ["Qisman", "Частично", "Partial"],
+    stNone: ["Ma'lumot yo'q", "Данных нет", "No data"],
+    rowNotConn: ["saytga ulanmagan", "не подключено", "not connected"],
+    rowSer: ["{0} premyera · {1} epizod", "премьер: {0} · эпизодов: {1}", "{0} premieres · {1} episodes"],
+    rowNoYear: ["shu yil uchun yozuv yo'q", "за этот год записей нет", "no entry for this year"],
+    yDay: ["Yilning kuni", "День года", "Day of the year"],
+    yLeap: ["kabisa yili, 366 kun", "високосный год, 366 дней", "leap year, 366 days"],
+    yNorm: ["365 kunlik yil", "год из 365 дней", "365-day year"],
+    sDay: ["Fasl kuni · {0}", "День сезона · {0}", "Day of season · {0}"],
+    sStart: ["boshlanishi: {0}", "начало: {0}", "starts: {0}"],
+    seasonN: ["Fasl hisobi astronomik (shimoliy yarim shar): bahor mart tengkunligidan, yoz iyun kunburilishidan, kuz sentabr tengkunligidan, qish dekabr kunburilishidan boshlanadi. Vaqtlar astronomy-engine bilan hisoblangan, kun chegarasi UTC+5 bo'yicha.", "Сезоны астрономические (северное полушарие): весна начинается с мартовского равноденствия, лето — с июньского солнцестояния, осень — с сентябрьского равноденствия, зима — с декабрьского солнцестояния. Моменты рассчитаны через astronomy-engine, граница суток по UTC+5.", "Seasons are astronomical (northern hemisphere): spring starts at the March equinox, summer at the June solstice, autumn at the September equinox, winter at the December solstice. Times are calculated with astronomy-engine; the day boundary is UTC+5."],
+    sp: ["Bahor", "Весна", "Spring"],
+    su: ["Yoz", "Лето", "Summer"],
+    au: ["Kuz", "Осень", "Autumn"],
+    wi: ["Qish", "Зима", "Winter"],
+    cold: ["sovuq", "холодно", "cold"],
+    hot: ["issiq", "жарко", "hot"],
+    wxHeroSub: ["{0} · yog'in: {1}", "{0} · осадки: {1}", "{0} · precipitation: {1}"],
+    lockNote: ["To'lov hali ishlamaydi: hozircha hamma toifa ochiq.", "Оплата пока не работает: сейчас все категории открыты.", "Payment does not work yet: all categories are open for now."],
+    kalNm: ["Kalendar", "Календарь", "Calendar"],
+    ageT: ["{0} yosh", "{0} лет", "{0} years old"], dayN: ["{0} kun", "{0} дн.", "{0} days"], cEpi: ["Koreya seriallari (epizodlar)", "Корейские сериалы (эпизоды)", "Korean series (episodes)"],
+    epiN: ["Koreya (KR) kanali yoki koreys tilidagi seriallarning efirga chiqqan epizodlari.", "Вышедшие в эфир эпизоды сериалов корейского канала (KR) или на корейском языке.", "Aired episodes of series from Korean (KR) channels or in Korean."], epiCnt: ["{0} ta epizod", "эпизодов: {0}", "episodes: {0}"],
+    gN: ["Do'kon chiqish sanasi bo'yicha, platformalar bo'yicha guruhlangan.", "По дате выхода в магазине, сгруппировано по платформам.", "By store release date, grouped by platform."], gCon: ["konsol", "консоль", "console"],
+    fbBorn: ["Shu kuni tug'ilgan futbolchilar: {0}", "Родившихся в эту дату футболистов: {0}", "Footballers born on this date: {0}"], fbSrcN: ["Klub va terma jamoa o'yinlari ulangan yillar bo'yicha.", "Клубные матчи и матчи сборных — только за подключённые годы.", "Club and national-team matches for the connected years only."],
+    kmU: ['km', 'км', 'km'], mmU: ['mm', 'мм', 'mm'],
+    nodata: ["Ma'lumot yo'q.", "Данных нет.", "No data."], langL: ["Til", "Язык", "Language"], vCnt: ["{0} hodisa · {1} tug'ilgan · {2} vafot", "событий: {0} · родились: {1} · умерли: {2}", "{0} events · {1} born · {2} died"], mdN: ["Kalendar", "Календарь", "Calendar"]
+  };
+  WDN2 = (() => { const m = {}; this.WDN.uz.forEach((u, i) => { m[u] = [this.WDN.ru[i], this.WDN.en[i]]; }); return m; })();
   THEMES = {
     'Tun': { bg: '#0b1020', card: 'rgba(21,28,56,.72)', ink: '#f1e9d8', acc: '#f2a65a', acc2: '#ffc07a', accText: '#1a1320', glow: ['70,90,200', '140,80,190', '40,130,170'] },
     'Tong': { bg: '#1a1330', card: 'rgba(48,30,70,.72)', ink: '#fbeee0', acc: '#ff8f7a', acc2: '#ffb09f', accText: '#2a1020', glow: ['220,100,130', '240,150,90', '120,80,200'] },
@@ -143,22 +236,22 @@ class Component extends DCLogic {
     const city = this.CITIES[this.state.city] || this.CITIES.Toshkent, u = it && it.obhavoUz; let why = '';
     const num = v => (v === null || v === undefined) ? null : v;
     if (u) {
-      if (u.st === 'range') why = 'O\'zbekiston stansiyalari ma\'lumoti faqat ' + u.a + '–' + u.b + ' yillar uchun.';
-      else if (u.st === 'nofile') why = 'Bu yilning stansiya fayli saytga hali yuklanmagan (hozircha 2000–2003).';
-      else if (!u.rec || !u.rec.length) why = 'Bu kun uchun stansiya yozuvi yo\'q.';
+      if (u.st === 'range') why = this.T('wrRange', u.a, u.b);
+      else if (u.st === 'nofile') why = this.T('wrFile');
+      else if (!u.rec || !u.rec.length) why = this.T('wrRec');
       else {
         let best = null; u.rec.forEach(s => { const d = this.km(city, [s.kenglik, s.uzunlik]); if (!best || d < best.d) best = { s, d }; });
-        if (best.d > 120) why = 'Yaqin stansiya yo\'q: eng yaqini (' + best.s.stansiya + ') ' + Math.round(best.d) + ' km uzoqda.';
-        else return { ok: true, src: 'NOAA GSOD, O\'zbekiston stansiyalari', station: best.s.stansiya, km: Math.round(best.d), mean: num(best.s["o'rtacha_C"]), max: num(best.s.maks_C), min: num(best.s.min_C), mm: num(best.s.yogin_mm), events: null, wind: null };
+        if (best.d > 120) why = this.T('wrFar', best.s.stansiya, Math.round(best.d));
+        else return { ok: true, src: 'NOAA GSOD', station: best.s.stansiya, km: Math.round(best.d), mean: num(best.s["o'rtacha_C"]), max: num(best.s.maks_C), min: num(best.s.min_C), mm: num(best.s.yogin_mm), events: null, wind: null };
       }
     }
     const L = it && it.obhavo;
     if (L && L.st === 'ok' && L.rec && L.rec.obhavo) {
       let best = null; ['Toshkent', 'Samarqand'].forEach(n => { if (L.rec.obhavo[n]) { const d = this.km(city, this.CITIES[n]); if (!best || d < best.d) best = { n, d }; } });
-      if (best && best.d <= 60) { const o = L.rec.obhavo[best.n]; return { ok: true, src: 'NOAA GSOD, Toshkent/Samarqand arxivi (1980–2020)', station: best.n, km: Math.round(best.d), mean: num(o["o'rtacha_C"]), max: num(o.maks_C), min: num(o.min_C), mm: num(o.yogin_mm), events: o.hodisalar || [], wind: num(o.shamol_tugun) }; }
-      if (!why) why = 'Arxiv faqat Toshkent va Samarqand uchun, ' + this.state.city + ' ularga yaqin emas.';
+      if (best && best.d <= 60) { const o = L.rec.obhavo[best.n]; return { ok: true, src: 'NOAA GSOD, ' + this.cityName(best.n) + ' (1980–2020)', station: this.cityName(best.n), km: Math.round(best.d), mean: num(o["o'rtacha_C"]), max: num(o.maks_C), min: num(o.min_C), mm: num(o.yogin_mm), events: o.hodisalar || [], wind: num(o.shamol_tugun) }; }
+      if (!why) why = this.T('wrArch', this.cityName());
     }
-    return { ok: false, reason: why || 'Bu sana uchun stansiya ma\'lumoti saytda yo\'q.' };
+    return { ok: false, reason: why || this.T('wrNone') };
   }
   deriveWx(it) {
     const p = this.weatherPick(it); if (!p.ok) return null;
@@ -169,14 +262,20 @@ class Component extends DCLogic {
   }
   calInfo() {
     const c = this.state.items && this.state.items.kalendar; if (!c || c.st !== 'ok' || !c.rec) return null;
-    const r = c.rec, tm = /^(\d\d):(\d\d)$/.exec(this.state.t || ''); let burj = r.burj, eng = r.burj_inglizcha, note = '';
+    const r = c.rec, tm = /^(\d\d):(\d\d)$/.exec(this.state.t || '');
+    let signs = [{ uz: r.burj, eng: r.burj_inglizcha }], mode = 'exact', k = null;
     if (r.chegara_kuni) {
-      const k = r["kirish_vaqti_UTC+5"], kk = k.split(':'), kmin = +kk[0] * 60 + +kk[1];
-      if (tm) { const before = (+tm[1] * 60 + +tm[2]) < kmin; burj = before ? r.burj : r.keyingi_burj; eng = before ? r.burj_inglizcha : r.keyingi_burj_inglizcha; note = 'Burj almashgan kun: Quyosh ' + k + ' da (UTC+5) o\'tadi. Siz ' + this.state.t + ' da tug\'ilgansiz → ' + burj + '.'; }
-      else { burj = r.burj + ' yoki ' + r.keyingi_burj; eng = r.burj_inglizcha + ' / ' + r.keyingi_burj_inglizcha; note = 'Burj almashgan kun: ' + k + ' gacha ' + r.burj + ', keyin ' + r.keyingi_burj + ' (UTC+5). Aniq burj uchun tug\'ilgan soatni kiriting.'; }
+      k = r["kirish_vaqti_UTC+5"]; const kk = k.split(':'), kmin = +kk[0] * 60 + +kk[1], nx = { uz: r.keyingi_burj, eng: r.keyingi_burj_inglizcha };
+      if (tm) { signs = [((+tm[1] * 60 + +tm[2]) < kmin) ? signs[0] : nx]; mode = 'time'; }
+      else { signs = [signs[0], nx]; mode = 'either'; }
     }
-    return { burj, eng, note, r };
+    return { signs, mode, k, r };
   }
+  signName(s) { const l = this.state.lang; return l === 'uz' ? s.uz : l === 'en' ? s.eng : (this.ZRU[s.eng] || s.eng); }
+  zodText(ci) { return ci.signs.map(s => this.signName(s)).join(' ' + this.T('cOr') + ' '); }
+  zodNote(ci) { if (ci.mode === 'time') return this.T('cNoteB', ci.k, this.state.t, this.zodText(ci)); if (ci.mode === 'either') return this.T('cNoteN', ci.k, this.signName(ci.signs[0]), this.signName(ci.signs[1])); return ''; }
+  hijText(h) { if (this.li() === 0) return h.matn_uz; const mn = this.HIJ[this.state.lang][h.oy - 1]; return this.li() === 1 ? h.kun + ' ' + mn + ' ' + h.yil + ' г.х.' : h.kun + ' ' + mn + ' ' + h.yil + ' AH'; }
+  muchText(r) { return this.T('lMuch') + ': ' + this.tr(this.MUCH, r.muchal) + ' · ' + this.tr(this.ELEM, r.element) + ', ' + this.tr(this.YY, r.yin_yang); }
   skyIso() {
     const p = this.parse(), n = new Date(), c = this.CITIES[this.state.city] || this.CITIES.Toshkent;
     if (p.err || !this.state.shown) return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate(), own: false, date: n, obs: c, key: 'now' + this.state.city };
@@ -361,7 +460,7 @@ void main(){
       if (!W || !H) return;
       const dt = Math.min(50, now - last || 16); last = now;
       const th = this.theme(), par = reduce ? 0 : +(this.props.parallax ?? 1), dens = +(this.props.density ?? 1), tw = this.props.twinkle !== false && !reduce, lns = this.props.constellations !== false;
-      const sk = this.skyIso(), pls = this.planets(sk), moon = pls.find(p => p.nm === 'Oy'), wx = this.weather;
+      const sk = this.skyIso(), pls = this.planets(sk), moon = pls.find(p => p.nm === 'Oy'), wx = this.state.view === 'obhavo' ? this.weather : null;
       const alt = this.sunAlt == null ? -30 : this.sunAlt, kd = clamp((alt + 6) / 12, 0, 1), over = wx && wx.over ? 1 : 0;
       const sa = Math.pow(1 - kd, 1.6) * (over ? .1 : 1);
       const maxSc = Math.max(1, document.documentElement.scrollHeight - H), f = par ? Math.min(1, window.scrollY / maxSc) : 0, sw = Math.min(par, 2);
@@ -423,96 +522,153 @@ void main(){
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.iv); removeEventListener('resize', this.onResize); }
   componentDidMount() {
-    window.__kk = this; this.startSky();
+    window.__kk = this; try { const lg = localStorage.getItem('kk_lang'); if (lg && this.LANGS.indexOf(lg) >= 0) { this.setState({ lang: lg }); document.documentElement.lang = lg; } } catch (e) {} this.startSky();
     try { const t = window.Telegram && window.Telegram.WebApp; if (t) { t.ready(); t.expand(); } } catch (e) {}
     try { const s = JSON.parse(localStorage.getItem('kk_birth') || 'null'); if (s) this.setState({ d: s.d, m: s.m, y: s.y, t: s.t || '', city: s.city || 'Toshkent', shown: true }); } catch (e) {}
   }
+  LANGS = ['uz', 'ru', 'en'];
+  li() { return Math.max(0, this.LANGS.indexOf(this.state.lang)); }
+  T(k, ...a) { const e = this.L[k] || this.LX[k] || [k, k, k]; const v = e[this.li()]; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
+  fmtN(n) { return Number(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' '); }
+  dateStr(d, m, y) { const l = this.state.lang; return l === 'ru' ? d + ' ' + this.MONG[m - 1] + ' ' + y : l === 'en' ? this.MONN.en[m - 1] + ' ' + d + ', ' + y : d + '-' + this.MONN.uz[m - 1].toLowerCase() + ' ' + y; }
+  tr(map, key) { const e = map[key]; return (!e || this.li() === 0) ? key : e[this.li() - 1]; }
+  cityName(c) { c = c || this.state.city; return this.li() === 0 || !this.CITYN[c] ? c : this.CITYN[c][this.li() - 1]; }
+  nm(o, field, pfx) { pfx = pfx || ''; const l = this.state.lang, asl = o[pfx + 'nom_asl'] || o[field], loc = o[pfx + 'nom_' + l]; if (loc && loc !== asl) return { a: asl, n: '· ' + loc, ok: true }; if (loc) return { a: asl, n: '', ok: true }; return { a: asl, n: '⌀ ' + this.T('noTr'), ok: false }; }
+  nm2(o) { const x = this.nm(o, 'uy', 'uy_'), y = this.nm(o, 'mehmon', 'mehmon_'); return { a: x.a + ' – ' + y.a, n: (x.ok && y.ok) ? [x.n, y.n].filter(Boolean).join(' – ') : '⌀ ' + this.T('noTr') }; }
+  // INTERFEYS MATNI (nom emas): ob-havo hodisalari so'zlarining tarjimasi. Qo'shiq/film/serial/klub/futbolchi nomlari tarjima qilinmaydi.
+  HOD = { "yomg'ir": ['дождь', 'rain'], 'qor': ['снег', 'snow'], 'tuman': ['туман', 'fog'], 'momaqaldiroq': ['гроза', 'thunderstorm'], "do'l": ['град', 'hail'] };
+  ruY(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'год' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'года' : 'лет'; }
+  yrs(n) { return this.state.lang === 'ru' ? n + ' ' + this.ruY(n) : this.T('ageT', n); }
+  TOIFA_NARX = { kal: { bepul: true, narx: null }, osmon: { bepul: true, narx: null }, obhavo: { bepul: true, narx: null }, musiqa: { bepul: false, narx: null }, kino: { bepul: false, narx: null }, serial: { bepul: false, narx: null }, futbol: { bepul: false, narx: null }, oyinlar: { bepul: false, narx: null }, dunyo: { bepul: false, narx: null }, moda: { bepul: false, narx: null }, ovqat: { bepul: false, narx: null }, salom: { bepul: false, narx: null }, jang: { bepul: false, narx: null }, avto: { bepul: false, narx: null }, tex: { bepul: false, narx: null }, oila: { bepul: false, narx: null } };
+  ORDER = ['kal', 'osmon', 'obhavo', 'musiqa', 'kino', 'serial', 'futbol', 'oyinlar', 'dunyo', 'moda', 'ovqat', 'salom', 'jang', 'avto', 'tex', 'oila'];
+  seasonInfo(y, m, d) {
+    const A = window.Astronomy; if (!A) return null; const tz = 5 * 36e5, day = 864e5;
+    const loc = ti => { const x = new Date(ti.date.getTime() + tz); return Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()); };
+    const list = []; try { [y - 1, y].forEach(yy => { const s = A.Seasons(yy); list.push({ k: 'wi', t: loc(s.dec_solstice) }, { k: 'sp', t: loc(s.mar_equinox) }, { k: 'su', t: loc(s.jun_solstice) }, { k: 'au', t: loc(s.sep_equinox) }); }); } catch (e) { return null; }
+    list.sort((a, b) => a.t - b.t); const tg = Date.UTC(y, m - 1, d); let cur = null; list.forEach(s => { if (s.t <= tg) cur = s; }); if (!cur) return null;
+    const sd = new Date(cur.t); return { k: cur.k, n: Math.round((tg - cur.t) / day) + 1, start: this.dateStr(sd.getUTCDate(), sd.getUTCMonth() + 1, sd.getUTCFullYear()) };
+  }
+  tempFmt(v) { if (v === null || v === undefined) return null; const r = Math.round(v); return r > 0 ? '+' + r : r < 0 ? '\u2212' + Math.abs(r) : '0'; }
+  wxIcon(w) { return !w ? '' : w.thunder ? '\u26A1' : w.snow ? '\u2744' : (w.rain || w.hail) ? '\u2602' : w.fog ? '\u224B' : '\u2600'; }
+  scrollRes() { setTimeout(() => { if (this.res) window.scrollTo({ top: this.res.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); }, 40); }
+  catModel() {
+    const it = this.state.items, T = (k, ...a) => this.T(k, ...a), li = this.li();
+    const TK = { cCal: 'kal', cWx: 'obhavo', cSky: 'osmon', cMus: 'musiqa', cFilm: 'kino', cSer: 'serial', cEpi: 'serial', cGame: 'oyinlar', cFb: 'futbol', cWorld: 'dunyo', cMod: 'moda', cFood: 'ovqat', cMed: 'salom' };
+    const by = {}; if (it) this.buildCards().forEach(c => { const k = Object.keys(TK).filter(x => T(x) === c.title)[0]; if (k) (by[TK[k]] = by[TK[k]] || []).push(c); });
+    const nm = id => id === 'kal' ? T('kalNm') : this.CATS.find(c => c.id === id).name[li];
+    const off = ['jang', 'avto', 'tex', 'oila'], res = {};
+    const first = (id, i) => (by[id] && by[id][i || 0]) || null, lines = c => c && c.lines ? c.lines.length : 0;
+    this.ORDER.forEach(id => {
+      let st = it ? 'none' : '', sum = it ? T('nodataS') : T('loading'), cards = by[id] || [];
+      if (it) {
+        if (off.indexOf(id) >= 0) { const c = this.CATS.find(x => x.id === id); st = 'none'; sum = T('nodataS') + ' · ' + T('rowNotConn'); cards = [{ title: nm(id), sub: '', lines: [], note: c.note[li], src: c.src }]; }
+        else if (id === 'kal') { const ci = this.calInfo(); if (ci) { st = 'ok'; sum = this.zodText(ci) + ' · ' + this.tr(this.MUCH, ci.r.muchal); } }
+        else if (id === 'osmon') { const c = first('osmon'); if (lines(c)) { st = 'ok'; sum = c.lines[0].b; } }
+        else if (id === 'obhavo') { const wp = this.weatherPick(it); if (wp.ok) { const w = this.weather, tm = wp.mean !== null ? this.tempFmt(wp.mean) + ' \u00B0C' : (wp.min !== null ? wp.min + ' \u2026 ' + wp.max + ' \u00B0C' : T('wUnr')); st = (wp.mean !== null || wp.min !== null) ? 'ok' : 'part'; sum = this.wxIcon(w) + ' ' + tm; } }
+        else if (id === 'musiqa') { const c = first('musiqa'); if (lines(c)) { st = 'ok'; sum = c.lines[0].a + ' \u2014 ' + c.lines[0].b; } }
+        else if (id === 'kino') { const c = first('kino'); if (lines(c)) { st = 'ok'; sum = c.lines[0].a; } }
+        else if (id === 'serial') { const a = first('serial', 0), b = first('serial', 1), na = lines(a), nb = lines(b); if (na || nb) { st = (na && nb) ? 'ok' : 'part'; sum = T('rowSer', it.seriallar.rec && it.seriallar.rec.jami ? it.seriallar.rec.jami : 0, it.epizod.rec && it.epizod.rec.length ? it.epizod.rec.length : 0); } }
+        else if (id === 'futbol') { const c = first(id), rc = it.futbol.rec, ng = rc && rc.oyinlar ? rc.oyinlar.length : 0, nb = rc && rc.tugilgan_futbolchilar ? rc.tugilgan_futbolchilar.length : 0; if (lines(c)) { st = ng ? 'ok' : 'part'; sum = ng ? c.sub : T('fbCnt', 0) + ' \u00B7 ' + T('fbBorn', nb); } }
+        else if (id === 'oyinlar') { const c = first(id); if (lines(c)) { st = 'ok'; sum = c.sub; } }
+        else if (id === 'dunyo') { const c = first('dunyo'); if (lines(c)) { st = 'ok'; sum = c.sub; } else if (it.vk.rec) { st = 'part'; sum = T('rowNoYear'); } }
+        else if (id === 'moda' || id === 'ovqat') { const c = first(id); if (lines(c)) { st = 'ok'; sum = c.sub; } }
+        else if (id === 'salom') { const c = first('salom'); if (lines(c)) { st = 'part'; sum = c.sub; } }
+      }
+      res[id] = { id, name: nm(id), st, sum, cards };
+    });
+    return res;
+  }
+  setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('kk_lang', l); } catch (e) {} try { document.documentElement.lang = l; } catch (e) {} }
   parse() {
     const d = +this.state.d, m = +this.state.m, y = +this.state.y;
-    if (!d || !m || !y) return { err: 'Kun, oy va yilni kiriting.' };
+    if (!d || !m || !y) return { err: 'eEmpty' };
     const dt = new Date(Date.UTC(y, m - 1, d, 12));
-    if (y < 1900 || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return { err: 'Bunday sana mavjud emas.' };
+    if (y < 1900 || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return { err: 'eBad' };
     const n = new Date(); const today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), 12);
-    if (dt.getTime() > today) return { err: 'Sana kelajakda bo\'lishi mumkin emas.' };
+    if (dt.getTime() > today) return { err: 'eFut' };
     return { dt, d, m, y, today };
   }
   cache = {};
+  FBQ = { '1993': 1, '2004-03': 1 };
   SRCS = {
-    kalendar: ['Kalendar', y => 'data/kalendar_burj_muchal/kalendar_' + y + '.json', [1900, 2026], 'Hisoblangan: astronomy-engine (MIT), Umm al-Qura (hijridate)'],
-    obhavoUz: ['Ob-havo', y => 'data/obhavo_uzbekiston/obhavo_uzbekiston_' + y + '.json', [2000, 2025], 'NOAA GSOD (jamoat mulki)'],
-    obhavo: ['Ob-havo arxivi', y => 'data/obhavo_toshkent_samarqand/obhavo_' + y + '.json', [1980, 2020], 'NOAA GSOD (jamoat mulki)'],
-    osmon: ['Osmon (Samarqand)', y => 'data/osmon_musiqa/A_' + y + '.json', [2000, 2026], 'astronomy-engine (MIT), hisoblangan'],
-    musiqa: ['Musiqa', y => 'data/osmon_musiqa/A_' + y + '.json', [2000, 2026], 'Billboard Hot 100, faqat AQSh'],
-    kino: ['Kino (AQSh)', y => 'data/kino/kino_' + y + '.json', [2000, 2025], 'Box Office Mojo, faqat AQSh'],
-    seriallar: ['Seriallar', y => 'data/seriallar_tvmaze/seriallar_' + y + '.json', [2000, 2015], 'TVmaze (CC BY-SA 4.0), premyera kuni'],
-    futbol: ['Futbol', y => 'data/osmon_musiqa/B_futbol_' + y + '.json', [2000, 2026], 'martj42 (CC0), faqat xalqaro terma jamoalar']
+    kalendar: { r: [1900, 2026], urls: y => [{ url: 'data/kalendar_burj_muchal/kalendar_' + y + '.json' }] },
+    obhavoUz: { r: [2000, 2025], urls: (y, m) => [{ url: 'obhavo_uzbekiston_' + y + '__' + y + '-' + m + '.json' }], pick: (j, iso) => j.kunlar && j.kunlar[iso] },
+    obhavo: { r: [1980, 2020], urls: y => [{ url: 'data/obhavo_toshkent_samarqand/obhavo_' + y + '.json' }] },
+    osmon: { r: [2000, 2026], urls: y => [{ url: 'data/osmon_musiqa/A_' + y + '.json' }] },
+    musiqa: { r: [2000, 2026], urls: y => [{ url: 'data/osmon_musiqa/A_' + y + '.json' }] },
+    kino: { r: [2000, 2025], urls: y => [{ url: 'data/kino/kino_' + y + '.json' }] },
+    seriallar: { r: [2000, 2026], urls: (y, m) => [{ url: y >= 2015 ? 'seriallar_' + y + '__' + y + '-' + m + '.json' : 'data/seriallar_tvmaze/seriallar_' + y + '.json' }] },
+    epizod: { r: [1971, 2026], urls: (y, m) => [{ url: 'epizodlar_' + y + '-' + m + '.json' }] },
+    oyinlar: { r: [2000, 2026], urls: (y, m) => [{ url: y >= 2016 ? 'oyinlar_' + y + '__' + y + '-' + m + '.json' : 'data/oyinlar/oyinlar_' + y + '.json' }] },
+    futbol: { r: [1980, 2026], urls: (y, m) => { const u = []; if (y >= 1993 && y <= 2025) u.push({ url: 'data/futbol/qismlar/futbol_' + y + '__' + y + '-' + m + '.json', kind: 'qism' }); if (y <= 1993) u.push({ url: 'klub_' + y + '.json', kind: 'klub' }); if (y >= 2000) u.push({ url: 'data/osmon_musiqa/B_futbol_' + y + '.json', kind: 'intl' }); return u; } }
   };
   async loadFile(url) {
     if (!(url in this.cache)) this.cache[url] = fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
     return this.cache[url];
   }
   async loadAll(p) {
-    const pad = n => String(n).padStart(2, '0'), iso = p.y + '-' + pad(p.m) + '-' + pad(p.d), out = {};
+    const pad = n => String(n).padStart(2, '0'), mm = pad(p.m), iso = p.y + '-' + mm + '-' + pad(p.d), md = mm + '-' + pad(p.d), out = {};
     this.weather = null; this.setState({ items: null });
     await Promise.all(Object.keys(this.SRCS).map(async k => {
-      const [title, f, [a, b], src] = this.SRCS[k];
-      if (p.y < a || p.y > b) { out[k] = { title, src, st: 'range', a, b }; return; }
-      const j = await this.loadFile(f(p.y));
-      if (!j) { out[k] = { title, src, st: 'nofile' }; return; }
-      out[k] = { title, src, st: 'ok', rec: k === 'obhavoUz' ? (j.kunlar && j.kunlar[iso]) : j[iso] };
+      const s = this.SRCS[k];
+      if (p.y < s.r[0] || p.y > s.r[1]) { out[k] = { st: 'range', a: s.r[0], b: s.r[1] }; return; }
+      let got = null, any = false;
+      if (k === 'futbol') { const gm = [], bn = [], seen = {}; const ord = s.urls(p.y, mm).sort((a, b) => (a.kind === 'intl' ? 0 : 1) - (b.kind === 'intl' ? 0 : 1)); for (const u of ord) { const j = await this.loadFile(u.url); if (!j) continue; any = true; const rec = j[iso]; if (!rec) continue; const arr = Array.isArray(rec) ? rec : (rec.oyinlar || (rec.futbol && rec.futbol.oyinlar) || []); arr.forEach(z => { const key = z.uy + '|' + z.mehmon + '|' + z.hisob; if (!seen[key]) { seen[key] = 1; gm.push(z); } }); if (!Array.isArray(rec) && rec.tugilgan_futbolchilar && !bn.length) rec.tugilgan_futbolchilar.forEach(z => bn.push(z)); } out[k] = gm.length || bn.length ? { st: 'ok', rec: { oyinlar: gm, tugilgan_futbolchilar: bn } } : any ? { st: 'ok', rec: null } : { st: 'nofile' }; return; }
+      for (const u of s.urls(p.y, mm)) { const j = await this.loadFile(u.url); if (!j) continue; any = true; const rec = s.pick ? s.pick(j, iso) : j[iso]; if (rec && (!Array.isArray(rec) || rec.length)) { got = { rec, kind: u.kind }; break; } }
+      out[k] = got ? { st: 'ok', rec: got.rec, kind: got.kind } : any ? { st: 'ok', rec: null } : { st: 'nofile' };
     }));
-    const wj = await this.loadFile('data/moda_ovqat_tibbiyot_wikidata/moda_ovqat_tibbiyot_' + pad(p.m) + '.json');
-    out.wd = { st: wj ? 'ok' : 'nofile', rec: wj && wj.kunlar && wj.kunlar[pad(p.m) + '-' + pad(p.d)] };
+    const man = await this.loadFile('data/vikipediya_manifest.json'), vf = man && man[md], vj = vf ? await this.loadFile(vf) : null;
+    out.vk = { st: vj ? 'ok' : 'nofile', rec: vj && vj[md] };
+    const wj = await this.loadFile('data/moda_ovqat_tibbiyot_wikidata/moda_ovqat_tibbiyot_' + mm + '.json');
+    out.wd = { st: wj ? 'ok' : 'nofile', rec: wj && wj.kunlar && wj.kunlar[md] };
     this.weather = this.deriveWx(out);
     this.setState({ items: out, itemsFor: iso });
   }
-  money(n) { return '$' + Number(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' '); }
+  money(n) { return '$' + this.fmtN(n); }
   wdCard(title, o, src) {
     const b = (o && o["tug'ilganlar"]) || [], f = (o && o.tashkil_topganlar) || [];
-    const rank = x => (/ikki/.test(x.tasdiq) ? 1e6 : 0) + (x.sitelinks || 0), mk = (x, lbl) => ({ a: x.nomi + ' (' + x.yil + ')', b: String(x.kasb_yoki_industriya || '').split('|')[0] + ' · ' + (/ikki/.test(x.tasdiq) ? '2 manba' : '1 manba') });
-    const ls = b.slice().sort((x, y) => rank(y) - rank(x)).slice(0, 4).map(mk).concat(f.slice().sort((x, y) => rank(y) - rank(x)).slice(0, 2).map(x => ({ a: x.nomi + ' (' + x.yil + '-yil tashkil topgan)', b: String(x.kasb_yoki_industriya || '').split('|')[0] })));
-    return { title, sub: b.length + ' tug\'ilgan · ' + f.length + ' tashkil topgan', lines: ls, note: ls.length ? 'Faqat shu oy-kunda tug\'ilgan yoki tashkil topganlar, tarixiy voqea emas. Nomlar inglizcha, faqat mashhurlar. Ko\'rsatilgan: ' + ls.length + ' / ' + (b.length + f.length) + '.' : 'Bu oy-kun uchun yozuv yo\'q.', src };
+    const rank = x => (/ikki/.test(x.tasdiq) ? 1e6 : 0) + (x.sitelinks || 0), kasb = x => String(x.kasb_yoki_industriya || '').split('|')[0] + ' · ' + this.T(/ikki/.test(x.tasdiq) ? 'wdTwo' : 'wdOne');
+    const ls = b.slice().sort((x, y) => rank(y) - rank(x)).slice(0, 4).map(x => { const n = this.nm(x, 'nomi'); return { a: n.a + ' (' + x.yil + ')', n: n.n, b: kasb(x) }; }).concat(f.slice().sort((x, y) => rank(y) - rank(x)).slice(0, 2).map(x => { const n = this.nm(x, 'nomi'); return { a: n.a + ' (' + this.T('wdFounded', x.yil) + ')', n: n.n, b: String(x.kasb_yoki_industriya || '').split('|')[0] }; }));
+    return { title, sub: this.T('wdSub', b.length, f.length), lines: ls, note: ls.length ? this.T('wdNote', ls.length, b.length + f.length) : this.T('wdNone'), src };
   }
   buildCards() {
-    const it = this.state.items; if (!it) return [{ title: 'Yuklanmoqda…', sub: '', lines: [], note: '', src: '' }];
-    const cards = [], base = (k, sub, lines, note) => ({ title: it[k].title, sub, lines, note, src: it[k].src });
-    const ci = this.calInfo(), yr = +this.state.y;
-    if (it.kalendar.st !== 'ok' || !ci) cards.push({ title: 'Kalendar', sub: '', lines: [], note: 'Ma\'lumot yo\'q: kalendar 1900–2026 yillar uchun.', src: it.kalendar.src });
+    const it = this.state.items; if (!it) return [{ title: this.T('loading'), sub: '', lines: [], note: '', src: '' }];
+    const cards = [], T = (k, ...a) => this.T(k, ...a), yr = +this.state.y;
+    const st = (k, title, src, none) => { const x = it[k]; if (x.st === 'range') return cards.push({ title, sub: '', lines: [], note: T('xRange', x.a, x.b), src }), 1; if (x.st === 'nofile') return cards.push({ title, sub: '', lines: [], note: T('xFile'), src }), 1; if (!x.rec) return cards.push({ title, sub: '', lines: [], note: T(none || 'nodata'), src }), 1; return 0; };
+    const SRC = { cal: 'astronomy-engine (MIT), Umm al-Qura (hijridate) · 1900–2026', sky: 'astronomy-engine (MIT)', mus: 'Billboard Hot 100', film: 'Box Office Mojo', ser: 'TVmaze (CC BY-SA 4.0)', fb: 'martj42 (CC0), footballcsv (CC0), openfootball', game: 'steamdb', wp: 'Wikipedia (CC BY-SA 4.0)', wd: 'Wikidata (CC0)' };
+    const ci = this.calInfo();
+    if (it.kalendar.st !== 'ok' || !ci) cards.push({ title: T('cCal'), sub: '', lines: [], note: T('cCalNo'), src: SRC.cal });
     else {
       const r = ci.r, hj = r.hijriy;
-      cards.push({ title: 'Kalendar', sub: r.hafta_kuni + ', yilning ' + r.yil_kuni + '-kuni', lines: [
-        { a: 'Burj (tropik)', b: ci.burj + ' · ' + ci.eng }, { a: 'Xitoy muchali', b: r.muchal + ', ' + r.element + ', ' + r.yin_yang }, { a: 'Xitoy yili', b: r.xitoy_yili + ' (yangi yil ' + r.xitoy_yangi_yili + ')' },
-        { a: 'Hijriy sana', b: hj ? hj.matn_uz : 'berilmagan (1924 gacha)' }, { a: 'Oy fazasi', b: r.oy_fazasi + ', ' + r.oy_yoritilgan_foiz + '%' }, { a: 'Bayram', b: (r.bayramlar && r.bayramlar.length) ? r.bayramlar.join(', ') : (yr < 2000 ? '2000 gacha berilmagan' : 'yo\'q') }],
-        note: (ci.note ? ci.note + ' ' : '') + (hj ? 'Hijriy sana mahalliy oy kuzatuvidan ±1 kun farq qilishi mumkin.' : ''), src: it.kalendar.src + ' · qamrov 1900–2026' });
+      cards.push({ title: T('cCal'), sub: T('cSub', this.tr(this.WDN2, r.hafta_kuni), r.yil_kuni), lines: [
+        { a: T('lBurj'), n: '', b: this.zodText(ci) }, { a: T('lMuch'), n: '', b: this.tr(this.MUCH, r.muchal) + ', ' + this.tr(this.ELEM, r.element) + ', ' + this.tr(this.YY, r.yin_yang) }, { a: T('lCny'), n: '', b: T('cNy', r.xitoy_yili, r.xitoy_yangi_yili) },
+        { a: T('lHij'), n: '', b: hj ? this.hijText(hj) : T('cPre1924') }, { a: T('lMoon'), n: '', b: this.tr(this.FAZA, r.oy_fazasi) + ', ' + r.oy_yoritilgan_foiz + '%' }, { a: T('lHol'), n: '', b: (r.bayramlar && r.bayramlar.length) ? r.bayramlar.map(h => this.tr(this.HOL, h)).join(', ') : (yr < 2000 ? T('cPre2000') : T('cNone')) }],
+        note: (this.zodNote(ci) + ' ' + (hj ? T('cHij') : '')).trim(), src: SRC.cal });
     }
     const wp = this.weatherPick(it);
-    if (!wp.ok) cards.push({ title: 'Ob-havo', sub: this.state.city, lines: [], note: 'Ob-havo ma\'lumoti yo\'q. ' + wp.reason + ' Fon faqat osmon. Soatlik ob-havo yo\'q: soat faqat kun yoki tunni belgilaydi.', src: 'NOAA GSOD' });
+    if (!wp.ok) cards.push({ title: T('cWx'), sub: this.cityName(), lines: [], note: T('wNoData', wp.reason), src: 'NOAA GSOD' });
     else {
-      const f1 = v => v === null ? 'yozilmagan' : v;
-      const ls = [{ a: 'Stansiya', b: wp.station + ' · ' + wp.km + ' km' }, { a: 'Harorat', b: wp.min === null ? 'yozilmagan' : f1(wp.min) + ' … ' + f1(wp.max) + ' °C' }, { a: 'Yog\'in', b: wp.mm === null ? 'yozilmagan' : wp.mm + ' mm' }];
-      if (wp.wind !== null) ls.push({ a: 'Shamol', b: wp.wind + ' tugun' });
-      if (wp.events) ls.push({ a: 'Hodisalar', b: wp.events.length ? wp.events.join(', ') : 'qayd etilmagan' });
-      cards.push({ title: 'Ob-havo', sub: this.state.city, lines: ls, note: 'Ma\'lumot kun bo\'yicha, soatlik emas: soat faqat kun yoki tunni belgilaydi. Bulutlilik ma\'lumotda yo\'q. Fon: ' + (wp.events ? 'hodisalar bo\'yicha' : 'yog\'in > 0 bo\'lsa yomg\'ir, harorat ≤ 0 °C bo\'lsa qor deb') + ' chizilgan.', src: wp.src });
+      const un = T('wUnr'), ls = [{ a: T('wSt'), n: '', b: wp.station + ' · ' + wp.km + ' ' + T('kmU') }, { a: T('wT'), n: '', b: wp.min === null ? un : wp.min + ' … ' + wp.max + ' °C' }, { a: T('wR'), n: '', b: wp.mm === null ? un : wp.mm + ' ' + T('mmU') }];
+      if (wp.wind !== null) ls.push({ a: T('wW'), n: '', b: wp.wind + ' ' + T('kn') });
+      if (wp.events) ls.push({ a: T('wE'), n: '', b: wp.events.length ? wp.events.map(h => this.tr(this.HOD, h)).join(', ') : T('wNoEv') });
+      cards.push({ title: T('cWx'), sub: this.cityName(), lines: ls, note: T('wNote', T(wp.events ? 'wBgE' : 'wBgR')), src: wp.src });
     }
-    ['osmon', 'musiqa', 'kino', 'seriallar', 'futbol'].forEach(k => {
-      const x = it[k];
-      if (x.st === 'range') return cards.push(base(k, '', [], 'Ma\'lumot yo\'q: saytga ' + x.a + '–' + x.b + ' yillar ulangan.'));
-      if (x.st === 'nofile') return cards.push(base(k, '', [], 'Ma\'lumot yo\'q: bu yilning fayli saytga yuklanmagan.'));
-      const r = x.rec;
-      if (k === 'osmon') {
-        const o = r && r.osmon; if (!o) return cards.push(base(k, '', [], 'Ma\'lumot yo\'q.'));
-        const l = [{ a: 'Oy fazasi', b: o.oy_fazasi + ', ' + o.oy_yoritilgan_foiz + '%' }, { a: 'Quyosh chiqishi', b: o.quyosh_chiqishi || '—' }, { a: 'Quyosh botishi', b: o.quyosh_botishi || '—' }];
-        if (o.kun_uzunligi_daqiqa) l.push({ a: 'Kun uzunligi', b: Math.floor(o.kun_uzunligi_daqiqa / 60) + ' soat ' + (o.kun_uzunligi_daqiqa % 60) + ' daq' });
-        return cards.push(base(k, '', l, (o.hodisalar || []).join('. ')));
-      }
-      if (k === 'musiqa') { const m = r && r.musiqa; if (!m) return cards.push(base(k, '', [], 'Ma\'lumot yo\'q.')); return cards.push(base(k, 'hafta: ' + m.jadval_sanasi, m.top10.slice(0, 5).map(s => ({ a: s["o'rin"] + '. ' + s["qo'shiq"], b: s.ijrochi })), '')); }
-      if (k === 'kino') { const f = r && r.kino_amerika; if (!f || !f.length) return cards.push(base(k, '', [], 'Bu kun uchun ma\'lumot yo\'q.')); return cards.push(base(k, 'kunlik tushum', f.slice(0, 5).map(s => ({ a: s["o'rin"] + '. ' + s.film, b: this.money(s.kunlik_tushum_usd) })), '')); }
-      if (k === 'seriallar') { if (!r || !r.seriallar) return cards.push(base(k, '', [], 'Bu kuni premyera bo\'lgan serial topilmadi.')); return cards.push(base(k, r.jami + ' ta premyera', r.seriallar.slice(0, 5).map(z => ({ a: z.nomi, b: [z.kanal, z.til].filter(Boolean).join(' · ') })), 'Faqat premyera kuni, epizod emas.')); }
-      if (k === 'futbol') { const g = r && r.futbol && r.futbol.oyinlar; if (!g || !g.length) return cards.push(base(k, '', [], 'Bu kuni xalqaro terma jamoa o\'yini topilmadi.')); return cards.push(base(k, g.length + ' ta o\'yin', g.slice(0, 5).map(z => ({ a: z.uy + ' – ' + z.mehmon, b: z.hisob + ' · ' + z.turnir })), '')); }
-    });
-    const w = it.wd, WS = 'Wikidata (CC0)';
-    if (w.st !== 'ok' || !w.rec) [['Moda va go\'zallik'], ['Ovqat va taomlar'], ['Tibbiyot']].forEach(n => cards.push({ title: n[0], sub: '', lines: [], note: 'Ma\'lumot yo\'q.', src: WS }));
-    else { cards.push(this.wdCard('Moda va go\'zallik', w.rec.moda, WS)); cards.push(this.wdCard('Ovqat va taomlar', w.rec.ovqat, WS)); cards.push(this.wdCard('Tibbiyot', w.rec.tibbiyot, WS)); }
+    if (!st('osmon', T('cSky'), SRC.sky)) { const o = it.osmon.rec.osmon; if (!o) cards.push({ title: T('cSky'), sub: '', lines: [], note: T('nodata'), src: SRC.sky }); else { const l = [{ a: T('lMoon'), n: '', b: this.tr(this.FAZA, o.oy_fazasi) + ', ' + o.oy_yoritilgan_foiz + '%' }, { a: T('kSun'), n: '', b: o.quyosh_chiqishi || '—' }, { a: T('kSet'), n: '', b: o.quyosh_botishi || '—' }]; if (o.kun_uzunligi_daqiqa) l.push({ a: T('kLen'), n: '', b: T('kLenV', Math.floor(o.kun_uzunligi_daqiqa / 60), o.kun_uzunligi_daqiqa % 60) }); cards.push({ title: T('cSky'), sub: '', lines: l, note: (o.hodisalar || []).join('. '), src: SRC.sky }); } }
+    if (!st('musiqa', T('cMus'), SRC.mus)) { const m = it.musiqa.rec.musiqa; if (!m) cards.push({ title: T('cMus'), sub: '', lines: [], note: T('nodata'), src: SRC.mus }); else cards.push({ title: T('cMus'), sub: T('mWeek', m.jadval_sanasi), lines: m.top10.slice(0, 5).map(s => { const n = this.nm(s, "qo'shiq"); return { a: s["o'rin"] + '. ' + n.a, n: n.n, b: s.ijrochi }; }), note: '', src: SRC.mus }); }
+    if (!st('kino', T('cFilm'), SRC.film, 'fNo')) { const f = it.kino.rec.kino_amerika; if (!f || !f.length) cards.push({ title: T('cFilm'), sub: '', lines: [], note: T('fNo'), src: SRC.film }); else cards.push({ title: T('cFilm'), sub: T('fDaily'), lines: f.slice(0, 5).map(s => { const n = this.nm(s, 'film'); return { a: s["o'rin"] + '. ' + n.a, n: n.n, b: this.money(s.kunlik_tushum_usd) }; }), note: '', src: SRC.film }); }
+    if (!st('seriallar', T('cSer'), SRC.ser, 'sNo')) { const r = it.seriallar.rec; if (!r.seriallar) cards.push({ title: T('cSer'), sub: '', lines: [], note: T('sNo'), src: SRC.ser }); else cards.push({ title: T('cSer'), sub: T('sCnt', r.jami), lines: r.seriallar.slice(0, 5).map(z => { const n = this.nm(z, 'nomi'); return { a: n.a, n: n.n, b: [z.kanal, z.til].filter(Boolean).join(' · ') }; }), note: T('sNote'), src: SRC.ser }); }
+    if (!st('epizod', T('cEpi'), SRC.ser)) { const e = it.epizod.rec; if (!e || !e.length) cards.push({ title: T('cEpi'), sub: '', lines: [], note: T('nodata'), src: SRC.ser }); else cards.push({ title: T('cEpi'), sub: T('epiCnt', e.length), lines: e.slice(0, 5).map(z => { const n = this.nm(z, 'serial'); return { a: n.a + ' S' + z.fasl + 'E' + z.qism, n: n.n, b: [z.kanal, z.efir_vaqti].filter(Boolean).join(' · ') }; }), note: T('epiN'), src: SRC.ser }); }
+    if (!st('oyinlar', T('cGame'), SRC.game, 'gNo')) { const g = it.oyinlar.rec["o'yinlar"] || {}, ls = []; Object.keys(g).forEach(pk => (g[pk] || []).forEach(x => ls.push({ x, pk }))); if (!ls.length) cards.push({ title: T('cGame'), sub: '', lines: [], note: T('gNo'), src: SRC.game }); else cards.push({ title: T('cGame'), sub: T('gCnt', it.oyinlar.rec.jami || ls.length), lines: ls.slice(0, 5).map(q => { const n = this.nm(q.x, 'nomi'); return { a: n.a, n: n.n, b: q.pk === 'pc_steam' ? 'PC (Steam)' : (Array.isArray(q.x.platforma) ? q.x.platforma.join('/') : (q.x.platforma || T('gCon'))) }; }), note: T('gN'), src: SRC.game }); }
+    { const x = it.futbol, ttl = T('cFb'); if (x.st === 'range') cards.push({ title: ttl, sub: '', lines: [], note: T('xRange', x.a, x.b), src: SRC.fb }); else if (x.st === 'nofile') cards.push({ title: ttl, sub: '', lines: [], note: T('xFile'), src: SRC.fb }); else if (!x.rec) cards.push({ title: ttl, sub: '', lines: [], note: T('fbNo'), src: SRC.fb }); else {
+      const rec = x.rec, g = Array.isArray(rec) ? rec : (rec.oyinlar || (rec.futbol && rec.futbol.oyinlar) || []), born = (!Array.isArray(rec) && rec.tugilgan_futbolchilar) || [];
+      const ls = g.slice(0, 5).map(z => { const n = this.nm2(z); return { a: n.a, n: n.n, b: [z.hisob, z.musobaqa || z.turnir].filter(Boolean).join(' · ') }; });
+      born.slice(0, 3).forEach(z => { const n = this.nm({ nom_asl: String(z.ism).replace(/\s*\(\d+\)$/, ''), nom_uz: z.nom_uz, nom_ru: z.nom_ru, nom_en: z.nom_en }, 'nom_asl'); ls.push({ a: n.a, n: n.n, b: z.hozirgi_klub || '' }); });
+      cards.push({ title: ttl, sub: T('fbCnt', g.length), lines: ls, note: T('fbSrcN') + (born.length ? ' ' + T('fbBorn', born.length) : ''), src: SRC.fb }); } }
+    { const v = it.vk, ttl = T('cWorld'); if (v.st !== 'ok' || !v.rec) cards.push({ title: ttl, sub: '', lines: [], note: T('nodata'), src: SRC.wp }); else {
+      const r = v.rec, take = (a, lbl) => (a || []).filter(q => q.yil === yr).slice(0, 3).map(q => ({ a: q.yil + ': ' + q.matn, n: '', b: T(lbl) })), ls = take(r.hodisalar, 'vEv').concat(take(r["tug'ilganlar"], 'vBorn'), take(r.vafot_etganlar, 'vDied'));
+      cards.push({ title: ttl, sub: ls.length ? T('vSub', yr) : '', lines: ls, note: ls.length ? T('vNote') : T('vNoYear', (r.hodisalar || []).length, (r["tug'ilganlar"] || []).length, (r.vafot_etganlar || []).length), src: SRC.wp }); } }
+    const w = it.wd;
+    [['cMod', 'moda'], ['cFood', 'ovqat'], ['cMed', 'tibbiyot']].forEach(([k, f]) => { if (w.st !== 'ok' || !w.rec) cards.push({ title: T(k), sub: '', lines: [], note: T('nodata'), src: SRC.wd }); else cards.push(this.wdCard(T(k), w.rec[f], SRC.wd)); });
     return cards;
   }
   submit = (e) => {
@@ -520,7 +676,7 @@ void main(){
     const p = this.parse();
     if (p.err) { this.setState({ error: p.err, shown: false }); return; }
     try { localStorage.setItem('kk_birth', JSON.stringify({ d: this.state.d, m: this.state.m, y: this.state.y, t: this.state.t, city: this.state.city })); } catch (x) {}
-    this.setState({ error: '', shown: true }, () => setTimeout(() => { if (this.res) window.scrollTo({ top: this.res.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); }, 50));
+    this.setState({ error: '', shown: true, view: null }, () => setTimeout(() => { if (this.res) window.scrollTo({ top: this.res.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' }); }, 50));
   };
   rad(x) { return x * Math.PI / 180; }
   newMoonJD(k) {
@@ -566,36 +722,54 @@ void main(){
     const ms = []; for (let a = 12; a <= 96; a += 12) ms.push({ k: a, t: Date.UTC(p.y + a, p.m - 1, p.d, 12) });
     const fut = ms.filter(x => x.t >= p.today), past = ms.filter(x => x.t < p.today);
     const sel = past.slice(-1).concat(fut.slice(0, 2));
-    const season = [11,0,1].includes(p.m - 1) ? 'Qish' : [2,3,4].includes(p.m - 1) ? 'Bahor' : [5,6,7].includes(p.m - 1) ? 'Yoz' : 'Kuz';
+    const dm = new Date(nb);
     return {
-      placeTime: this.state.city + (this.state.t ? ' · soat ' + this.state.t + (this.sunAlt == null ? '' : this.sunAlt > 6 ? ' · kunduz' : this.sunAlt > -6 ? ' · shafaq' : ' · tun') : ''),
-      weekday: this.WD[p.dt.getUTCDay()], dateText: p.d + '-' + this.MON[p.m - 1].toLowerCase() + ' ' + p.y,
-      daysLived: lived.toLocaleString('ru-RU').replace(/\u00a0/g, ' '), ageText: age + ' yosh',
-      nextText: left === 0 ? 'Bugun!' : left + ' kun', nextSub: turning + ' yoshga to\'lasiz · ' + this.fmt(nb),
-      zodiac: ci ? ci.burj : (this.state.items ? 'ma\'lumot yo\'q' : 'yuklanmoqda…'), season: ci ? ('Muchal: ' + ci.r.muchal + ' · ' + ci.r.element + ', ' + ci.r.yin_yang) : '',
-      moonName: ci ? ci.r.oy_fazasi : nm[i], moonAge: ci ? ci.r.oy_yoshi_kun : ma.toFixed(1), moonLit: ci ? ci.r.oy_yoritilgan_foiz : lit, moonPos: ((ci ? ci.r.oy_yoshi_kun : ma) / P * 100).toFixed(1) + '%',
-      milestones: sel.map(x => ({ label: x.k + ' yosh · muchal', when: this.fmt(x.t) + (x.t < p.today ? ' · o\'tdi' : x.t === p.today ? ' · bugun' : ' · ' + Math.round((x.t - p.today) / DAY) + ' kun qoldi') }))
+      placeTime: this.cityName() + (this.state.t ? ' · ' + this.T('tAt', this.state.t) + (this.sunAlt == null ? '' : ' · ' + this.T(this.sunAlt > 6 ? 'dDay' : this.sunAlt > -6 ? 'dTw' : 'dNight')) : ''),
+      weekday: this.WDN[this.state.lang][p.dt.getUTCDay()], dateText: this.dateStr(p.d, p.m, p.y),
+      daysLived: this.fmtN(lived), ageText: this.yrs(age),
+      nextText: left === 0 ? this.T('today') : this.T('dayN', left), nextSub: this.T('turn', turning, this.dateStr(dm.getUTCDate(), dm.getUTCMonth() + 1, dm.getUTCFullYear())),
+      zodiac: ci ? this.zodText(ci) : (this.state.items ? this.T('nodataS') : this.T('loading')), season: ci ? this.muchText(ci.r) : '',
+      moonName: ci ? this.tr(this.FAZA, ci.r.oy_fazasi) : nm[i], moonLine: this.T('moonLine', ci ? ci.r.oy_yoshi_kun : ma.toFixed(1), ci ? ci.r.oy_yoritilgan_foiz : lit), moonPos: ((ci ? ci.r.oy_yoshi_kun : ma) / P * 100).toFixed(1) + '%',
+      milestones: sel.map(x => { const xd = new Date(x.t); return { label: this.state.lang === 'ru' ? x.k + ' ' + this.ruY(x.k) + ' · год вашего животного' : this.T('msL', x.k), when: this.dateStr(xd.getUTCDate(), xd.getUTCMonth() + 1, xd.getUTCFullYear()) + (x.t < p.today ? this.T('msPast') : x.t === p.today ? this.T('msNow') : this.T('msLeft', Math.round((x.t - p.today) / DAY))) }; })
     };
+  }
+  viewVals(r, T) {
+    const s = this.state, lock = this.props.lockPaid === true, li = this.li();
+    if (!r) return { stats: [], rows: [], inList: true, inDetail: false, isWx: false, isKal: false, detailCards: [], detailName: '', back: () => {}, wxh: {} };
+    const p = this.parse(), M = this.catModel(), sn = this.seasonInfo(p.y, p.m, p.d), leap = (p.y % 4 === 0 && p.y % 100 !== 0) || p.y % 400 === 0;
+    const yd = Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(p.y, 0, 0)) / 864e5), ci = this.calInfo();
+    const fs = v => String(v).length > 9 ? '26px' : '44px';
+    const stats = [{ l: T('lived'), v: r.daysLived, s: r.ageText, fs: '44px' }, { l: T('zodiac'), v: r.zodiac, s: r.season, fs: fs(r.zodiac) }, { l: T('yDay'), v: String(yd), s: T(leap ? 'yLeap' : 'yNorm'), fs: '44px' }, sn ? { l: T('sDay', T(sn.k)), v: String(sn.n), s: T('sStart', sn.start), fs: '44px' } : { l: T('sDay', ''), v: T('nodataS'), s: '', fs: '26px' }];
+    const stCol = { ok: '#bfe3b4', part: '#f6e08a', none: '#d8d1c0', '': '#d8d1c0' }, stTx = { ok: T('stOk'), part: T('stPart'), none: T('stNone'), '': '\u2026' };
+    const rows = this.ORDER.map(id => { const m = M[id], nr = this.TOIFA_NARX[id], free = nr.bepul; return { name: m.name, sum: m.sum, status: stTx[m.st], sbg: stCol[m.st], price: free ? T('free') : T('paid') + (nr.narx ? ' · ' + nr.narx : ''), pbg: free ? '#bfe3b4' : 'transparent', pfg: free ? '#1c1a17' : 'var(--ink)', lock: lock && !free, lockT: T('lockedTag'), open: () => { this.setState({ view: id }); this.scrollRes(); } }; });
+    const dv = s.view && M[s.view] ? M[s.view] : null, wp = this.state.items ? this.weatherPick(this.state.items) : null, w = this.weather;
+    let wxh = {}; if (dv && dv.id === 'obhavo') { if (wp && wp.ok) { const tm = wp.mean !== null ? wp.mean : null, big = this.tempFmt(tm); wxh = { icon: this.wxIcon(w), temp: big === null ? '\u2014' : big, word: tm === null ? '' : tm <= 0 ? T('cold') : tm >= 25 ? T('hot') : '', sub: T('wxHeroSub', wp.station + ' \u00B7 ' + wp.km + ' ' + T('kmU'), wp.mm === null ? T('wUnr') : wp.mm + ' ' + T('mmU')) }; } else wxh = { icon: '', temp: '\u2014', word: '', sub: wp ? wp.reason : '' }; }
+    const ndv = dv ? this.CATS.find(c => c.id === dv.id) : null;
+    return { stats, rows, inList: !dv, inDetail: !!dv, isWx: !!dv && dv.id === 'obhavo', isKal: !!dv && dv.id === 'kal', detailCards: dv ? dv.cards : [], detailName: dv ? dv.name : '', detailStatus: dv ? stTx[dv.st] : '', detailSbg: dv ? stCol[dv.st] : '', detailPrice: dv ? (this.TOIFA_NARX[dv.id].bepul ? T('free') : T('paid')) : '', detailLock: lock && dv && !this.TOIFA_NARX[dv.id].bepul, wxh, back: () => { this.setState({ view: null }); this.scrollRes(); } };
   }
   renderVals() {
     const s = this.state, r = this.result();
     if (r) { const p = this.parse(); const iso = p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); if (this.loadingFor !== iso + s.city) { this.loadingFor = iso + s.city; setTimeout(() => this.loadAll(p), 0); } }
-    const col = { 'To\'liq': '#bfe3b4', 'Deyarli to\'liq': '#d6e8a8', 'Qisman': '#f6e08a', 'Kam': '#f6c79a', 'Manba yo\'q': '#d8d1c0' };
-    const cats = this.CATS.filter(c => s.group === 'Hammasi' || c[1] === s.group).map(c => ({
-      name: c[0], tag: c[2], tagBg: col[c[2]], note: c[5], pct: Math.round(c[3] / c[4] * 100) + '%',
-      cover: c[7] ? c[7] : c[3] ? c[3].toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' / ' + c[4].toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' kun' : 'ma\'lumot yo\'q', src: c[6]
+    const col = ['#bfe3b4', '#d6e8a8', '#f6e08a', '#f6c79a', '#d8d1c0'], li = this.li(), T = (k, ...a) => this.T(k, ...a);
+    const cats = this.CATS.filter(c => s.group === 'all' || c.g === s.group).map(c => ({
+      name: c.name[li], tag: T('tg' + c.tag), tagBg: col[c.tag], note: c.note[li], pct: Math.round(c.c / c.n * 100) + '%',
+      cover: c.cm ? T('covM', c.cm) : c.c ? T('covD', this.fmtN(c.c), this.fmtN(c.n)) : T('covN'), src: c.src
     }));
-    const groups = ['Hammasi', 'Erkaklar', 'Ayollar'].map(g => ({ name: g === 'Hammasi' ? 'Hammasi (15)' : g, bg: s.group === g ? 'var(--acc)' : 'transparent', fg: s.group === g ? 'var(--accText)' : 'var(--ink)', pick: () => this.setState({ group: g }) }));
+    const groups = [['all', 'gAll'], ['men', 'gMen'], ['women', 'gWomen']].map(([g, k]) => ({ name: T(k), bg: s.group === g ? 'var(--acc)' : 'transparent', fg: s.group === g ? 'var(--accText)' : 'var(--ink)', pick: () => this.setState({ group: g }) }));
+    const tx = {}; Object.keys(this.L).forEach(k => { tx[k] = this.L[k][li]; }); Object.keys(this.LX).forEach(k => { tx[k] = this.LX[k][li]; });
+    const monthOpts = [{ v: '', t: T('choose') }].concat(this.MONN[s.lang].map((n, i) => ({ v: String(i + 1), t: n }))), cityOpts = Object.keys(this.CITIES).map(c => ({ v: c, t: this.cityName(c) }));
+    const langs = this.LANGS.map(l => ({ code: l.toUpperCase(), bg: s.lang === l ? 'var(--acc)' : 'transparent', fg: s.lang === l ? 'var(--accText)' : 'var(--ink)', pick: () => this.setLang(l) }));
     const th = this.theme();
     return {
+      tx, monthOpts, cityOpts, langs,
       cvRef: el => { this.cv = el; }, glRef: el => { this.glc = el; },
       rootStyle: { maxWidth: '960px', margin: '0 auto', padding: '0 20px 60px', position: 'relative', zIndex: 1, textShadow: '0 1px 14px rgba(0,0,0,.5)', '--bg': th.bg, '--card': th.card, '--ink': th.ink, '--acc': th.acc, '--acc2': th.acc2, '--accText': th.accText, '--line': 'rgba(241,233,216,.3)', '--mut': 'rgba(241,233,216,.62)', '--sec': 'rgba(241,233,216,.82)', '--dash': 'rgba(241,233,216,.2)', '--track': 'rgba(241,233,216,.16)', '--input': 'rgba(8,12,28,.55)' },
       t: s.t, city: s.city, setT: e => this.setState({ t: e.target.value }), setC: e => this.setState({ city: e.target.value }),
-      d: s.d, m: s.m, y: s.y, error: s.error, hasError: !!s.error, hasResult: !!r, r: r || { milestones: [] }, cats, groups, cards: r ? this.buildCards() : [],
+      d: s.d, m: s.m, y: s.y, error: s.error ? T(s.error) : '', hasError: !!s.error, hasResult: !!r, showCatalog: !r, anyLock: this.props.lockPaid === true, r: r || { milestones: [] }, cats, groups, ...this.viewVals(r, T),
       setD: e => this.setState({ d: e.target.value }), setM: e => this.setState({ m: e.target.value }), setY: e => this.setState({ y: e.target.value }),
-      submit: this.submit, resRef: el => { this.res = el; }, shareLabel: s.copied ? 'Nusxa olindi ✓' : '↗ Do\'stga yuborish',
+      submit: this.submit, resRef: el => { this.res = el; }, shareLabel: s.copied ? T('copiedL') : T('share'),
       share: () => {
-        const txt = r ? r.dateText + ' kuni tug\'ilganman. ' + r.daysLived + ' kun yashadim. Seniki-chi? Kun Kaliti' : 'Kun Kaliti';
+        const txt = r ? T('shareTxt', r.dateText, r.daysLived) : 'Kun Kaliti';
         const url = location.href;
         if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
         else { try { navigator.clipboard.writeText(txt + ' ' + url); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2000); }
