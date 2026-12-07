@@ -53,3 +53,21 @@ Har bir ish bajarilishi bilan darhol GitHub'ga va Notion'ga yuklanadi (kod, hiso
 ## Dizayn manba kodi GitHub'da (2026-12-07 snapshot)
 dizayn/claude_design_loyiha/: Kun-Kaliti.dc.html (asosiy sayt dizayni), Kun-Kaliti-Wireframes.dc.html, Messenger-Wireframes.dc.html, astronomy.browser.min.js (astronomy-engine, MIT), pasted-1796588123135-0.png (mijozning yuborgan eskizi), github.md, thumbnail.webp.
 Bu snapshot dizayn vositasi ishlayotgan paytda olindi; dizayn oxirgi o'zgarishlardan keyin yana yangilanadi. Claude Design 14-dekabrda yopilgani uchun bu nusxa asosiy zaxira.
+
+## Ulash va til: bajarilgan ish (2026-12-07, dizayn vositasi natijasi)
+Dizayn vositasi (Claude Design) bajardi; quyida uning o'z hisoboti, mustaqil tekshirilmagan qismlari alohida belgilangan.
+
+Ulandi: ob-havo 2000-2025 (oylik qismlar), seriallar va Koreya epizodlari, o'yinlar, Vikipediya "Shu kuni", klub futboli 1980 - 1993 iyun, futbol qismlari 1993-2025 (396 fayl, 33 yil x 12 oy, ro'yxat bo'yicha to'liq, 8 chaqiriqda ko'chirildi). Futbol kartasi terma jamoa, klub o'yinlari va shu kuni tug'ilgan futbolchilarni bitta ro'yxatga yig'adi, takrorlar chiqarib tashlanadi.
+Til: UZ/RU/EN tugmalari sarlavhada, tanlov qurilmada saqlanadi. Interfeys, oy, hafta kuni, burj, muchal, hijriy oy, bayramlar, toifa tavsiflari tarjima qilingan. Qo'shiq, film, serial, o'yin, klub, futbolchi nomlari doim asl holida; mahalliy nom (nom_uz/nom_ru/nom_en) faqat ma'lumotda bo'lsa chiqadi, aks holda "tarjima mavjud emas". Hozir fayllarda mahalliy nom yo'q, belgi hamma joyda ko'rinadi.
+Tozalash: tmp fayllar va takroriy qismlar o'chirildi, hisobotlar data/ ichiga ko'chirildi. Ildizda ~1100 ta ma'lumot fayli qoldi (sayt shu joydan o'qiydi; ko'chirish vaqt limitiga urilishi sababli qoldirildi).
+
+Tekshiruvdan o'tdi (dizayn vositasi yozdi): 16.05.1997 02:00 Toshkent natijasi UZ/RU/EN da (quyosh -25, Savr/Telets/Taurus); 6 ta burj holati (2026-03-20 12:00 Hut, 21:00 Hamal; 2020-03-20 07:00 Hut, 10:00 Hamal; soatsiz "Hut yoki Hamal"); Nukus 20.06.2010 (stansiya 1 km); klub futboli 1990 = 52 o'yin; 375 px da gorizontal siljish yo'q; undefined/NaN yo'q. Futbol kartasi: 16.05.1997 = 7 o'yin va tug'ilgan futbolchilar; 15.03.2004 = 2 o'yin va 19 futbolchi.
+Topilib tuzatildi: terma jamoa turnir nomi "undefined" chiqardi; o'yinlar kartasi bo'sh kunda noto'g'ri xabar berardi.
+
+Ochiq qolgan:
+- Rus va ingliz toifa tavsiflarini dizayn vositasi o'zi yozgan; ona tilida so'zlashuvchi o'qib chiqishi kerak.
+- Ob-havo hodisalari so'zlari (yomg'ir, qor, tuman, momaqaldiroq, do'l) tarjimasi dizayn vositasida; bu nom emas, interfeys matni deb belgilangan.
+- Aniq stansiya yo'q holati sinalmagan (hozirgi shaharlarning hammasi 120 km ichida stansiyaga ega).
+- Mustaqil verifikator tekshiruvi tugamagan edi.
+- Mahalliy nomlar (Wikidata/Vikipediya) hali yig'ilmagan.
+- Mijoz fon variantini (A/B/C/D) tanlashi kutilmoqda.
