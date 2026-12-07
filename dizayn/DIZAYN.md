@@ -49,3 +49,7 @@ Hozirgi holat: ma'lumot fayllarida asosan asl nomlar (asosan inglizcha/lotin); V
 
 ## Yuklash qoidasi (mijoz talabi)
 Har bir ish bajarilishi bilan darhol GitHub'ga va Notion'ga yuklanadi (kod, hisobot, o'zgarishlar), oxirigacha kutilmaydi.
+
+## Dizayn manba kodi GitHub'da (2026-12-07 snapshot)
+dizayn/claude_design_loyiha/: Kun-Kaliti.dc.html (asosiy sayt dizayni), Kun-Kaliti-Wireframes.dc.html, Messenger-Wireframes.dc.html, astronomy.browser.min.js (astronomy-engine, MIT), pasted-1796588123135-0.png (mijozning yuborgan eskizi), github.md, thumbnail.webp.
+Bu snapshot dizayn vositasi ishlayotgan paytda olindi; dizayn oxirgi o'zgarishlardan keyin yana yangilanadi. Claude Design 14-dekabrda yopilgani uchun bu nusxa asosiy zaxira.
