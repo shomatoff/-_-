@@ -57,7 +57,7 @@ function toJulianDay(y, mo, d) {
 }
 function sunTimes(dt, lat, lon) {
   // Quyosh chiqishi/botishi hisobi (SunCalc kutubxonasining ochiq, keng tarqalgan algoritmi asosida;
-  // 3 ta ma'lum manzil/sana bo'yicha (Nyu-York 2024 yoz kunturishi, London 2024 qish kunturishi, Sidней 2024-12-21)
+  // 3 ta ma'lum manzil/sana bo'yicha (Nyu-York 2024 yoz kunturishi, London 2024 qish kunturishi, Sidney 2024-12-21)
   // haqiqiy astronomik jadvallar bilan ±1 daqiqa aniqlikda tekshirilgan).
   const rad = Math.PI / 180, PI2 = Math.PI * 2, J2000 = 2451545, J0 = 0.0009;
   const d = toJulianDay(dt.y, dt.mo, dt.d) - J2000;
