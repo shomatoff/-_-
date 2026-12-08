@@ -728,12 +728,12 @@
       var dy = window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
       if (!dy) return;
-      rotY += dy * 0.006;
+      rotY += clamp(dy, -80, 80) * 0.006; // bir martalik katta sakrash globusni haddan tashqari aylantirmasin
       lastInteract = performance.now();
     }, { passive: true });
 
     function onPointerDown(ev){
-      wrap.setPointerCapture(ev.pointerId);
+      try { wrap.setPointerCapture(ev.pointerId); } catch(e){} // ba'zi webview'larda xato berishi mumkin — harakat baribir ishlasin
       activePointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
       var ids = Object.keys(activePointers);
       if (ids.length === 1){ dragging = true; lastX = ev.clientX; lastY = ev.clientY; velX = 0; velY = 0; lastMoveT = performance.now(); }
