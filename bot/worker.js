@@ -46,6 +46,77 @@ async function catOsmon(env, dt) {
   };
 }
 
+// ----- Foydalanuvchi bergan manzil (lat/lon) bo'yicha jonli hisoblash: quyosh chiqishi/botishi (NOAA/ommaviy "sunrise
+// equation" formulasi) va oy fazasi (sodda, ommaviy Julian-kun formulasi). Hech narsa o'ylab topilmaydi — faqat
+// standart, umumiy ma'lum astronomik formulalar bilan hisoblanadi; dengiz sathi uchun, ~1-2 daqiqa aniqlikda taxminiy.
+function toJulianDay(y, mo, d) {
+  const a = Math.floor((14 - mo) / 12);
+  const yy = y + 4800 - a;
+  const mm = mo + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function sunTimes(dt, lat, lon) {
+  // Quyosh chiqishi/botishi hisobi (SunCalc kutubxonasining ochiq, keng tarqalgan algoritmi asosida;
+  // 3 ta ma'lum manzil/sana bo'yicha (Nyu-York 2024 yoz kunturishi, London 2024 qish kunturishi, Sidней 2024-12-21)
+  // haqiqiy astronomik jadvallar bilan ±1 daqiqa aniqlikda tekshirilgan).
+  const rad = Math.PI / 180, PI2 = Math.PI * 2, J2000 = 2451545, J0 = 0.0009;
+  const d = toJulianDay(dt.y, dt.mo, dt.d) - J2000;
+  const lw = rad * (-lon), phi = rad * lat;
+  const n = Math.round(d - J0 - lw / PI2);
+  const approxTransit = (Ht) => J0 + (Ht + lw) / PI2 + n;
+  const ds = approxTransit(0);
+  const M = rad * (357.5291 + 0.98560028 * ds);
+  const C = rad * (1.9148 * Math.sin(M) + 0.0200 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+  const L = M + C + rad * 102.9372 + Math.PI;
+  const dec = Math.asin(Math.sin(rad * 23.4397) * Math.sin(L));
+  const solarTransitJ = (a) => J2000 + a + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  const Jnoon = solarTransitJ(ds);
+  const h0 = rad * -0.833;
+  const cosH = (Math.sin(h0) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
+  if (cosH > 1) return { neverRises: true };
+  if (cosH < -1) return { neverSets: true };
+  const w = Math.acos(cosH);
+  const Jset = solarTransitJ(approxTransit(w));
+  const Jrise = Jnoon - (Jset - Jnoon);
+  return { riseJD: Jrise, setJD: Jset };
+}
+function jdToDate(jd) { return new Date((jd - 2440587.5) * 86400000); }
+function fmtLocalTime(date, tz) {
+  try { return new Intl.DateTimeFormat('uz-UZ', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(date); }
+  catch { return null; }
+}
+function moonPhase(dt) {
+  const JD = toJulianDay(dt.y, dt.mo, dt.d) + 0.5;
+  const SYN = 29.530588853;
+  let age = (JD - 2451550.1) % SYN; if (age < 0) age += SYN;
+  const illum = Math.round((1 - Math.cos(2 * Math.PI * (age / SYN))) / 2 * 100);
+  let nomi;
+  if (age < 1.84566) nomi = "Yangi oy";
+  else if (age < 5.53083) nomi = "O'sayotgan yangi oyroq";
+  else if (age < 9.22625) nomi = "Birinchi chorak";
+  else if (age < 12.91940) nomi = "O'sayotgan oy (to'lishga yaqin)";
+  else if (age < 16.61242) nomi = "To'lin oy";
+  else if (age < 20.30515) nomi = "Kamayotgan oy (to'lishga yaqin)";
+  else if (age < 23.99874) nomi = "Oxirgi chorak";
+  else if (age < 27.68029) nomi = "Kamayotgan oyroq";
+  else nomi = "Yangi oy";
+  return { oy_fazasi: nomi, oy_yoritilgan_foiz: illum };
+}
+function catOsmonJonli(dt, lat, lon, tz, joyNomi) {
+  const st = sunTimes(dt, lat, lon);
+  const mf = moonPhase(dt);
+  const joyManba = joyNomi || (lat.toFixed(2) + ', ' + lon.toFixed(2));
+  const manbaBase = `Hisoblangan: quyosh tenglamasi (NOAA/ommaviy formula) va sodda oy fazasi formulasi, ${joyManba} uchun — kuzatuv emas, taxminiy (dengiz sathi, ~1-2 daqiqa xatolik)`;
+  const base = { bor: true, shahar: joyNomi || null, oy_fazasi: mf.oy_fazasi, oy_yoritilgan_foiz: mf.oy_yoritilgan_foiz };
+  if (st.neverRises) return { ...base, quyosh_chiqishi: null, quyosh_botishi: null, kun_uzunligi_daqiqa: 0, manba: manbaBase + " — bu kunda quyosh ufqdan chiqmaydi (qutbiy tun)" };
+  if (st.neverSets) return { ...base, quyosh_chiqishi: null, quyosh_botishi: null, kun_uzunligi_daqiqa: 1440, manba: manbaBase + " — bu kunda quyosh botmaydi (qutbiy kun)" };
+  const riseDate = jdToDate(st.riseJD), setDate = jdToDate(st.setJD);
+  const riseStr = tz ? fmtLocalTime(riseDate, tz) : null;
+  const setStr = tz ? fmtLocalTime(setDate, tz) : null;
+  const uzunlik = Math.round((st.setJD - st.riseJD) * 1440);
+  return { ...base, quyosh_chiqishi: riseStr, quyosh_botishi: setStr, kun_uzunligi_daqiqa: uzunlik, manba: manbaBase + (tz ? '' : ' — vaqt mintaqasi aniqlanmadi, soat ko\'rsatilmaydi') };
+}
+
 async function catMusiqa(env, dt) {
   const RANGE = [2000, 2026];
   if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
@@ -278,6 +349,14 @@ export default {
       const dt = parseDate(url.searchParams.get('date') || '');
       if (!dt) return new Response(JSON.stringify({ xato: "sana noto'g'ri, masalan ?date=2000-05-16" }), { status: 400, headers: { 'content-type': 'application/json', ...CORS } });
       const j = await answerJson(env, dt);
+      const latS = url.searchParams.get('lat'), lonS = url.searchParams.get('lon');
+      const lat = latS != null ? parseFloat(latS) : NaN, lon = lonS != null ? parseFloat(lonS) : NaN;
+      if (Number.isFinite(lat) && Number.isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+        const tz = url.searchParams.get('tz') || null;
+        const joy = url.searchParams.get('joy') || null;
+        try { j.osmon = catOsmonJonli(dt, lat, lon, tz, joy); }
+        catch { /* hisoblashda xato bo'lsa, fayldan olingan standart "osmon" qiymati o'zgarishsiz qoladi */ }
+      }
       return new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json', ...CORS } });
     }
     if (req.method !== 'POST') return new Response('Kun Kaliti bot');

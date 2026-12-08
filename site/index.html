@@ -24,15 +24,29 @@
     color:var(--fg); font-family:'Manrope',system-ui,sans-serif; min-height:100vh;
     padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   }
-  /* tungi osmon foni: harakatlanadigan yulduzlar, dekorativ — kuzatuv emas */
+  /* tungi osmon foni: real yulduzli koinot — rangli yulduzlar, Somon yo'li, otilayotgan yulduzlar. Dekorativ — kuzatuv emas */
   #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  #sky .mw{position:absolute;width:170%;height:46vh;left:-35%;top:-6%;transform:rotate(-21deg);
+    background:linear-gradient(90deg,transparent,rgba(196,205,255,.045) 18%,rgba(226,214,255,.09) 48%,rgba(196,205,255,.05) 78%,transparent);
+    filter:blur(3px);mix-blend-mode:screen}
   #sky .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle linear infinite}
-  #sky .drift{position:absolute;border-radius:50%;filter:blur(60px);animation:drift ease-in-out infinite}
+  #sky .star.glow{box-shadow:0 0 4px 1px currentColor}
+  #sky .drift{position:absolute;border-radius:50%;filter:blur(60px);animation:drift ease-in-out infinite;mix-blend-mode:screen}
+  #sky .shoot{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1.5px rgba(255,255,255,.85);opacity:0;animation:shootmove ease-in infinite}
+  #sky .shoot::before{content:'';position:absolute;top:50%;right:-1px;width:92px;height:1px;transform-origin:right center;transform:rotate(148deg) translateY(-50%);background:linear-gradient(90deg,rgba(255,255,255,.85),transparent)}
   @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:1}}
   @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(24px,-18px)}100%{transform:translate(0,0)}}
+  @keyframes shootmove{
+    0%{opacity:0;transform:translate(0,0)}
+    2%{opacity:1}
+    7%{opacity:1;transform:translate(-120px,74px)}
+    9%{opacity:0;transform:translate(-148px,91px)}
+    100%{opacity:0;transform:translate(-148px,91px)}
+  }
   @media (prefers-reduced-motion:reduce){
     #sky .star{animation:none;opacity:.6}
     #sky .drift{animation:none}
+    #sky .shoot{display:none}
   }
   a{color:var(--acc)}
   .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 64px max(16px,env(safe-area-inset-right,0px))}
@@ -48,10 +62,16 @@
   .hero .fine{color:var(--mut);font-size:13.5px}
 
   form{margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel-strong);border:1.5px solid var(--line);border-radius:16px;padding:14px}
-  input[type=date]{
+  input[type=date], input[type=time], input.txt{
     flex:1 1 200px; min-width:0; background:rgba(255,255,255,.06); border:1.5px solid var(--line); border-radius:10px;
     color:var(--fg); font-family:inherit; font-size:16px; padding:12px 14px; min-height:48px; color-scheme:dark;
   }
+  input[type=time]{flex:0 1 112px}
+  input.txt{flex:2 1 200px}
+  input.txt::placeholder{color:var(--mut)}
+  .geonote{width:100%;font-size:13px;color:var(--mut);margin-top:-6px}
+  .geonote.err{color:#ffb4a8}
+  .birthmeta{font-size:13px;color:var(--mut);margin-top:2px}
   button.go{
     min-height:48px; padding:0 22px; border-radius:10px; border:1.5px solid var(--acc); background:var(--acc); color:#1a1226;
     font-weight:700; font-size:15px; cursor:pointer; flex:none;
@@ -92,10 +112,10 @@
   /* Haqiqiy, aylantiriladigan va yaqinlashtiriladigan globus (modal) */
   .gmodal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px));background:rgba(4,6,16,.72);backdrop-filter:blur(6px)}
   .gmodal.show{display:flex}
-  .gbox{position:relative;width:min(92vw,360px);background:var(--panel-strong);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .gbox{position:relative;width:min(96vw,640px);height:min(94vh,860px);background:var(--panel-strong);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .gbox h3{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:20px;align-self:flex-start}
-  .gclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .gcanvaswrap{width:260px;height:260px;max-width:100%;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle at 34% 30%,#1c3a68,#060d22 75%)}
+  .gclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .gcanvaswrap{width:min(78vw,78vh,500px);height:min(78vw,78vh,500px);max-width:100%;flex:1 1 auto;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle at 34% 30%,#1c3a68,#060d22 75%)}
   .gcanvaswrap:active{cursor:grabbing}
   .gcanvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .gshade{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.05) inset;background:radial-gradient(circle at 70% 75%,transparent 45%,rgba(0,0,0,.4) 100%);pointer-events:none}
@@ -165,10 +185,13 @@
     <p>Sanangizni kiriting — o'sha kunning kalendari, ob-havosi, musiqasi, kinosi va yana o'nlab toifada nima bo'lganini manbasi bilan ko'rsataman.</p>
     <form id="f">
       <input type="date" id="d" min="1900-01-01" max="2026-12-31" value="2000-05-16" required>
+      <input type="time" id="tm" aria-label="Tug'ilgan vaqti (ixtiyoriy)">
+      <input class="txt" type="text" id="pl" placeholder="Tug'ilgan joyi (ixtiyoriy) — masalan: Samarqand" autocomplete="off">
       <button class="go" type="submit">Ko'rish</button>
     </form>
+    <div class="geonote" id="geonote" hidden></div>
     <div class="err" id="err" hidden></div>
-    <div class="fine">Faqat haqiqiy ma'lumot. Toifada yozuv bo'lmasa, buni ochiq aytaman — 100% to'liqlik va'da qilinmaydi.</div>
+    <div class="fine">Faqat haqiqiy ma'lumot. Toifada yozuv bo'lmasa, buni ochiq aytaman — 100% to'liqlik va'da qilinmaydi. Vaqt va joy ixtiyoriy: joy kiritilsa, osmon toifasi (quyosh chiqishi/botishi) shu joy uchun hisoblanadi.</div>
   </div>
 
   <div id="out">
@@ -176,6 +199,7 @@
       <div class="datecard">
         <div class="wk" id="wk"></div>
         <div class="d" id="dateBig"></div>
+        <div class="birthmeta" id="birthmeta" hidden></div>
       </div>
       <div class="globewrap" id="globewrap" hidden>
         <div class="globe"><div class="spin"><div class="land land1"></div><div class="land land2"></div><div class="land land3"></div></div><div class="shade"></div><div class="mark" id="globemark"></div></div>
@@ -221,21 +245,40 @@
 
 <script>
 (function(){
-  // Tungi osmon foni: milt-milt yonadigan yulduzlar + sekin suzuvchi tumanlik (dekorativ, hisoblangan pozitsiya emas)
+  // Tungi osmon foni: real yulduzli koinot — rangdor yulduzlar, Somon yo'li chizig'i, tumanlik va otilayotgan yulduzlar (dekorativ, hisoblangan pozitsiya emas)
   (function sky(){
     var el = document.getElementById('sky');
     if (!el) return;
-    var n = 70, html = '';
+    var html = '<div class="mw"></div>';
+    // Yulduzlar: real osmonda ko'pchiligi mayda-xira, ozchiligi yirik-yorqin va rangdor (issiqlik haroratiga qarab)
+    var STAR_COLORS = ['#ffffff', '#ffffff', '#ffffff', '#cfe0ff', '#aecbff', '#fff3d6', '#ffe2c2', '#ffd0c0'];
+    var n = 130;
     for (var i = 0; i < n; i++){
-      var size = (Math.random() * 1.8 + 0.6).toFixed(2);
+      var big = Math.random() < 0.12;
+      var size = big ? (Math.random() * 1.6 + 1.6).toFixed(2) : (Math.random() * 1.1 + 0.4).toFixed(2);
       var top = (Math.random() * 100).toFixed(2);
       var left = (Math.random() * 100).toFixed(2);
-      var dur = (Math.random() * 3 + 2).toFixed(2);
-      var delay = (Math.random() * 4).toFixed(2);
-      html += '<div class="star" style="width:' + size + 'px;height:' + size + 'px;top:' + top + '%;left:' + left + '%;animation-duration:' + dur + 's;animation-delay:-' + delay + 's"></div>';
+      var dur = (Math.random() * 3.5 + 2).toFixed(2);
+      var delay = (Math.random() * 5).toFixed(2);
+      var color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+      var cls = 'star' + (big ? ' glow' : '');
+      html += '<div class="' + cls + '" style="width:' + size + 'px;height:' + size + 'px;top:' + top + '%;left:' + left +
+        '%;background:' + color + ';color:' + color + ';animation-duration:' + dur + 's;animation-delay:-' + delay + 's"></div>';
     }
-    html += '<div class="drift" style="width:420px;height:420px;top:-10%;left:5%;background:rgba(242,166,90,.10);animation-duration:22s"></div>';
-    html += '<div class="drift" style="width:380px;height:380px;top:5%;left:70%;background:rgba(140,150,255,.09);animation-duration:26s;animation-delay:-8s"></div>';
+    // Yumshoq tumanliklar (nebula) — chuqur koinot rangida
+    html += '<div class="drift" style="width:420px;height:420px;top:-10%;left:5%;background:rgba(242,166,90,.09);animation-duration:22s"></div>';
+    html += '<div class="drift" style="width:380px;height:380px;top:5%;left:70%;background:rgba(140,150,255,.10);animation-duration:26s;animation-delay:-8s"></div>';
+    html += '<div class="drift" style="width:320px;height:320px;top:55%;left:-6%;background:rgba(170,120,255,.07);animation-duration:30s;animation-delay:-14s"></div>';
+    html += '<div class="drift" style="width:300px;height:300px;top:70%;left:60%;background:rgba(110,200,220,.06);animation-duration:24s;animation-delay:-5s"></div>';
+    // Vaqti-vaqti bilan otilib o'tadigan yulduzlar — kamdan-kam, real his qilinishi uchun
+    var nshoot = 3;
+    for (var s = 0; s < nshoot; s++){
+      var sTop = (Math.random() * 35 + 4).toFixed(2);
+      var sLeft = (Math.random() * 55 + 25).toFixed(2);
+      var sDur = (Math.random() * 9 + 11).toFixed(2);
+      var sDelay = (Math.random() * 14).toFixed(2);
+      html += '<div class="shoot" style="top:' + sTop + '%;left:' + sLeft + '%;animation-duration:' + sDur + 's;animation-delay:-' + sDelay + 's"></div>';
+    }
     el.innerHTML = html;
   })();
 
@@ -245,6 +288,10 @@
 
   var form = document.getElementById('f');
   var input = document.getElementById('d');
+  var tmInput = document.getElementById('tm');
+  var plInput = document.getElementById('pl');
+  var geonote = document.getElementById('geonote');
+  var birthmeta = document.getElementById('birthmeta');
   var out = document.getElementById('out');
   var cards = document.getElementById('cards');
   var statsEl = document.getElementById('stats');
@@ -252,6 +299,18 @@
   var wk = document.getElementById('wk');
   var err = document.getElementById('err');
   var btn = form.querySelector('button');
+  var currentLoc = null; // geokodlangan joy (lat/lon/label) — globus shu joyga qaratiladi
+
+  // Tug'ilgan joyni Open-Meteo'ning ochiq, tokensiz geokodlash API'si orqali topish (faqat joy nomi -> koordinata/vaqt mintaqasi).
+  async function geocodePlace(q){
+    var r = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=1&language=uz&format=json');
+    if (!r.ok) throw new Error('geokodlash xizmati javob bermadi');
+    var j = await r.json();
+    var g = j && j.results && j.results[0];
+    if (!g) return null;
+    var label = [g.name, g.admin1, g.country].filter(function(x){ return x; }).join(', ');
+    return { lat: g.latitude, lon: g.longitude, tz: g.timezone, label: label };
+  }
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var num = function(v){ return String(v).replace('.', ','); };
@@ -290,9 +349,12 @@
   }
   function osmonCard(o){
     if (!o.bor) return card('Osmon', line(esc(o.sabab)), '', false);
+    var quyosh = (o.quyosh_chiqishi && o.quyosh_botishi)
+      ? ('Quyosh: ' + esc(o.quyosh_chiqishi) + ' dan ' + esc(o.quyosh_botishi) + ' gacha (' + Math.round(o.kun_uzunligi_daqiqa / 60) + ' soat ' + (o.kun_uzunligi_daqiqa % 60) + ' daqiqa)')
+      : "Quyosh chiqishi/botishi: bu joy/sana uchun hisoblab bo'lmadi";
     return card('Osmon',
-      line(esc(o.shahar) + ': ' + esc(o.oy_fazasi) + ', ' + o.oy_yoritilgan_foiz + '% yoritilgan') +
-      line('Quyosh: ' + esc(o.quyosh_chiqishi) + ' dan ' + esc(o.quyosh_botishi) + ' gacha (' + Math.round(o.kun_uzunligi_daqiqa / 60) + ' soat ' + (o.kun_uzunligi_daqiqa % 60) + ' daqiqa)'),
+      line((o.shahar ? esc(o.shahar) + ': ' : '') + esc(o.oy_fazasi) + ', ' + o.oy_yoritilgan_foiz + '% yoritilgan') +
+      line(quyosh),
       o.manba, true);
   }
   function musiqaCard(o){
@@ -414,10 +476,29 @@
     statsEl.innerHTML = html;
   }
 
-  async function load(dateStr){
-    err.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Yuklanmoqda';
+  async function load(dateStr, timeStr, placeStr){
+    err.hidden = true; geonote.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Yuklanmoqda';
     try{
-      var r = await fetch(API + '?date=' + encodeURIComponent(dateStr));
+      var url = API + '?date=' + encodeURIComponent(dateStr);
+      var loc = null;
+      if (placeStr){
+        try {
+          loc = await geocodePlace(placeStr);
+          if (!loc) {
+            geonote.textContent = "Bu nomdagi joy topilmadi — standart joylashuv (Toshkent/Samarqand) bilan ko'rsataman.";
+            geonote.className = 'geonote err'; geonote.hidden = false;
+          }
+        } catch(ge){
+          geonote.textContent = "Joyni aniqlab bo'lmadi (internet/xizmat xatosi) — standart joylashuv bilan ko'rsataman.";
+          geonote.className = 'geonote err'; geonote.hidden = false;
+        }
+      }
+      if (loc) {
+        url += '&lat=' + loc.lat + '&lon=' + loc.lon + (loc.tz ? '&tz=' + encodeURIComponent(loc.tz) : '') + '&joy=' + encodeURIComponent(loc.label);
+        geonote.textContent = 'Joy sifatida aniqlandi: ' + loc.label;
+        geonote.className = 'geonote'; geonote.hidden = false;
+      }
+      var r = await fetch(url);
       var j = await r.json();
       if (!r.ok || j.xato) throw new Error(j.xato || 'Xatolik yuz berdi');
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
@@ -429,6 +510,11 @@
       } else {
         dateBig.textContent = j.sana; wk.textContent = '';
       }
+      var metaParts = [];
+      if (timeStr) metaParts.push('Vaqt: ' + timeStr);
+      if (loc) metaParts.push('Joy: ' + loc.label);
+      if (metaParts.length) { birthmeta.textContent = metaParts.join(' · '); birthmeta.hidden = false; }
+      else birthmeta.hidden = true;
       renderStats(dateStr, j.kalendar);
       cardIdx = 0;
       cards.innerHTML =
@@ -438,6 +524,7 @@
         jangSportiCard(j.jang_sporti) + avtomobillarCard(j.avtomobillar) + texnologiyaCard(j.texnologiya) +
         motCard('Moda', j.moda) + motCard('Ovqat', j.ovqat) + motCard('Tibbiyot', j.tibbiyot);
       openCard(cards.querySelector('.card'));
+      currentLoc = loc ? { lat: loc.lat, lon: loc.lon, label: loc.label } : null;
       var gw = document.getElementById('globewrap');
       if (j.osmon && j.osmon.bor && j.osmon.shahar) {
         document.getElementById('globecity').textContent = j.osmon.shahar;
@@ -473,7 +560,7 @@
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     if (!input.value) return;
-    load(input.value);
+    load(input.value, tmInput.value, plInput.value.trim());
   });
 
   // Haqiqiy, aylantiriladigan va yaqinlashtiriladigan globus: kichik dekorativ globusga bosilganda ochiladi.
@@ -508,6 +595,16 @@
     var ctx = canvas.getContext('2d');
     var frame = ctx.createImageData(SIZE, SIZE);
     var dst = frame.data;
+    function resizeCanvas(){
+      var r = wrap.getBoundingClientRect();
+      var want = Math.round(Math.max(r.width || 0, r.height || 0)) || SIZE;
+      want = Math.max(220, Math.min(520, want));
+      if (want === SIZE) return;
+      SIZE = want;
+      canvas.width = SIZE; canvas.height = SIZE;
+      frame = ctx.createImageData(SIZE, SIZE);
+      dst = frame.data;
+    }
 
     var rotY = 0, tiltX = -18 * Math.PI / 180, zoom = 1;
     var dragging = false, lastX = 0, lastY = 0, lastInteract = 0;
@@ -599,12 +696,14 @@
     function stopLoop(){ if (rafId){ cancelAnimationFrame(rafId); rafId = null; } }
 
     function openModal(){
-      var c = cityCoords(document.getElementById('globecity').textContent || '');
+      var label = document.getElementById('globecity').textContent || '';
+      var c = (typeof currentLoc !== 'undefined' && currentLoc) ? currentLoc : cityCoords(label);
       markerLat = c.lat; markerLon = c.lon;
       rotY = -(markerLon * Math.PI / 180);
       tiltX = -18 * Math.PI / 180;
       zoom = 1;
-      if (titleEl) titleEl.textContent = document.getElementById('globecity').textContent || 'Globus';
+      if (titleEl) titleEl.textContent = (c.label || label || 'Globus');
+      resizeCanvas();
       if (!texReady && loadingEl){ loadingEl.hidden = false; loadingEl.textContent = 'Xarita yuklanmoqda…'; }
       modal.classList.add('show');
       document.body.style.overflow = 'hidden';
@@ -671,6 +770,7 @@
     }, { passive: false });
     zinBtn.addEventListener('click', function(){ zoom = clamp(zoom * 1.25, 1, 3.4); lastInteract = performance.now(); });
     zoutBtn.addEventListener('click', function(){ zoom = clamp(zoom / 1.25, 1, 3.4); lastInteract = performance.now(); });
+    window.addEventListener('resize', function(){ if (modal.classList.contains('show')) resizeCanvas(); });
   })();
 
   load(input.value);
