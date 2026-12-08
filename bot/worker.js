@@ -139,17 +139,28 @@ async function catFutbol(env, dt) {
   return { bor: false, sabab: "1980–1992 va 2000–2026 yillar uchun bor, bu yil uchun hozircha yo'q" };
 }
 
-// Asl matn inglizcha (Wikipedia "On this day"); MyMemory orqali avtomatik o'zbekchaga tarjima qilinadi (bepul, token kerak emas).
-// Tarjima ishlamasa yoki xato bo'lsa — asl inglizcha matn qoladi (hech narsa o'ylab topilmaydi, faqat avtomatik tarjima urinilgan).
+// Asl matn inglizcha (Wikipedia "On this day"); avtomatik o'zbekchaga tarjima qilinadi (bepul, token kerak emas).
+// Avval Google tarjima (ochiq, tokensiz), ishlamasa MyMemory, ikkisi ham ishlamasa — asl inglizcha matn qoladi
+// (hech narsa o'ylab topilmaydi, faqat avtomatik tarjima urinilgan).
 async function translateUz(env, text) {
   if (!text) return text;
   try {
+    const r = await (env.fetchImpl || fetch)(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uz&dt=t&q=${encodeURIComponent(text)}`);
+    if (r.ok) {
+      const j = await r.json();
+      const t = Array.isArray(j?.[0]) ? j[0].map(seg => seg?.[0] || '').join('') : null;
+      if (t) return t;
+    }
+  } catch {}
+  try {
     const r = await (env.fetchImpl || fetch)(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|uz`);
-    if (!r.ok) return text;
-    const j = await r.json();
-    const t = j?.responseData?.translatedText;
-    return (t && !/MYMEMORY WARNING|NO QUERY SPECIFIED/i.test(t)) ? t : text;
-  } catch { return text; }
+    if (r.ok) {
+      const j = await r.json();
+      const t = j?.responseData?.translatedText;
+      if (t && !/MYMEMORY WARNING|NO QUERY SPECIFIED/i.test(t)) return t;
+    }
+  } catch {}
+  return text;
 }
 
 async function catDunyoVoqealari(env, dt) {
