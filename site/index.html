@@ -550,7 +550,7 @@
       var cT = Math.cos(tiltX), sT = Math.sin(tiltX);
       var cR = Math.cos(rotY), sR = Math.sin(rotY);
       for (var y = 0; y < H; y++){
-        var ny = (y - cy) / R, ny2 = ny * ny;
+        var ny = (cy - y) / R, ny2 = ny * ny;
         if (ny2 > 1) continue;
         for (var x = 0; x < W; x++){
           var nx = (x - cx) / R;
@@ -579,7 +579,7 @@
       var mx1 = wx, my1 = wy * cT - wz * sT, mz1 = wy * sT + wz * cT;
       var mx2 = mx1 * cR + mz1 * sR, my2 = my1, mz2 = -mx1 * sR + mz1 * cR;
       if (mz2 > 0.02){
-        var sx = cx + mx2 * R, sy = cy + my2 * R;
+        var sx = cx + mx2 * R, sy = cy - my2 * R;
         ctx.beginPath(); ctx.arc(sx, sy, 4.4, 0, Math.PI * 2);
         ctx.fillStyle = '#f2a65a'; ctx.shadowColor = 'rgba(242,166,90,.9)'; ctx.shadowBlur = 8;
         ctx.fill(); ctx.shadowBlur = 0;
