@@ -139,15 +139,36 @@ async function catFutbol(env, dt) {
   return { bor: false, sabab: "1980–1992 va 2000–2026 yillar uchun bor, bu yil uchun hozircha yo'q" };
 }
 
+// Asl matn inglizcha (Wikipedia "On this day"); MyMemory orqali avtomatik o'zbekchaga tarjima qilinadi (bepul, token kerak emas).
+// Tarjima ishlamasa yoki xato bo'lsa — asl inglizcha matn qoladi (hech narsa o'ylab topilmaydi, faqat avtomatik tarjima urinilgan).
+async function translateUz(env, text) {
+  if (!text) return text;
+  try {
+    const r = await (env.fetchImpl || fetch)(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|uz`);
+    if (!r.ok) return text;
+    const j = await r.json();
+    const t = j?.responseData?.translatedText;
+    return (t && !/MYMEMORY WARNING|NO QUERY SPECIFIED/i.test(t)) ? t : text;
+  } catch { return text; }
+}
+
 async function catDunyoVoqealari(env, dt) {
   const RANGE = [1900, 2026];
   if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
   const v = (await load(env, `vikipediya_shu_kuni/aniq_sana_${dt.y}.json`))?.[dt.key];
   if (!v) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
   const pick = (arr) => (arr || []).slice(0, 2).map(x => x.t);
-  const hod = pick(v.hodisalar), tug = pick(v["tug'ilganlar"]), vaf = pick(v["vafot_etganlar"]);
-  if (!hod.length && !tug.length && !vaf.length) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
-  return { bor: true, hodisalar: hod, tugilganlar: tug, vafot_etganlar: vaf, manba: v.manba || "Wikipedia 'On this day', CC BY-SA 4.0 (inglizcha)" };
+  const hodEn = pick(v.hodisalar), tugEn = pick(v["tug'ilganlar"]), vafEn = pick(v["vafot_etganlar"]);
+  if (!hodEn.length && !tugEn.length && !vafEn.length) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  const [hod, tug, vaf] = await Promise.all([
+    Promise.all(hodEn.map(t => translateUz(env, t))),
+    Promise.all(tugEn.map(t => translateUz(env, t))),
+    Promise.all(vafEn.map(t => translateUz(env, t)))
+  ]);
+  return {
+    bor: true, hodisalar: hod, tugilganlar: tug, vafot_etganlar: vaf,
+    manba: (v.manba || "Wikipedia 'On this day', CC BY-SA 4.0") + " — asl matn inglizcha, avtomatik tarjima qilingan (MyMemory)"
+  };
 }
 
 async function catMOT(env, dt, field, label) {
