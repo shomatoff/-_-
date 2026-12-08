@@ -1,4 +1,4 @@
-// Kun Kaliti: Telegram bot (Cloudflare Workers, webhook). 1-versiya: kalendar va ob-havo.
+// Kun Kaliti: Telegram bot (Cloudflare Workers, webhook) + sayt uchun JSON API. 3-versiya: 15 toifaning hammasi.
 // Faqat tayyor fayllardagi ma'lumot; yozuv bo'lmasa, ochiq aytadi. Hech narsa o'ylab topilmaydi.
 const KAL = [1900, 2026], OBH = [1980, 2020];
 const MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
@@ -18,7 +18,7 @@ export function parseDate(text) {
   if (m[1].length === 4) { y = +m[1]; mo = +m[2]; d = +m[3]; } else { d = +m[1]; mo = +m[2]; y = +m[3]; }
   const t = new Date(Date.UTC(y, mo - 1, d));
   if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return null;
-  return { y, mo, d, key: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };
+  return { y, mo, d, key: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`, mmdd: `${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };
 }
 
 const num = (v) => String(v).replace('.', ',');
@@ -30,6 +30,137 @@ async function load(env, path) {
   const r = await (env.fetchImpl || fetch)(`${base}/${path}`, { headers });
   if (!r.ok) return null;
   return r.json();
+}
+
+// ----- Har bir toifa uchun: fayldan o'qib, qisqa va aniq natija qaytaradi. "bor:false" + "sabab" — haqiqiy holat, o'ylab topilmaydi. -----
+
+async function catOsmon(env, dt) {
+  const RANGE = [2000, 2026];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const o = (await load(env, `osmon_musiqa/A_${dt.y}.json`))?.[dt.key]?.osmon;
+  if (!o) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  return {
+    bor: true, shahar: o.shahar, oy_fazasi: o.oy_fazasi, oy_yoritilgan_foiz: o.oy_yoritilgan_foiz,
+    quyosh_chiqishi: o.quyosh_chiqishi, quyosh_botishi: o.quyosh_botishi, kun_uzunligi_daqiqa: o.kun_uzunligi_daqiqa,
+    manba: o.manba || "astronomy-engine (hisoblangan, kuzatuv emas)"
+  };
+}
+
+async function catMusiqa(env, dt) {
+  const RANGE = [2000, 2026];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const m = (await load(env, `osmon_musiqa/A_${dt.y}.json`))?.[dt.key]?.musiqa;
+  if (!m || !m.top10?.length) return { bor: false, sabab: "bu sana uchun jadval yozuvi topilmadi" };
+  const t1 = m.top10[0];
+  return { bor: true, jadval: m.jadval, jadval_sanasi: m.jadval_sanasi, top1_qoshiq: t1["qo'shiq"], top1_ijrochi: t1.ijrochi, manba: m.manba };
+}
+
+async function catKino(env, dt) {
+  const RANGE = [2000, 2025];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const k = (await load(env, `kino/kino_${dt.y}.json`))?.[dt.key];
+  const list = k?.kino_amerika;
+  if (!list?.length) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  const t1 = list[0];
+  return { bor: true, top1_film: t1.film, top1_tushum_usd: t1.kunlik_tushum_usd, kinoteatrlar: t1.kinoteatrlar, manba: k.manba };
+}
+
+async function catSeriallar(env, dt) {
+  const RANGE = [1922, 2027];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const s = (await load(env, `seriallar_tvmaze/seriallar_${dt.y}.json`))?.[dt.key];
+  if (!s?.jami) return { bor: false, sabab: "bu kuni efirga chiqqan epizod yozuvi topilmadi" };
+  const t1 = s.seriallar?.[0];
+  return { bor: true, jami: s.jami, misol_nomi: t1?.nomi, misol_kanal: t1?.kanal, manba: s.manba };
+}
+
+async function catOyinlar(env, dt) {
+  const RANGE = [1971, 2015];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const o = (await load(env, `oyinlar/oyinlar_${dt.y}.json`))?.[dt.key];
+  const steam = o?.["o'yinlar"]?.pc_steam;
+  if (!steam?.length) return { bor: false, sabab: "bu kuni chiqqan o'yin yozuvi topilmadi" };
+  return { bor: true, jami: o.jami, misol_nomi: steam[0].nomi, manba: o.manba?.pc_steam || "Steam/GOG jamlanmasi" };
+}
+
+async function catJangSporti(env, dt) {
+  const RANGE = [1994, 2026];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q (faqat UFC)` };
+  const f = await load(env, `jang_sporti/jang_sporti_ufc_${dt.y}.json`);
+  const list = f?.kunlar?.[dt.key];
+  if (!list?.length) return { bor: false, sabab: "bu kuni UFC yozuvi topilmadi" };
+  const ev = list[0];
+  const top = ev.janglar?.[0];
+  return { bor: true, musobaqa: ev.musobaqa, joy: ev.joy, bosh_jang: top ? `${top.golib} g'olib (${top.magliub} ustidan, ${top.usul})` : null, manba: f.manba };
+}
+
+async function catAvtomobillar(env, dt) {
+  const RANGE = [1896, 2026];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q (faqat Formula 1)` };
+  const a = (await load(env, `avtomobillar/avto_F1_${dt.y}.json`))?.[dt.key];
+  if (!a) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  const hasRace = a.poygalar?.length, tug = a["tug'ilgan_haydovchilar"]?.length, vaf = a["vafot_etgan_haydovchilar"]?.length;
+  if (!hasRace && !tug && !vaf) return { bor: false, sabab: "bu kuni F1 poygasi yoki haydovchi voqeasi yo'q" };
+  const r0 = a.poygalar?.[0];
+  return {
+    bor: true, poygalar_soni: a.poygalar?.length || 0, poyga_nomi: r0?.nomi || null, golib: r0?.["g'olib"] || null, golib_jamoa: r0?.["g'olib_jamoa"] || null,
+    tugilgan_haydovchilar_soni: tug || 0, vafot_etgan_haydovchilar_soni: vaf || 0, manba: a.manba || "F1DB, CC BY 4.0"
+  };
+}
+
+async function catTexnologiya(env, dt) {
+  const RANGE = [1980, 2026];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const t = (await load(env, `texnologiya/texnologiya_${dt.y}.json`))?.[dt.key];
+  const rel = t?.texnologiya_relizlari;
+  if (!rel?.length) return { bor: false, sabab: "bu kuni reliz yozuvi topilmadi" };
+  return { bor: true, relizlar: rel.map(r => `${r.loyiha} ${r.versiya}`), manba: "GitHub reliz sanalari (git teglari)" };
+}
+
+async function catFutbol(env, dt) {
+  // 1980-1992: data/futbol/futbol_<y>.json ({oyinlar, tugilgan_futbolchilar}); 2000-2026: osmon_musiqa/B_futbol_<y>.json ({futbol:{oyinlar}})
+  if (dt.y >= 1980 && dt.y <= 1992) {
+    const f = (await load(env, `futbol/futbol_${dt.y}.json`))?.[dt.key];
+    const oy = f?.oyinlar, tug = f?.tugilgan_futbolchilar;
+    if (!oy?.length && !tug?.length) return { bor: false, sabab: "bu kuni futbol yozuvi topilmadi" };
+    const m0 = oy?.[0];
+    return {
+      bor: true, oyinlar_soni: oy?.length || 0, misol: m0 ? `${m0.uy} ${m0.hisob} ${m0.mehmon}` : null,
+      tugilgan_futbolchilar_soni: tug?.length || 0, manba: "openfootball / footballcsv, Transfermarkt"
+    };
+  }
+  if (dt.y >= 2000 && dt.y <= 2026) {
+    const f = (await load(env, `osmon_musiqa/B_futbol_${dt.y}.json`))?.[dt.key]?.futbol;
+    const oy = f?.oyinlar;
+    if (!oy?.length) return { bor: false, sabab: "bu kuni yirik futbol o'yini yozuvi topilmadi" };
+    const m0 = oy[0];
+    return { bor: true, oyinlar_soni: oy.length, misol: `${m0.uy} ${m0.hisob} ${m0.mehmon}` + (m0.turnir ? ` (${m0.turnir})` : ''), manba: "football-data / Soccerverse" };
+  }
+  return { bor: false, sabab: "1980–1992 va 2000–2026 yillar uchun bor, bu yil uchun hozircha yo'q" };
+}
+
+async function catDunyoVoqealari(env, dt) {
+  const RANGE = [1900, 2026];
+  if (dt.y < RANGE[0] || dt.y > RANGE[1]) return { bor: false, sabab: `${RANGE[0]}–${RANGE[1]} yillar uchun bor, bu yil uchun yo'q` };
+  const v = (await load(env, `vikipediya_shu_kuni/aniq_sana_${dt.y}.json`))?.[dt.key];
+  if (!v) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  const pick = (arr) => (arr || []).slice(0, 2).map(x => x.t);
+  const hod = pick(v.hodisalar), tug = pick(v["tug'ilganlar"]), vaf = pick(v["vafot_etganlar"]);
+  if (!hod.length && !tug.length && !vaf.length) return { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  return { bor: true, hodisalar: hod, tugilganlar: tug, vafot_etganlar: vaf, manba: v.manba || "Wikipedia 'On this day', CC BY-SA 4.0 (inglizcha)" };
+}
+
+async function catMOT(env, dt, field, label) {
+  // Moda / Ovqat / Tibbiyot: kalendar kuni bo'yicha (yilidan qat'iy nazar) — Wikidata tug'ilganlar ro'yxati.
+  const mo = (await load(env, `moda_ovqat_tibbiyot_wikidata/moda_ovqat_tibbiyot_${dt.mmdd.slice(0, 2)}.json`))?.kunlar?.[dt.mmdd];
+  const obj = mo?.[field];
+  const list = obj?.["tug'ilganlar"];
+  if (!list?.length) return { bor: false, sabab: "bu kalendar kuni uchun yozuv topilmadi" };
+  return {
+    bor: true, yil_shart_emas: true,
+    tugilganlar: list.slice(0, 3).map(x => `${x.nomi} (${x.yil})`),
+    manba: "Wikidata, CC0 — kalendar kuni bo'yicha (yil farqi hisobga olinmaydi)"
+  };
 }
 
 export async function answer(env, dt) {
@@ -50,7 +181,8 @@ export async function answer(env, dt) {
       out.push('Manba: NOAA GSOD. Bulutlilik ma\'lumotda yo\'q.');
     } else out.push("\nOb-havo: bu sana uchun stansiya yozuvi topilmadi.");
   } else out.push(`\nOb-havo: ${OBH[0]}–${OBH[1]} yillar uchun bor, bu yil uchun hozircha yo'q.`);
-  out.push("\nBoshqa toifalar (musiqa, kino, seriallar va boshqalar) keyingi versiyada. Ma'lumotda bo'shliqlar bo'lishi mumkin, 100% to'liqlik va'da qilinmaydi.");
+  out.push("\nSaytda (Mini App) yana 13 ta toifa bor: osmon, musiqa, kino, seriallar, o'yinlar, futbol, jang sporti, avtomobillar, texnologiya, dunyo voqealari, moda, ovqat, tibbiyot.");
+  out.push("Ma'lumotda bo'shliqlar bo'lishi mumkin, 100% to'liqlik va'da qilinmaydi.");
   return out.join('\n');
 }
 
@@ -78,6 +210,23 @@ export async function answerJson(env, dt) {
     };
     else res.obhavo = { bor: false, sabab: "bu sana uchun stansiya yozuvi topilmadi" };
   } else res.obhavo = { bor: false, sabab: `${OBH[0]}–${OBH[1]} yillar uchun bor, bu yil uchun hozircha yo'q` };
+
+  const [osmon, musiqa, kino, seriallar, oyinlar, jang_sporti, avtomobillar, texnologiya, futbol, dunyo_voqealari, moda, ovqat, tibbiyot] = await Promise.all([
+    catOsmon(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catMusiqa(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catKino(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catSeriallar(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catOyinlar(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catJangSporti(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catAvtomobillar(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catTexnologiya(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catFutbol(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catDunyoVoqealari(env, dt).catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catMOT(env, dt, 'moda', 'Moda').catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catMOT(env, dt, 'ovqat', 'Ovqat').catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' })),
+    catMOT(env, dt, 'tibbiyot', 'Tibbiyot').catch(() => ({ bor: false, sabab: 'xatolik yuz berdi' }))
+  ]);
+  Object.assign(res, { osmon, musiqa, kino, seriallar, oyinlar, jang_sporti, avtomobillar, texnologiya, futbol, dunyo_voqealari, moda, ovqat, tibbiyot });
   return res;
 }
 
