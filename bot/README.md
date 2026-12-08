@@ -13,3 +13,7 @@ Cloudflare Workers, webhook. Ma'lumot GitHub'dagi tayyor fayllardan o'qiladi (re
 5. Webhook: `https://api.telegram.org/bot<TOKEN>/setWebhook?url=<worker manzili>&secret_token=<WEBHOOK_SECRET>`.
 
 Tokenlar hech qachon repoga yozilmaydi.
+
+## Sayt (Mini App)
+Haqiqiy sayt Cloudflare Pages'da joylandi: https://kun-kaliti-sayt.pages.dev
+Worker'dagi /api endpoint'dan foydalanadi. Telegram Mini App sifatida BotFather'ning Menu Button sozlamasi orqali ulanadi (token kerak emas, foydalanuvchi o'zi Telegram ilovasida bajaradi).
