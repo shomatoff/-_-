@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kun Kaliti</title>
+<meta name="description" content="Tug'ilgan yoki istalgan sanani kiriting — shu kunning haqiqiy ma'lumotlarini ko'ring.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --bg:#0b1020; --panel:rgba(255,255,255,.05); --panel-strong:rgba(255,255,255,.08);
+    --line:rgba(241,233,216,.14); --fg:#f1e9d8; --sec:#cfd6e4; --mut:#9aa3b8; --acc:#f2a65a;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(ellipse at top,#132044 0%,#0b1020 55%,#070a16 100%);
+    color:var(--fg); font-family:'Manrope',system-ui,sans-serif; min-height:100vh;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  a{color:var(--acc)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 64px max(16px,env(safe-area-inset-right,0px))}
+  header{display:flex;align-items:center;gap:10px;padding:22px 0 10px}
+  .logo{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#1a1226;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:22px;flex:none}
+  h1.brand{font-family:'Instrument Serif',serif;font-size:26px;font-weight:400;margin:0;letter-spacing:-.01em}
+  .tagline{color:var(--mut);font-size:13.5px;margin:2px 0 0}
+  .hero{padding:18px 0 8px}
+  .hero h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 6px}
+  .hero p{color:var(--sec);font-size:15px;line-height:1.5;margin:0 0 20px}
+  form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+  input[type=date]{
+    flex:1 1 200px; min-width:0; background:rgba(0,0,0,.25); border:1.5px solid var(--line); border-radius:10px;
+    color:var(--fg); font-family:inherit; font-size:16px; padding:12px 14px; min-height:48px; color-scheme:dark;
+  }
+  button.go{
+    min-height:48px; padding:0 22px; border-radius:10px; border:none; background:var(--acc); color:#1a1226;
+    font-weight:700; font-size:15px; cursor:pointer; flex:none;
+  }
+  button.go:active{transform:translateY(1px)}
+  #out{margin-top:26px;display:none}
+  #out.show{display:block}
+  .daterow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .daterow .d{font-family:'Instrument Serif',serif;font-size:clamp(30px,5.5vw,42px);line-height:1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:14px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .card .big{font-family:'Instrument Serif',serif;font-size:clamp(40px,8vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+  .card .line{font-size:15px;line-height:1.5;color:var(--sec)}
+  .card .src{font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:6px}
+  .card.empty{opacity:.75}
+  .card.empty .line{color:var(--mut)}
+  .soon{margin-top:16px;padding:16px 20px;border-radius:14px;border:1.5px dashed var(--line);color:var(--mut);font-size:14px;line-height:1.6}
+  .soon b{color:var(--sec)}
+  footer{margin-top:36px;color:var(--mut);font-size:12.5px;line-height:1.6}
+  .err{color:#ffb4a8;font-size:14px;margin-top:14px}
+  .spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid rgba(241,233,216,.3);border-top-color:var(--fg);animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">K</div>
+    <div>
+      <h1 class="brand">Kun Kaliti</h1>
+      <div class="tagline">Shu kuni nima bo'lgan edi?</div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h2>Sanani kiriting</h2>
+    <p>Tug'ilgan kuningizni yoki istalgan sanani kiriting — shu kunning haqiqiy, manbali ma'lumotlarini ko'rsataman. Hozircha kalendar (1900–2026) va Toshkent ob-havosi (1980–2020) bor.</p>
+    <form id="f">
+      <input type="date" id="d" min="1900-01-01" max="2026-12-31" value="2000-05-16" required>
+      <button class="go" type="submit">Ko'rish</button>
+    </form>
+    <div class="err" id="err" hidden></div>
+  </div>
+
+  <div id="out">
+    <div class="daterow">
+      <div class="d" id="dateBig"></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="soon"><b>Tez orada:</b> musiqa, kino, seriallar, o'yinlar, futbol, osmon va boshqa toifalar. Hozircha faqat kalendar va ob-havo tayyor.</div>
+  </div>
+
+  <footer>
+    Har bir fakt manbasi bilan ko'rsatiladi. Ma'lumotda bo'shliqlar bo'lishi mumkin — 100% to'liqlik va'da qilinmaydi.
+    <br>Manbalar: astronomy-engine, hijridate (Umm al-Qura), NOAA GSOD.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var API = 'https://kun-kaliti-bot.javohirwomatov.workers.dev/api';
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+
+  var form = document.getElementById('f');
+  var input = document.getElementById('d');
+  var out = document.getElementById('out');
+  var cards = document.getElementById('cards');
+  var dateBig = document.getElementById('dateBig');
+  var err = document.getElementById('err');
+  var btn = form.querySelector('button');
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var num = function(v){ return String(v).replace('.', ','); };
+  var sign = function(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v).toFixed(1)); };
+
+  function kalendarCard(k){
+    if (!k.bor) return '<div class="card empty"><h3>Kalendar</h3><div class="line">' + esc(k.sabab) + '</div></div>';
+    return '<div class="card">' +
+      '<h3>Kalendar</h3>' +
+      '<div class="line"><b>' + esc(k.hafta_kuni) + '</b> &middot; Burj: ' + esc(k.burj_uzbekcha) + ' (' + esc(k.burj) + ')</div>' +
+      '<div class="line">Xitoy yili: ' + esc(k.muchal) + ', ' + esc(k.element) + '</div>' +
+      '<div class="line">Hijriy: ' + esc(k.hijriy) + '</div>' +
+      '<div class="line">Oy: ' + esc(k.oy_fazasi) + ', ' + k.oy_yoritilgan_foiz + '% yoritilgan</div>' +
+      '<div class="src">' + esc(k.manba) + '</div>' +
+    '</div>';
+  }
+  function obhavoCard(o){
+    if (!o.bor) return '<div class="card empty"><h3>Ob-havo</h3><div class="line">' + esc(o.sabab) + '</div></div>';
+    var ev = (o.hodisalar && o.hodisalar.length) ? ('<div class="line">Qayd etilgan: ' + esc(o.hodisalar.join(', ')) + '</div>') : '';
+    return '<div class="card">' +
+      '<h3>Ob-havo (Toshkent)</h3>' +
+      '<div class="big">' + sign(o.ortacha_c) + '°</div>' +
+      '<div class="line">' + sign(o.min_c) + '° dan ' + sign(o.maks_c) + '° gacha &middot; yog\'in ' + num(o.yogin_mm) + ' mm &middot; shamol ' + num(o.shamol_tugun) + ' tugun</div>' +
+      ev +
+      '<div class="src">' + esc(o.manba) + '</div>' +
+    '</div>';
+  }
+
+  async function load(dateStr){
+    err.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Yuklanmoqda';
+    try{
+      var r = await fetch(API + '?date=' + encodeURIComponent(dateStr));
+      var j = await r.json();
+      if (!r.ok || j.xato) throw new Error(j.xato || 'Xatolik yuz berdi');
+      dateBig.textContent = j.sana;
+      cards.innerHTML = kalendarCard(j.kalendar) + obhavoCard(j.obhavo);
+      out.classList.add('show');
+    } catch(e){
+      err.textContent = "Ma'lumotni olib bo'lmadi: " + e.message + ". Internetni tekshirib, qayta urinib ko'ring.";
+      err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Ko\'rish';
+    }
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!input.value) return;
+    load(input.value);
+  });
+
+  // Boshlang'ich ko'rsatish
+  load(input.value);
+})();
+</script>
+</body>
+</html>

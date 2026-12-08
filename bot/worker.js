@@ -54,8 +54,45 @@ export async function answer(env, dt) {
   return out.join('\n');
 }
 
+// Sayt uchun: shu kunning hammasi strukturali JSON. Faqat haqiqiy tayyor fayllardagi maydonlar; hech narsa o'ylab topilmaydi.
+export async function answerJson(env, dt) {
+  const head = `${dt.d}-${MONTHS[dt.mo - 1]} ${dt.y}`;
+  const res = { sana: head, kalendar: { bor: false }, obhavo: { bor: false } };
+  if (dt.y >= KAL[0] && dt.y <= KAL[1]) {
+    const k = (await load(env, `kalendar_burj_muchal/kalendar_${dt.y}.json`))?.[dt.key];
+    if (k) res.kalendar = {
+      bor: true,
+      hafta_kuni: k.hafta_kuni, burj: k.burj, burj_uzbekcha: k.burj_uzbekcha,
+      muchal: k.muchal, element: k.element, hijriy: k.hijriy.matn_uz,
+      oy_fazasi: k.oy_fazasi, oy_yoritilgan_foiz: k.oy_yoritilgan_foiz,
+      manba: "Hisoblangan: astronomy-engine, hijridate (Umm al-Qura); kuzatuv emas"
+    };
+    else res.kalendar = { bor: false, sabab: "bu sana uchun yozuv topilmadi" };
+  } else res.kalendar = { bor: false, sabab: `${KAL[0]}–${KAL[1]} yillar uchun bor, bu yil uchun yo'q` };
+  if (dt.y >= OBH[0] && dt.y <= OBH[1]) {
+    const t = (await load(env, `obhavo_toshkent_samarqand/obhavo_${dt.y}.json`))?.[dt.key]?.obhavo?.Toshkent;
+    if (t && t["o'rtacha_C"] != null) res.obhavo = {
+      bor: true, ortacha_c: t["o'rtacha_C"], min_c: t.min_C, maks_c: t.maks_C,
+      yogin_mm: t.yogin_mm, shamol_tugun: t.shamol_tugun, hodisalar: t.hodisalar || [],
+      manba: "NOAA GSOD, Toshkent stansiyasi. Bulutlilik ma'lumotda yo'q."
+    };
+    else res.obhavo = { bor: false, sabab: "bu sana uchun stansiya yozuvi topilmadi" };
+  } else res.obhavo = { bor: false, sabab: `${OBH[0]}–${OBH[1]} yillar uchun bor, bu yil uchun hozircha yo'q` };
+  return res;
+}
+
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS' };
+
 export default {
   async fetch(req, env) {
+    const url = new URL(req.url);
+    if (req.method === 'OPTIONS' && url.pathname === '/api') return new Response(null, { headers: CORS });
+    if (req.method === 'GET' && url.pathname === '/api') {
+      const dt = parseDate(url.searchParams.get('date') || '');
+      if (!dt) return new Response(JSON.stringify({ xato: "sana noto'g'ri, masalan ?date=2000-05-16" }), { status: 400, headers: { 'content-type': 'application/json', ...CORS } });
+      const j = await answerJson(env, dt);
+      return new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json', ...CORS } });
+    }
     if (req.method !== 'POST') return new Response('Kun Kaliti bot');
     if (env.WEBHOOK_SECRET && req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET)
       return new Response('forbidden', { status: 403 });
