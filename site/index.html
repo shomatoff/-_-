@@ -733,6 +733,9 @@
     }, { passive: true });
 
     function onPointerDown(ev){
+      // Yangi birinchi barmoq/sichqoncha — oldingi imo-ishora tugagan: "qotib qolgan" barmoqlarni tozalaymiz
+      // (webview ba'zan pointerup yubormaydi — shunda globus siqish rejimida qotib qolardi)
+      if (ev.isPrimary){ activePointers = {}; pinchStartDist = 0; dragging = false; }
       try { wrap.setPointerCapture(ev.pointerId); } catch(e){} // ba'zi webview'larda xato berishi mumkin — harakat baribir ishlasin
       activePointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
       var ids = Object.keys(activePointers);
@@ -786,6 +789,7 @@
     wrap.addEventListener('pointermove', onPointerMove);
     wrap.addEventListener('pointerup', onPointerUp);
     wrap.addEventListener('pointercancel', onPointerUp);
+    wrap.addEventListener('lostpointercapture', function(ev){ if (activePointers[ev.pointerId]) onPointerUp(ev); });
     wrap.addEventListener('wheel', function(ev){
       ev.preventDefault();
       zoom = clamp(zoom * (ev.deltaY < 0 ? 1.1 : 0.9), 1, ZMAX);
