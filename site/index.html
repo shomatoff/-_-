@@ -88,26 +88,14 @@
   .datecard .wk{font-size:14px;font-weight:600;color:var(--mut)}
   .datecard .d{font-family:'Instrument Serif',serif;font-size:clamp(34px,6vw,50px);line-height:1;letter-spacing:-.01em}
 
-  /* Globus: kichik ko'rinish — haqiqiy xarita, tug'ilgan joyga qaratilgan (bosilsa — katta, aylantiriladigan globus ochiladi) */
-  .globewrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-  .globe{
-    width:88px;height:88px;border-radius:50%;position:relative;overflow:hidden;flex:none;
-    background:radial-gradient(circle at 32% 28%, #3a79c4, #163a66 55%, #0b1f3d 100%);
-    border:1px solid var(--line); box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.35);
-  }
-  .globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .globe .shade{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 68% 72%, transparent 40%, rgba(0,0,0,.45) 100%)}
-  .globewrap .city{font-size:11.5px;color:var(--mut);font-weight:600;max-width:110px;text-align:center}
-  .globewrap{cursor:pointer}
-  .globewrap:hover .globe{box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 8px 24px rgba(0,0,0,.35),0 0 0 3px rgba(242,166,90,.18)}
-
-  /* Haqiqiy, aylantiriladigan va yaqinlashtiriladigan globus (modal) */
-  .gmodal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px));background:rgba(4,6,16,.72);backdrop-filter:blur(6px)}
-  .gmodal.show{display:flex}
-  .gbox{position:relative;width:min(96vw,640px);height:min(94vh,860px);background:var(--panel-strong);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-  .gbox h3{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:20px;align-self:flex-start}
-  .gclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
-  .gcanvaswrap{width:min(78vw,78vh,500px);height:min(78vw,78vh,500px);max-width:100%;flex:0 1 auto;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle at 34% 30%,#1c3a68,#060d22 75%)}
+  /* Globus: endi doim saytda katta, haqiqiy xaritali, tug'ilgan joyga qaratilgan blok —
+     bosish shart emas, skroll qilinganda ozgina harakatlanadi, suring/siqing — aylantiring/yaqinlashtiring */
+  .gbox{position:relative;background:var(--panel-strong);border:1px solid var(--line);border-radius:22px;padding:20px 12px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+  .gbox[hidden]{display:none}
+  .gboxhead{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .gbox h3{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(20px,3.2vw,26px)}
+  .gboxhead .glabel{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .gcanvaswrap{width:min(calc(100vw - 64px),62vh,440px);height:min(calc(100vw - 64px),62vh,440px);max-width:100%;flex:0 1 auto;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle at 34% 30%,#1c3a68,#060d22 75%)}
   .gcanvaswrap:active{cursor:grabbing}
   .gcanvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .gshade{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.05) inset;background:radial-gradient(circle at 70% 75%,transparent 45%,rgba(0,0,0,.4) 100%);pointer-events:none}
@@ -193,10 +181,24 @@
         <div class="d" id="dateBig"></div>
         <div class="birthmeta" id="birthmeta" hidden></div>
       </div>
-      <div class="globewrap" id="globewrap" hidden>
-        <div class="globe"><canvas id="gthumb" width="88" height="88"></canvas><div class="shade"></div></div>
-        <div class="city" id="globecity"></div>
+    </div>
+
+    <div class="gbox" id="gbox" hidden>
+      <div class="gboxhead">
+        <h3>Globus</h3>
+        <div class="glabel" id="globecity"></div>
       </div>
+      <div class="gcanvaswrap" id="gcanvaswrap">
+        <canvas id="gcanvas" width="320" height="320"></canvas>
+        <div class="gshade" aria-hidden="true"></div>
+        <div class="gloading" id="gloading">Xarita yuklanmoqda…</div>
+      </div>
+      <div class="gzoomrow">
+        <button type="button" class="gzbtn" id="gzout" aria-label="Kichraytirish">&minus;</button>
+        <button type="button" class="gzbtn" id="gzin" aria-label="Kattalashtirish">+</button>
+      </div>
+      <div class="ghint">Haqiqiy xarita — tug'ilgan joyingizga qaratilgan. Suring yoki pastga skroll qiling — aylanadi; g'ildirak, siqish yoki tugmalar bilan yaqinlashtiring.</div>
+      <div class="gsrc">Jahon xaritasi: Strebe, NASA &quot;Blue Marble&quot; asosida — CC BY-SA 3.0 (Wikimedia Commons)</div>
     </div>
 
     <div class="stats" id="stats"></div>
@@ -215,24 +217,6 @@
     Har bir fakt manbasi bilan ko'rsatiladi. Ma'lumotda bo'shliqlar bo'lishi mumkin — 100% to'liqlik va'da qilinmaydi.
     <br>Manbalar: astronomy-engine, hijridate (Umm al-Qura), NOAA GSOD, Vikipediya (CC BY-SA 4.0, inglizcha), Wikidata (CC0), Billboard Hot 100, Box Office Mojo, TVmaze (CC BY-SA 4.0), Steam/GOG, openfootball/football-data/Transfermarkt, UFCStats, F1DB (CC BY 4.0), GitHub reliz sanalari, jahon xaritasi tasviri — Strebe, NASA "Blue Marble" asosida, CC BY-SA 3.0 (Wikimedia Commons). Ba'zi manbalar norasmiy nusxalar — huquqi to'liq tekshirilmagan.
   </footer>
-</div>
-
-<div class="gmodal" id="gmodal" role="dialog" aria-modal="true" aria-label="Globus">
-  <div class="gbox">
-    <button type="button" class="gclose" id="gclose" aria-label="Yopish">&times;</button>
-    <h3 id="gtitle">Globus</h3>
-    <div class="gcanvaswrap" id="gcanvaswrap">
-      <canvas id="gcanvas" width="260" height="260"></canvas>
-      <div class="gshade" aria-hidden="true"></div>
-      <div class="gloading" id="gloading">Xarita yuklanmoqda…</div>
-    </div>
-    <div class="gzoomrow">
-      <button type="button" class="gzbtn" id="gzout" aria-label="Kichraytirish">&minus;</button>
-      <button type="button" class="gzbtn" id="gzin" aria-label="Kattalashtirish">+</button>
-    </div>
-    <div class="ghint">Suring — bemalol aylantiring. G'ildirak, siqish yoki tugmalar bilan yaqinlashtiring.</div>
-    <div class="gsrc">Jahon xaritasi: Strebe, NASA &quot;Blue Marble&quot; asosida — CC BY-SA 3.0 (Wikimedia Commons)</div>
-  </div>
 </div>
 
 <script>
@@ -292,7 +276,13 @@
   var err = document.getElementById('err');
   var btn = form.querySelector('button');
   var currentLoc = null; // geokodlangan joy (lat/lon/label) — globus shu joyga qaratiladi
-  var refreshGlobeThumb = function(){}; // initRealGlobe() pastda haqiqiy funksiyani shu yerga beradi
+  var refreshGlobeThumb = function(){}; // initRealGlobe() pastda haqiqiy funksiyani (updateGlobe) shu yerga beradi
+  // Joy kiritilmaganda (standart osmon ma'lumoti faqat shahar nomini beradi) — globus qaysi joyga qaratilishi
+  var FALLBACK_CITY_COORDS = {
+    'Toshkent': { lat: 41.311, lon: 69.240 },
+    'Samarqand': { lat: 39.627, lon: 66.975 },
+    "O'zbekiston": { lat: 41.377, lon: 64.585 }
+  };
 
   // Tug'ilgan joyni Open-Meteo'ning ochiq, tokensiz geokodlash API'si orqali topish (faqat joy nomi -> koordinata/vaqt mintaqasi).
   async function geocodePlace(q){
@@ -518,12 +508,13 @@
         motCard('Moda', j.moda) + motCard('Ovqat', j.ovqat) + motCard('Tibbiyot', j.tibbiyot);
       openCard(cards.querySelector('.card'));
       currentLoc = loc ? { lat: loc.lat, lon: loc.lon, label: loc.label } : null;
-      refreshGlobeThumb();
-      var gw = document.getElementById('globewrap');
       if (j.osmon && j.osmon.bor && j.osmon.shahar) {
-        document.getElementById('globecity').textContent = j.osmon.shahar;
-        gw.hidden = false;
-      } else { gw.hidden = true; }
+        var gc = currentLoc || FALLBACK_CITY_COORDS[j.osmon.shahar.split(',')[0].trim()] || FALLBACK_CITY_COORDS['O\'zbekiston'];
+        refreshGlobeThumb(gc, j.osmon.shahar);
+      } else {
+        var gbox = document.getElementById('gbox');
+        if (gbox) gbox.hidden = true;
+      }
       out.classList.add('show');
     } catch(e){
       err.textContent = "Ma'lumotni olib bo'lmadi: " + e.message + ". Internetni tekshirib, qayta urinib ko'ring.";
@@ -560,31 +551,22 @@
   // Haqiqiy, aylantiriladigan va yaqinlashtiriladigan globus: kichik dekorativ globusga bosilganda ochiladi.
   // Xarita tasviri: Strebe, NASA "Blue Marble" asosida, CC BY-SA 3.0 (Wikimedia Commons).
   (function initRealGlobe(){
-    var CITY_COORDS = {
-      'Toshkent': { lat: 41.311, lon: 69.240 },
-      'Samarqand': { lat: 39.627, lon: 66.975 }
-    };
-    function cityCoords(name){
-      return CITY_COORDS[name] || { lat: 41.377, lon: 64.585 }; // topilmasa — O'zbekiston markazi taxminan
-    }
     function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 
-    var gw = document.getElementById('globewrap');
-    var modal = document.getElementById('gmodal');
-    var closeBtn = document.getElementById('gclose');
+    var box = document.getElementById('gbox');
     var canvas = document.getElementById('gcanvas');
     var wrap = document.getElementById('gcanvaswrap');
     var loadingEl = document.getElementById('gloading');
     var zinBtn = document.getElementById('gzin');
     var zoutBtn = document.getElementById('gzout');
-    var titleEl = document.getElementById('gtitle');
-    if (!gw || !modal || !canvas || !wrap) return;
+    var cityEl = document.getElementById('globecity');
+    if (!box || !canvas || !wrap) return;
 
     var TEX_URL = 'https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg';
-    var TEX_W = 1024, TEX_H = 512;
+    var TEX_W = 2048, TEX_H = 1024; // kattaroq — yaqinlashtirganda ham tiniqroq
     var texData = null, texReady = false, texLoading = false;
 
-    var SIZE = 260;
+    var SIZE = 320;
     canvas.width = SIZE; canvas.height = SIZE;
     var ctx = canvas.getContext('2d');
     var frame = ctx.createImageData(SIZE, SIZE);
@@ -592,7 +574,8 @@
     function resizeCanvas(){
       var r = wrap.getBoundingClientRect();
       var want = Math.round(Math.max(r.width || 0, r.height || 0)) || SIZE;
-      want = Math.max(220, Math.min(520, want));
+      if (!want) return;
+      want = Math.max(180, Math.min(440, want));
       if (want === SIZE) return;
       SIZE = want;
       canvas.width = SIZE; canvas.height = SIZE;
@@ -604,19 +587,11 @@
     var dragging = false, lastX = 0, lastY = 0, lastInteract = 0;
     var activePointers = {};
     var pinchStartDist = 0, pinchStartZoom = 1;
-    var rafId = null;
+    var rafId = null, visible = false;
     var markerLat = 41.311, markerLon = 69.24;
-
-    // Kichik ko'rinish (sarlavha yonidagi doira): haqiqiy xaritaning kichraytirilgan nusxasi,
-    // doim tug'ilgan joyga qaratilgan (dekorativ emas — bosh globus bilan bir xil hisoblash).
-    var thumbCanvas = document.getElementById('gthumb');
-    var THUMB_SIZE = 88, thumbCtx = null, thumbFrame = null, thumbDst = null;
-    if (thumbCanvas){
-      thumbCanvas.width = THUMB_SIZE; thumbCanvas.height = THUMB_SIZE;
-      thumbCtx = thumbCanvas.getContext('2d');
-      thumbFrame = thumbCtx.createImageData(THUMB_SIZE, THUMB_SIZE);
-      thumbDst = thumbFrame.data;
-    }
+    var lastScrollY = null;
+    var velX = 0, velY = 0, lastMoveT = 0;
+    var ZMAX = 6;
 
     function loadTexture(){
       if (texReady || texLoading) return;
@@ -632,7 +607,6 @@
           texData = octx.getImageData(0, 0, TEX_W, TEX_H).data;
           texReady = true;
           if (loadingEl) loadingEl.hidden = true;
-          renderThumb();
         } catch(e){
           if (loadingEl) loadingEl.textContent = "Xarita yuklanmadi — internetni tekshiring.";
         }
@@ -645,8 +619,6 @@
       img.src = TEX_URL;
     }
 
-    // Umumiy proyeksiya+chizish: asosiy (katta, aylantiriladigan) globus bilan kichik ko'rinish
-    // bir xil hisoblashdan foydalanadi — ikkalasi ham haqiqiy xaritadan, haqiqiy joy ustida.
     function drawGlobe(ctxT, sizeT, frameT, dstT, rotYv, tiltXv, zoomv, mLat, mLon, markerScale){
       dstT.fill(0);
       var W = sizeT, H = sizeT, cx = W / 2, cy = H / 2;
@@ -697,57 +669,74 @@
       drawGlobe(ctx, SIZE, frame, dst, rotY, tiltX, zoom, markerLat, markerLon, 1);
     }
 
-    // Kichik ko'rinishni joriy tug'ilgan joyga (yoki standart Toshkentga) qaratib chizadi —
-    // har doim shu joy ustida statik turadi, aylanmaydi, modal ochilishini kutmaydi.
-    function renderThumb(){
-      if (!texReady || !thumbCtx) return;
-      var c = (typeof currentLoc !== 'undefined' && currentLoc) ? currentLoc : { lat: markerLat, lon: markerLon };
-      var rY = -(c.lon * Math.PI / 180);
-      drawGlobe(thumbCtx, THUMB_SIZE, thumbFrame, thumbDst, rY, -18 * Math.PI / 180, 1, c.lat, c.lon, THUMB_SIZE / 260);
-    }
-
     function loop(){
       rafId = requestAnimationFrame(loop);
-      if (!dragging && pinchStartDist === 0 && (performance.now() - lastInteract > 1100)){
-        rotY += 0.0035;
+      if (!dragging && pinchStartDist === 0){
+        if (Math.abs(velY) > 0.0004 || Math.abs(velX) > 0.0004){
+          rotY += velY; tiltX += velX;
+          velY *= 0.95; velX *= 0.95;
+          lastInteract = performance.now();
+        } else if (performance.now() - lastInteract > 2500){
+          rotY += 0.0025; // tinch turganda sekin o'zi aylanadi
+        }
       }
       render();
     }
-    function startLoop(){ if (!rafId) rafId = requestAnimationFrame(loop); }
+    function startLoop(){ if (!rafId && visible) rafId = requestAnimationFrame(loop); }
     function stopLoop(){ if (rafId){ cancelAnimationFrame(rafId); rafId = null; } }
 
-    function openModal(){
-      var label = document.getElementById('globecity').textContent || '';
-      var c = (typeof currentLoc !== 'undefined' && currentLoc) ? currentLoc : cityCoords(label);
+    // Globus doim saytda katta blok bo'lib turadi (bosish shart emas) — tug'ilgan joy
+    // o'zgarganda (geokodlangandan keyin) shu yerga qaratiladi. Modal/popup endi yo'q.
+    function updateGlobe(c, label){
+      box.hidden = false;
       markerLat = c.lat; markerLon = c.lon;
       rotY = -(markerLon * Math.PI / 180);
       tiltX = -18 * Math.PI / 180;
-      zoom = 1;
-      if (titleEl) titleEl.textContent = (c.label || label || 'Globus');
+      zoom = 1; velX = 0; velY = 0;
+      if (cityEl) cityEl.textContent = c.label || label || '';
       resizeCanvas();
-      if (!texReady && loadingEl){ loadingEl.hidden = false; loadingEl.textContent = 'Xarita yuklanmoqda…'; }
-      modal.classList.add('show');
-      document.body.style.overflow = 'hidden';
       loadTexture();
       lastInteract = performance.now() - 2000;
       startLoop();
     }
-    function closeModal(){
-      modal.classList.remove('show');
-      document.body.style.overflow = '';
-      stopLoop();
-    }
 
-    gw.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function(ev){ if (ev.target === modal) closeModal(); });
-    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+    // Ko'rinmay qolganda (uzoq skroll qilinganda yoki ilova fonga ketganda) aylantirish
+    // to'xtaydi — batareya/protsessor sarflanmaydi, Mini App ichida ham qotib qolmaydi.
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        visible = entries[0] && entries[0].isIntersecting;
+        if (visible){ resizeCanvas(); startLoop(); } else stopLoop();
+        // Telegram Mini App: globusni pastga sursangiz, Telegram buni "ilovani yopish" deb
+        // tushunmasligi uchun — globus ekranda turganda vertikal yopish-surish o'chiriladi.
+        try {
+          if (tg && tg.disableVerticalSwipes){
+            if (visible) tg.disableVerticalSwipes(); else tg.enableVerticalSwipes();
+          }
+        } catch(e){}
+      }, { threshold: 0.01 }).observe(wrap);
+    } else {
+      visible = true;
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stopLoop(); else if (visible) startLoop();
+    });
+
+    // "Skroll qilinganda harakatlansin" — sahifani skroll qilganda globus shunga
+    // mos sal aylanadi (tirik his beradi), lekin tug'ilgan joy markazida qolaveradi.
+    window.addEventListener('scroll', function(){
+      if (lastScrollY === null){ lastScrollY = window.scrollY; return; }
+      var dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      if (!dy) return;
+      rotY += dy * 0.006;
+      lastInteract = performance.now();
+    }, { passive: true });
 
     function onPointerDown(ev){
       wrap.setPointerCapture(ev.pointerId);
       activePointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
       var ids = Object.keys(activePointers);
-      if (ids.length === 1){ dragging = true; lastX = ev.clientX; lastY = ev.clientY; }
+      if (ids.length === 1){ dragging = true; lastX = ev.clientX; lastY = ev.clientY; velX = 0; velY = 0; lastMoveT = performance.now(); }
       else if (ids.length === 2){
         dragging = false;
         var pts = ids.map(function(k){ return activePointers[k]; });
@@ -764,20 +753,33 @@
       if (ids.length === 2){
         var pts = ids.map(function(k){ return activePointers[k]; });
         var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (pinchStartDist > 10) zoom = clamp(pinchStartZoom * (dist / pinchStartDist), 1, 3.4);
+        if (pinchStartDist > 10) zoom = clamp(pinchStartZoom * (dist / pinchStartDist), 1, ZMAX);
         return;
       }
       if (!dragging) return;
       var dx = ev.clientX - lastX, dy = ev.clientY - lastY;
       lastX = ev.clientX; lastY = ev.clientY;
-      rotY += dx * 0.012;
-      tiltX = clamp(tiltX - dy * 0.010, -80 * Math.PI / 180, 80 * Math.PI / 180);
+      // Barmoq ostidagi nuqta barmoq bilan birga yursin: burchak = siljish / ekrandagi radius
+      var rPx = Math.max(60, (wrap.getBoundingClientRect().width / 2) * zoom);
+      var flip = Math.cos(tiltX) < 0 ? -1 : 1; // globus ag'darilganda ham chap-o'ng to'g'ri ishlasin
+      var aY = flip * dx / rPx, aX = -dy / rPx;
+      rotY += aY;
+      tiltX += aX; // cheklovsiz — qutblar orqali ham to'liq erkin ag'dariladi
+      var t = performance.now(), dt = Math.max(8, t - lastMoveT);
+      lastMoveT = t;
+      // inersiya uchun tezlik (kadr ~16ms ga keltirilgan, silliqlangan)
+      velY = velY * 0.5 + (aY * 16 / dt) * 0.5;
+      velX = velX * 0.5 + (aX * 16 / dt) * 0.5;
     }
     function onPointerUp(ev){
       delete activePointers[ev.pointerId];
       var left = Object.keys(activePointers).length;
       if (left < 2) pinchStartDist = 0;
-      if (left === 0) dragging = false;
+      if (left === 0){
+        dragging = false;
+        // Uzoq turib qo'yib yuborilsa — inersiya yo'q; tez "otib" yuborilsa — aylanishda davom etadi
+        if (performance.now() - lastMoveT > 90){ velX = 0; velY = 0; }
+      }
       lastInteract = performance.now();
     }
     wrap.addEventListener('pointerdown', onPointerDown);
@@ -786,16 +788,16 @@
     wrap.addEventListener('pointercancel', onPointerUp);
     wrap.addEventListener('wheel', function(ev){
       ev.preventDefault();
-      zoom = clamp(zoom * (ev.deltaY < 0 ? 1.1 : 0.9), 1, 3.4);
+      zoom = clamp(zoom * (ev.deltaY < 0 ? 1.1 : 0.9), 1, ZMAX);
       lastInteract = performance.now();
     }, { passive: false });
-    zinBtn.addEventListener('click', function(){ zoom = clamp(zoom * 1.25, 1, 3.4); lastInteract = performance.now(); });
-    zoutBtn.addEventListener('click', function(){ zoom = clamp(zoom / 1.25, 1, 3.4); lastInteract = performance.now(); });
-    window.addEventListener('resize', function(){ if (modal.classList.contains('show')) resizeCanvas(); });
+    zinBtn.addEventListener('click', function(){ zoom = clamp(zoom * 1.25, 1, ZMAX); lastInteract = performance.now(); });
+    zoutBtn.addEventListener('click', function(){ zoom = clamp(zoom / 1.25, 1, ZMAX); lastInteract = performance.now(); });
+    window.addEventListener('resize', function(){ if (!box.hidden) resizeCanvas(); });
 
-    // Kichik ko'rinish doim to'g'ri joyni ko'rsatishi uchun: xaritani darhol yuklaymiz
-    // (modal ochilishini kutmasdan) va tashqi load() currentLoc o'zgarganda shu yerga murojaat qila oladi.
-    refreshGlobeThumb = renderThumb;
+    // Tashqi load() tug'ilgan joy (currentLoc) o'zgarganda shu yerga murojaat qila oladi;
+    // xaritani darhol (ko'rinishini kutmasdan) fonda yuklab qo'yamiz.
+    refreshGlobeThumb = updateGlobe;
     loadTexture();
   })();
 
