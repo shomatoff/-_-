@@ -86,6 +86,26 @@
   @keyframes markpulse{0%{box-shadow:0 0 0 0 rgba(242,166,90,.55)}70%{box-shadow:0 0 0 10px rgba(242,166,90,0)}100%{box-shadow:0 0 0 0 rgba(242,166,90,0)}}
   @media (prefers-reduced-motion:reduce){ .globe .spin{animation:none} .globe .mark{animation:none} }
   .globewrap .city{font-size:11.5px;color:var(--mut);font-weight:600;max-width:110px;text-align:center}
+  .globewrap{cursor:pointer}
+  .globewrap:hover .globe{box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 8px 24px rgba(0,0,0,.35),0 0 0 3px rgba(242,166,90,.18)}
+
+  /* Haqiqiy, aylantiriladigan va yaqinlashtiriladigan globus (modal) */
+  .gmodal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px));background:rgba(4,6,16,.72);backdrop-filter:blur(6px)}
+  .gmodal.show{display:flex}
+  .gbox{position:relative;width:min(92vw,360px);background:var(--panel-strong);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .gbox h3{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:20px;align-self:flex-start}
+  .gclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .gcanvaswrap{width:260px;height:260px;max-width:100%;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle at 34% 30%,#1c3a68,#060d22 75%)}
+  .gcanvaswrap:active{cursor:grabbing}
+  .gcanvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .gshade{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.05) inset;background:radial-gradient(circle at 70% 75%,transparent 45%,rgba(0,0,0,.4) 100%);pointer-events:none}
+  .gloading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12.5px;text-align:center;padding:0 20px;background:rgba(6,10,26,.4)}
+  .gloading[hidden]{display:none}
+  .gzoomrow{display:flex;align-items:center;gap:10px}
+  .gzbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+  .gzbtn:active{transform:translateY(1px)}
+  .ghint{font-size:12px;color:var(--mut);text-align:center;line-height:1.4}
+  .gsrc{font-size:11px;color:var(--mut);text-align:center;line-height:1.4}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
   .stat{display:flex;flex-direction:column;gap:3px;padding:18px 18px;background:var(--panel-strong)}
@@ -177,8 +197,26 @@
 
   <footer>
     Har bir fakt manbasi bilan ko'rsatiladi. Ma'lumotda bo'shliqlar bo'lishi mumkin — 100% to'liqlik va'da qilinmaydi.
-    <br>Manbalar: astronomy-engine, hijridate (Umm al-Qura), NOAA GSOD, Vikipediya (CC BY-SA 4.0, inglizcha), Wikidata (CC0), Billboard Hot 100, Box Office Mojo, TVmaze (CC BY-SA 4.0), Steam/GOG, openfootball/football-data/Transfermarkt, UFCStats, F1DB (CC BY 4.0), GitHub reliz sanalari. Ba'zi manbalar norasmiy nusxalar — huquqi to'liq tekshirilmagan.
+    <br>Manbalar: astronomy-engine, hijridate (Umm al-Qura), NOAA GSOD, Vikipediya (CC BY-SA 4.0, inglizcha), Wikidata (CC0), Billboard Hot 100, Box Office Mojo, TVmaze (CC BY-SA 4.0), Steam/GOG, openfootball/football-data/Transfermarkt, UFCStats, F1DB (CC BY 4.0), GitHub reliz sanalari, jahon xaritasi tasviri — Strebe, NASA "Blue Marble" asosida, CC BY-SA 3.0 (Wikimedia Commons). Ba'zi manbalar norasmiy nusxalar — huquqi to'liq tekshirilmagan.
   </footer>
+</div>
+
+<div class="gmodal" id="gmodal" role="dialog" aria-modal="true" aria-label="Globus">
+  <div class="gbox">
+    <button type="button" class="gclose" id="gclose" aria-label="Yopish">&times;</button>
+    <h3 id="gtitle">Globus</h3>
+    <div class="gcanvaswrap" id="gcanvaswrap">
+      <canvas id="gcanvas" width="260" height="260"></canvas>
+      <div class="gshade" aria-hidden="true"></div>
+      <div class="gloading" id="gloading">Xarita yuklanmoqda…</div>
+    </div>
+    <div class="gzoomrow">
+      <button type="button" class="gzbtn" id="gzout" aria-label="Kichraytirish">&minus;</button>
+      <button type="button" class="gzbtn" id="gzin" aria-label="Kattalashtirish">+</button>
+    </div>
+    <div class="ghint">Suring — bemalol aylantiring. G'ildirak, siqish yoki tugmalar bilan yaqinlashtiring.</div>
+    <div class="gsrc">Jahon xaritasi: Strebe, NASA &quot;Blue Marble&quot; asosida — CC BY-SA 3.0 (Wikimedia Commons)</div>
+  </div>
 </div>
 
 <script>
@@ -437,6 +475,203 @@
     if (!input.value) return;
     load(input.value);
   });
+
+  // Haqiqiy, aylantiriladigan va yaqinlashtiriladigan globus: kichik dekorativ globusga bosilganda ochiladi.
+  // Xarita tasviri: Strebe, NASA "Blue Marble" asosida, CC BY-SA 3.0 (Wikimedia Commons).
+  (function initRealGlobe(){
+    var CITY_COORDS = {
+      'Toshkent': { lat: 41.311, lon: 69.240 },
+      'Samarqand': { lat: 39.627, lon: 66.975 }
+    };
+    function cityCoords(name){
+      return CITY_COORDS[name] || { lat: 41.377, lon: 64.585 }; // topilmasa — O'zbekiston markazi taxminan
+    }
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+    var gw = document.getElementById('globewrap');
+    var modal = document.getElementById('gmodal');
+    var closeBtn = document.getElementById('gclose');
+    var canvas = document.getElementById('gcanvas');
+    var wrap = document.getElementById('gcanvaswrap');
+    var loadingEl = document.getElementById('gloading');
+    var zinBtn = document.getElementById('gzin');
+    var zoutBtn = document.getElementById('gzout');
+    var titleEl = document.getElementById('gtitle');
+    if (!gw || !modal || !canvas || !wrap) return;
+
+    var TEX_URL = 'https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg';
+    var TEX_W = 1024, TEX_H = 512;
+    var texData = null, texReady = false, texLoading = false;
+
+    var SIZE = 260;
+    canvas.width = SIZE; canvas.height = SIZE;
+    var ctx = canvas.getContext('2d');
+    var frame = ctx.createImageData(SIZE, SIZE);
+    var dst = frame.data;
+
+    var rotY = 0, tiltX = -18 * Math.PI / 180, zoom = 1;
+    var dragging = false, lastX = 0, lastY = 0, lastInteract = 0;
+    var activePointers = {};
+    var pinchStartDist = 0, pinchStartZoom = 1;
+    var rafId = null;
+    var markerLat = 41.311, markerLon = 69.24;
+
+    function loadTexture(){
+      if (texReady || texLoading) return;
+      texLoading = true;
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function(){
+        try {
+          var oc = document.createElement('canvas');
+          oc.width = TEX_W; oc.height = TEX_H;
+          var octx = oc.getContext('2d');
+          octx.drawImage(img, 0, 0, TEX_W, TEX_H);
+          texData = octx.getImageData(0, 0, TEX_W, TEX_H).data;
+          texReady = true;
+          if (loadingEl) loadingEl.hidden = true;
+        } catch(e){
+          if (loadingEl) loadingEl.textContent = "Xarita yuklanmadi — internetni tekshiring.";
+        }
+        texLoading = false;
+      };
+      img.onerror = function(){
+        texLoading = false;
+        if (loadingEl) loadingEl.textContent = "Xarita yuklanmadi — internetni tekshiring.";
+      };
+      img.src = TEX_URL;
+    }
+
+    function render(){
+      if (!texReady) return;
+      dst.fill(0);
+      var W = SIZE, H = SIZE, cx = W / 2, cy = H / 2;
+      var R = (W / 2) * 0.97 * zoom;
+      var cT = Math.cos(tiltX), sT = Math.sin(tiltX);
+      var cR = Math.cos(rotY), sR = Math.sin(rotY);
+      for (var y = 0; y < H; y++){
+        var ny = (y - cy) / R, ny2 = ny * ny;
+        if (ny2 > 1) continue;
+        for (var x = 0; x < W; x++){
+          var nx = (x - cx) / R;
+          var d2 = nx * nx + ny2;
+          if (d2 > 1) continue;
+          var nz = Math.sqrt(1 - d2);
+          var x1 = nx * cR - nz * sR;
+          var z1 = nx * sR + nz * cR;
+          var y1 = ny;
+          var y2 = y1 * cT + z1 * sT;
+          var z2 = -y1 * sT + z1 * cT;
+          var lat = Math.asin(clamp(y2, -1, 1));
+          var lon = Math.atan2(x1, z2);
+          var u = (lon + Math.PI) / (2 * Math.PI);
+          var v = (Math.PI / 2 - lat) / Math.PI;
+          var tx = Math.floor(u * TEX_W); if (tx < 0) tx = 0; else if (tx >= TEX_W) tx = TEX_W - 1;
+          var ty = Math.floor(v * TEX_H); if (ty < 0) ty = 0; else if (ty >= TEX_H) ty = TEX_H - 1;
+          var si = (ty * TEX_W + tx) * 4, di = (y * W + x) * 4;
+          dst[di] = texData[si]; dst[di + 1] = texData[si + 1]; dst[di + 2] = texData[si + 2]; dst[di + 3] = 255;
+        }
+      }
+      ctx.putImageData(frame, 0, 0);
+
+      var latR = markerLat * Math.PI / 180, lonR = markerLon * Math.PI / 180;
+      var wx = Math.cos(latR) * Math.sin(lonR), wy = Math.sin(latR), wz = Math.cos(latR) * Math.cos(lonR);
+      var mx1 = wx, my1 = wy * cT - wz * sT, mz1 = wy * sT + wz * cT;
+      var mx2 = mx1 * cR + mz1 * sR, my2 = my1, mz2 = -mx1 * sR + mz1 * cR;
+      if (mz2 > 0.02){
+        var sx = cx + mx2 * R, sy = cy + my2 * R;
+        ctx.beginPath(); ctx.arc(sx, sy, 4.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#f2a65a'; ctx.shadowColor = 'rgba(242,166,90,.9)'; ctx.shadowBlur = 8;
+        ctx.fill(); ctx.shadowBlur = 0;
+        ctx.beginPath(); ctx.arc(sx, sy, 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = '#1a1226'; ctx.fill();
+      }
+    }
+
+    function loop(){
+      rafId = requestAnimationFrame(loop);
+      if (!dragging && pinchStartDist === 0 && (performance.now() - lastInteract > 1100)){
+        rotY += 0.0035;
+      }
+      render();
+    }
+    function startLoop(){ if (!rafId) rafId = requestAnimationFrame(loop); }
+    function stopLoop(){ if (rafId){ cancelAnimationFrame(rafId); rafId = null; } }
+
+    function openModal(){
+      var c = cityCoords(document.getElementById('globecity').textContent || '');
+      markerLat = c.lat; markerLon = c.lon;
+      rotY = -(markerLon * Math.PI / 180);
+      tiltX = -18 * Math.PI / 180;
+      zoom = 1;
+      if (titleEl) titleEl.textContent = document.getElementById('globecity').textContent || 'Globus';
+      if (!texReady && loadingEl){ loadingEl.hidden = false; loadingEl.textContent = 'Xarita yuklanmoqda…'; }
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      loadTexture();
+      lastInteract = performance.now() - 2000;
+      startLoop();
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      stopLoop();
+    }
+
+    gw.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(ev){ if (ev.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+    function onPointerDown(ev){
+      wrap.setPointerCapture(ev.pointerId);
+      activePointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(activePointers);
+      if (ids.length === 1){ dragging = true; lastX = ev.clientX; lastY = ev.clientY; }
+      else if (ids.length === 2){
+        dragging = false;
+        var pts = ids.map(function(k){ return activePointers[k]; });
+        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchStartZoom = zoom;
+      }
+      lastInteract = performance.now();
+    }
+    function onPointerMove(ev){
+      if (!activePointers[ev.pointerId]) return;
+      activePointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(activePointers);
+      lastInteract = performance.now();
+      if (ids.length === 2){
+        var pts = ids.map(function(k){ return activePointers[k]; });
+        var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (pinchStartDist > 10) zoom = clamp(pinchStartZoom * (dist / pinchStartDist), 1, 3.4);
+        return;
+      }
+      if (!dragging) return;
+      var dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+      lastX = ev.clientX; lastY = ev.clientY;
+      rotY += dx * 0.012;
+      tiltX = clamp(tiltX - dy * 0.010, -80 * Math.PI / 180, 80 * Math.PI / 180);
+    }
+    function onPointerUp(ev){
+      delete activePointers[ev.pointerId];
+      var left = Object.keys(activePointers).length;
+      if (left < 2) pinchStartDist = 0;
+      if (left === 0) dragging = false;
+      lastInteract = performance.now();
+    }
+    wrap.addEventListener('pointerdown', onPointerDown);
+    wrap.addEventListener('pointermove', onPointerMove);
+    wrap.addEventListener('pointerup', onPointerUp);
+    wrap.addEventListener('pointercancel', onPointerUp);
+    wrap.addEventListener('wheel', function(ev){
+      ev.preventDefault();
+      zoom = clamp(zoom * (ev.deltaY < 0 ? 1.1 : 0.9), 1, 3.4);
+      lastInteract = performance.now();
+    }, { passive: false });
+    zinBtn.addEventListener('click', function(){ zoom = clamp(zoom * 1.25, 1, 3.4); lastInteract = performance.now(); });
+    zoutBtn.addEventListener('click', function(){ zoom = clamp(zoom / 1.25, 1, 3.4); lastInteract = performance.now(); });
+  })();
 
   load(input.value);
 })();
