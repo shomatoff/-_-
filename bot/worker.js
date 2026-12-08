@@ -184,7 +184,7 @@ async function catDunyoVoqealari(env, dt) {
   ]);
   return {
     bor: true, hodisalar: hod, tugilganlar: tug, vafot_etganlar: vaf,
-    manba: (v.manba || "Wikipedia 'On this day', CC BY-SA 4.0") + " — asl matn inglizcha, avtomatik tarjima qilingan (MyMemory)"
+    manba: (v.manba || "Wikipedia 'On this day', CC BY-SA 4.0") + " — asl matn inglizcha, avtomatik tarjima qilingan"
   };
 }
 
