@@ -76,6 +76,7 @@
 
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-bottom:28px}
   .card{background:var(--panel-strong);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+  .card .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .card h3{margin:0;font-size:14px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
   .card .big{font-family:'Instrument Serif',serif;font-size:clamp(40px,8vw,60px);line-height:1;font-variant-numeric:tabular-nums}
   .card .line{font-size:15px;line-height:1.5;color:var(--sec)}
@@ -117,7 +118,7 @@
 
   <div class="hero">
     <h2>Tug'ilgan kuningda dunyoda nima bo'lgan?</h2>
-    <p>Sanangizni kiriting — o'sha kunning kalendari, burji va Toshkent ob-havosini haqiqiy manbalardan ko'rsataman. Qolgan toifalar (musiqa, kino, futbol va h.k.) ustida ishlanmoqda.</p>
+    <p>Sanangizni kiriting — o'sha kunning kalendari, ob-havosi, musiqasi, kinosi va yana o'nlab toifada nima bo'lganini manbasi bilan ko'rsataman.</p>
     <form id="f">
       <input type="date" id="d" min="1900-01-01" max="2026-12-31" value="2000-05-16" required>
       <button class="go" type="submit">Ko'rish</button>
@@ -136,21 +137,19 @@
 
     <div class="stats" id="stats"></div>
 
-    <div class="grid" id="cards"></div>
-
     <div class="cathead" id="toifalar">
       <h2>15 toifa, har birining manbasi ochiq</h2>
       <div class="legend">
         <span><span class="chip bor">Ma'lumot bor</span></span>
-        <span><span class="chip soon">Tez orada</span></span>
+        <span><span class="chip soon">Bu sana uchun yo'q</span></span>
       </div>
     </div>
-    <div class="catgrid" id="catgrid"></div>
+    <div class="grid" id="cards"></div>
   </div>
 
   <footer>
     Har bir fakt manbasi bilan ko'rsatiladi. Ma'lumotda bo'shliqlar bo'lishi mumkin — 100% to'liqlik va'da qilinmaydi.
-    <br>Manbalar: astronomy-engine, hijridate (Umm al-Qura), NOAA GSOD. Keyingi toifalar uchun: Vikipediya (CC BY-SA 4.0), Wikidata (CC0), Billboard, Box Office Mojo, TVmaze, openfootball/Transfermarkt, UFCStats, F1DB (CC BY 4.0), GitHub relizlari.
+    <br>Manbalar: astronomy-engine, hijridate (Umm al-Qura), NOAA GSOD, Vikipediya (CC BY-SA 4.0, inglizcha), Wikidata (CC0), Billboard Hot 100, Box Office Mojo, TVmaze (CC BY-SA 4.0), Steam/GOG, openfootball/football-data/Transfermarkt, UFCStats, F1DB (CC BY 4.0), GitHub reliz sanalari. Ba'zi manbalar norasmiy nusxalar — huquqi to'liq tekshirilmagan.
   </footer>
 </div>
 
@@ -183,7 +182,6 @@
   var out = document.getElementById('out');
   var cards = document.getElementById('cards');
   var statsEl = document.getElementById('stats');
-  var catgrid = document.getElementById('catgrid');
   var dateBig = document.getElementById('dateBig');
   var wk = document.getElementById('wk');
   var err = document.getElementById('err');
@@ -193,67 +191,103 @@
   var num = function(v){ return String(v).replace('.', ','); };
   var sign = function(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v).toFixed(1)); };
 
-  // 15 toifaning statik ro'yxati: nomi, manbasi, narxi. Faqat Kalendar va Ob-havo'da haqiqiy, sana bo'yicha ma'lumot bor.
-  var CATS = [
-    { name: 'Kalendar va burj', source: 'astronomy-engine, hijridate (Umm al-Qura)', price: 'Bepul', live: true },
-    { name: 'Ob-havo (Toshkent)', source: 'NOAA GSOD, 1980–2020', price: 'Bepul', live: true },
-    { name: 'Osmon', source: 'astronomy-engine (hisoblangan, kuzatuv emas)', price: 'Bepul', desc: "Oy fazasi, yoritilganlik foizi, quyosh chiqishi va botishi." },
-    { name: 'Dunyo voqealari', source: "Vikipediya, CC BY-SA 4.0 (inglizcha)", price: 'Pullik', desc: "Shu kuni tarixda nima bo'lgani." },
-    { name: 'Musiqa', source: 'Billboard Hot 100 (AQSh)', price: 'Pullik', desc: "Shu haftaning birinchi qo'shig'i." },
-    { name: 'Kino', source: 'Box Office Mojo (AQSh)', price: 'Pullik', desc: "Kassadagi yetakchi film." },
-    { name: 'Seriallar', source: 'TVmaze, CC BY-SA 4.0', price: 'Pullik', desc: "Shu kuni efirga chiqqan epizodlar." },
-    { name: "O'yinlar", source: 'Steam va GOG jamlanmasi', price: 'Pullik', desc: "Shu kuni chiqqan o'yinlar." },
-    { name: 'Futbol', source: 'openfootball, football-data, Transfermarkt', price: 'Pullik', desc: "O'yinlar va tug'ilgan futbolchilar." },
-    { name: 'Jang sporti', source: 'UFCStats (faqat UFC)', price: 'Pullik', desc: "Shu kungi UFC uchrashuvlari." },
-    { name: 'Avtomobillar', source: 'F1DB, CC BY 4.0 (faqat Formula 1)', price: 'Pullik', desc: "Formula 1 poygalari va natijalar." },
-    { name: 'Texnologiya', source: 'GitHub reliz sanalari', price: 'Pullik', desc: "Shu kuni chiqqan dasturiy relizlar." },
-    { name: 'Moda', source: 'Wikidata, CC0', price: 'Pullik', desc: "Shu kuni tug'ilgan moda namoyandalari." },
-    { name: 'Ovqat', source: 'Wikidata, CC0', price: 'Pullik', desc: "Oshpazlik olamidagi voqealar." },
-    { name: 'Tibbiyot', source: 'Wikidata, CC0', price: 'Pullik', desc: "Tibbiyot sohasidagi voqealar." }
-  ];
-
-  function renderCatGrid(){
-    catgrid.innerHTML = CATS.map(function(c, i){
-      var n = String(i + 1).padStart(2, '0');
-      var chip = c.live ? '<span class="chip bor">Ma\'lumot bor</span>' : '<span class="chip soon">Tez orada</span>';
-      var desc = c.live ? "Yuqoridagi katakda ko'ring." : esc(c.desc || '');
-      var cls = 'catcard' + (c.live ? ' active' : '');
-      var inner =
-        '<div class="top"><span class="num">' + n + '</span><span class="price">' + esc(c.price) + '</span></div>' +
-        '<div class="name">' + esc(c.name) + '</div>' +
-        '<div>' + chip + '</div>' +
-        '<div class="desc">' + desc + '</div>' +
-        '<div class="source">' + esc(c.source) + '</div>' +
-        (c.live ? '<div class="open">Ko\'rish ↑</div>' : '');
-      if (c.live) {
-        return '<a class="' + cls + '" href="#cards">' + inner + '</a>';
-      }
-      return '<div class="' + cls + '">' + inner + '</div>';
-    }).join('');
+  function chip(bor){ return bor ? '<span class="chip bor">Ma\'lumot bor</span>' : '<span class="chip soon">Bu sana uchun yo\'q</span>'; }
+  function card(title, bodyHtml, manba, bor){
+    return '<div class="card' + (bor ? '' : ' empty') + '">' +
+      '<div class="ch"><h3>' + esc(title) + '</h3>' + chip(bor) + '</div>' +
+      bodyHtml +
+      '<div class="src">' + esc(manba || '') + '</div>' +
+    '</div>';
   }
-  renderCatGrid();
+  function line(s){ return '<div class="line">' + s + '</div>'; }
 
   function kalendarCard(k){
-    if (!k.bor) return '<div class="card empty"><h3>Kalendar</h3><div class="line">' + esc(k.sabab) + '</div></div>';
-    return '<div class="card">' +
-      '<h3>Kalendar</h3>' +
-      '<div class="line"><b>' + esc(k.hafta_kuni) + '</b> &middot; Burj: ' + esc(k.burj_uzbekcha) + ' (' + esc(k.burj) + ')</div>' +
-      '<div class="line">Xitoy yili: ' + esc(k.muchal) + ', ' + esc(k.element) + '</div>' +
-      '<div class="line">Hijriy: ' + esc(k.hijriy) + '</div>' +
-      '<div class="line">Oy: ' + esc(k.oy_fazasi) + ', ' + k.oy_yoritilgan_foiz + '% yoritilgan</div>' +
-      '<div class="src">' + esc(k.manba) + '</div>' +
-    '</div>';
+    if (!k.bor) return card('Kalendar', line(esc(k.sabab)), '', false);
+    return card('Kalendar',
+      line('<b>' + esc(k.hafta_kuni) + '</b> &middot; Burj: ' + esc(k.burj_uzbekcha) + ' (' + esc(k.burj) + ')') +
+      line('Xitoy yili: ' + esc(k.muchal) + ', ' + esc(k.element)) +
+      line('Hijriy: ' + esc(k.hijriy)) +
+      line('Oy: ' + esc(k.oy_fazasi) + ', ' + k.oy_yoritilgan_foiz + '% yoritilgan'),
+      k.manba, true);
   }
   function obhavoCard(o){
-    if (!o.bor) return '<div class="card empty"><h3>Ob-havo</h3><div class="line">' + esc(o.sabab) + '</div></div>';
-    var ev = (o.hodisalar && o.hodisalar.length) ? ('<div class="line">Qayd etilgan: ' + esc(o.hodisalar.join(', ')) + '</div>') : '';
-    return '<div class="card">' +
-      '<h3>Ob-havo (Toshkent)</h3>' +
+    if (!o.bor) return card('Ob-havo (Toshkent)', line(esc(o.sabab)), '', false);
+    var ev = (o.hodisalar && o.hodisalar.length) ? line('Qayd etilgan: ' + esc(o.hodisalar.join(', '))) : '';
+    return card('Ob-havo (Toshkent)',
       '<div class="big">' + sign(o.ortacha_c) + '°</div>' +
-      '<div class="line">' + sign(o.min_c) + '° dan ' + sign(o.maks_c) + '° gacha &middot; yog\'in ' + num(o.yogin_mm) + ' mm &middot; shamol ' + num(o.shamol_tugun) + ' tugun</div>' +
-      ev +
-      '<div class="src">' + esc(o.manba) + '</div>' +
-    '</div>';
+      line(sign(o.min_c) + '° dan ' + sign(o.maks_c) + '° gacha &middot; yog\'in ' + num(o.yogin_mm) + ' mm &middot; shamol ' + num(o.shamol_tugun) + ' tugun') + ev,
+      o.manba, true);
+  }
+  function osmonCard(o){
+    if (!o.bor) return card('Osmon', line(esc(o.sabab)), '', false);
+    return card('Osmon',
+      line(esc(o.shahar) + ': ' + esc(o.oy_fazasi) + ', ' + o.oy_yoritilgan_foiz + '% yoritilgan') +
+      line('Quyosh: ' + esc(o.quyosh_chiqishi) + ' dan ' + esc(o.quyosh_botishi) + ' gacha (' + Math.round(o.kun_uzunligi_daqiqa / 60) + ' soat ' + (o.kun_uzunligi_daqiqa % 60) + ' daqiqa)'),
+      o.manba, true);
+  }
+  function musiqaCard(o){
+    if (!o.bor) return card('Musiqa', line(esc(o.sabab)), '', false);
+    return card('Musiqa',
+      line('<b>#1:</b> ' + esc(o.top1_qoshiq) + ' — ' + esc(o.top1_ijrochi)) +
+      line(esc(o.jadval) + ', ' + esc(o.jadval_sanasi) + ' jadvali'),
+      o.manba, true);
+  }
+  function kinoCard(o){
+    if (!o.bor) return card('Kino', line(esc(o.sabab)), '', false);
+    return card('Kino',
+      line('<b>#1:</b> ' + esc(o.top1_film)) +
+      line("Kunlik tushum: $" + Number(o.top1_tushum_usd).toLocaleString('en-US') + ' &middot; ' + o.kinoteatrlar + ' kinoteatrda'),
+      o.manba, true);
+  }
+  function seriallarCard(o){
+    if (!o.bor) return card('Seriallar', line(esc(o.sabab)), '', false);
+    return card('Seriallar',
+      line(o.jami + ' epizod efirga chiqqan') +
+      (o.misol_nomi ? line('Masalan: ' + esc(o.misol_nomi) + (o.misol_kanal ? ' (' + esc(o.misol_kanal) + ')' : '')) : ''),
+      o.manba, true);
+  }
+  function oyinlarCard(o){
+    if (!o.bor) return card("O'yinlar", line(esc(o.sabab)), '', false);
+    return card("O'yinlar",
+      line(o.jami + " ta o'yin chiqqan") + line('Masalan: ' + esc(o.misol_nomi)),
+      o.manba, true);
+  }
+  function jangSportiCard(o){
+    if (!o.bor) return card('Jang sporti', line(esc(o.sabab)), '', false);
+    return card('Jang sporti',
+      line('<b>' + esc(o.musobaqa) + '</b>') + line(esc(o.joy)) + (o.bosh_jang ? line('Bosh jang: ' + esc(o.bosh_jang)) : ''),
+      o.manba, true);
+  }
+  function avtomobillarCard(o){
+    if (!o.bor) return card('Avtomobillar', line(esc(o.sabab)), '', false);
+    var rows = [];
+    if (o.poygalar_soni) rows.push(line('<b>' + esc(o.poyga_nomi || 'Poyga') + '</b>' + (o.golib ? ' — g\'olib: ' + esc(o.golib) + (o.golib_jamoa ? ' (' + esc(o.golib_jamoa) + ')' : '') : '')));
+    if (o.tugilgan_haydovchilar_soni) rows.push(line(o.tugilgan_haydovchilar_soni + ' F1 haydovchi shu kuni tug\'ilgan'));
+    if (o.vafot_etgan_haydovchilar_soni) rows.push(line(o.vafot_etgan_haydovchilar_soni + ' F1 haydovchi shu kuni vafot etgan'));
+    return card('Avtomobillar', rows.join(''), o.manba, true);
+  }
+  function texnologiyaCard(o){
+    if (!o.bor) return card('Texnologiya', line(esc(o.sabab)), '', false);
+    return card('Texnologiya', o.relizlar.map(function(r){ return line(esc(r)); }).join(''), o.manba, true);
+  }
+  function futbolCard(o){
+    if (!o.bor) return card('Futbol', line(esc(o.sabab)), '', false);
+    var rows = [line(o.oyinlar_soni + " o'yin qayd etilgan")];
+    if (o.misol) rows.push(line('Masalan: ' + esc(o.misol)));
+    if (o.tugilgan_futbolchilar_soni) rows.push(line(o.tugilgan_futbolchilar_soni + " futbolchi shu kuni tug'ilgan"));
+    return card('Futbol', rows.join(''), o.manba, true);
+  }
+  function dunyoCard(o){
+    if (!o.bor) return card('Dunyo voqealari', line(esc(o.sabab)), '', false);
+    var rows = [];
+    if (o.hodisalar.length) rows.push(line('<b>Voqea:</b> ' + o.hodisalar.map(esc).join('; ')));
+    if (o.tugilganlar.length) rows.push(line("<b>Tug'ilgan:</b> " + o.tugilganlar.map(esc).join('; ')));
+    if (o.vafot_etganlar.length) rows.push(line('<b>Vafot etgan:</b> ' + o.vafot_etganlar.map(esc).join('; ')));
+    return card('Dunyo voqealari', rows.join(''), o.manba, true);
+  }
+  function motCard(title, o){
+    if (!o.bor) return card(title, line(esc(o.sabab)), '', false);
+    return card(title, line(o.tugilganlar.map(esc).join('; ')) + line('<span style="color:var(--mut)">Kalendar kuni bo\'yicha, yil farqi hisobga olinmaydi</span>'), o.manba, true);
   }
 
   var MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
@@ -326,7 +360,12 @@
         dateBig.textContent = j.sana; wk.textContent = '';
       }
       renderStats(dateStr, j.kalendar);
-      cards.innerHTML = kalendarCard(j.kalendar) + obhavoCard(j.obhavo);
+      cards.innerHTML =
+        kalendarCard(j.kalendar) + obhavoCard(j.obhavo) + osmonCard(j.osmon) +
+        dunyoCard(j.dunyo_voqealari) + musiqaCard(j.musiqa) + kinoCard(j.kino) +
+        seriallarCard(j.seriallar) + oyinlarCard(j.oyinlar) + futbolCard(j.futbol) +
+        jangSportiCard(j.jang_sporti) + avtomobillarCard(j.avtomobillar) + texnologiyaCard(j.texnologiya) +
+        motCard('Moda', j.moda) + motCard('Ovqat', j.ovqat) + motCard('Tibbiyot', j.tibbiyot);
       out.classList.add('show');
     } catch(e){
       err.textContent = "Ma'lumotni olib bo'lmadi: " + e.message + ". Internetni tekshirib, qayta urinib ko'ring.";
