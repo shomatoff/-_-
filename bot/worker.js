@@ -142,24 +142,30 @@ async function catFutbol(env, dt) {
 // Asl matn inglizcha (Wikipedia "On this day"); avtomatik o'zbekchaga tarjima qilinadi (bepul, token kerak emas).
 // Avval Google tarjima (ochiq, tokensiz), ishlamasa MyMemory, ikkisi ham ishlamasa — asl inglizcha matn qoladi
 // (hech narsa o'ylab topilmaydi, faqat avtomatik tarjima urinilgan).
+async function tryGoogle(env, text) {
+  const r = await (env.fetchImpl || fetch)(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uz&dt=t&q=${encodeURIComponent(text)}`);
+  if (!r.ok) return null;
+  const j = await r.json();
+  const t = Array.isArray(j?.[0]) ? j[0].map(seg => seg?.[0] || '').join('') : null;
+  return t || null;
+}
+async function tryMyMemory(env, text) {
+  const r = await (env.fetchImpl || fetch)(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|uz`);
+  if (!r.ok) return null;
+  const j = await r.json();
+  const t = j?.responseData?.translatedText;
+  return (t && !/MYMEMORY WARNING|NO QUERY SPECIFIED/i.test(t)) ? t : null;
+}
+// Ikkala bepul tarjima xizmati ham ba'zida vaqtincha ishlamay qoladi (ulashilgan IP, kvota) — shu uchun har biri 2 marta
+// urinib ko'riladi. Hammasi ishlamasa, asl inglizcha matn qoladi (hech narsa o'ylab topilmaydi).
 async function translateUz(env, text) {
   if (!text) return text;
-  try {
-    const r = await (env.fetchImpl || fetch)(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uz&dt=t&q=${encodeURIComponent(text)}`);
-    if (r.ok) {
-      const j = await r.json();
-      const t = Array.isArray(j?.[0]) ? j[0].map(seg => seg?.[0] || '').join('') : null;
+  for (const fn of [tryGoogle, tryGoogle, tryMyMemory, tryMyMemory]) {
+    try {
+      const t = await fn(env, text);
       if (t) return t;
-    }
-  } catch {}
-  try {
-    const r = await (env.fetchImpl || fetch)(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|uz`);
-    if (r.ok) {
-      const j = await r.json();
-      const t = j?.responseData?.translatedText;
-      if (t && !/MYMEMORY WARNING|NO QUERY SPECIFIED/i.test(t)) return t;
-    }
-  } catch {}
+    } catch {}
+  }
   return text;
 }
 
